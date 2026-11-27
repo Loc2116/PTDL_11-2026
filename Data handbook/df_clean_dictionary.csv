@@ -1,0 +1,55 @@
+﻿STT,Tên cột,Kiểu dữ liệu,Phạm vi,Missing,Vai trò,Giải thích
+1,Link,str,1839 giá trị phân biệt,0,Định danh / Tham chiếu,URL gốc của tin đăng trên batdongsan.com.vn (dùng trích xuất loai_bds)
+2,Mã tin,int64,22349575 – 46520151,0,Định danh (ID),Mã số định danh duy nhất của tin đăng (đã lọc bỏ dòng lỗi và trùng)
+3,Tiêu đề,str,1838 giá trị phân biệt,0,Văn bản tham chiếu,Tiêu đề tin rao bán bất động sản
+4,Địa chỉ,str,1188 giá trị phân biệt,0,Văn bản tham chiếu,Địa chỉ gốc của bất động sản (giữ nguyên để đối chiếu)
+5,Khoảng giá,str,516 giá trị phân biệt,0,Cột gốc (đã thay thế),Chuỗi giá gốc trước khi quy đổi; đã chuẩn hóa sang gia_ty
+6,Diện tích,str,610 giá trị phân biệt,0,Cột gốc (đã thay thế),Chuỗi diện tích gốc kèm 'm²'; đã tách số sang dien_tich_m2
+7,Mặt tiền,str,123 giá trị phân biệt,653,Cột gốc (đã thay thế),Chuỗi mặt tiền gốc kèm 'm'; đã tách số và điền khuyết sang mat_tien_m
+8,Đường vào,str,41 giá trị phân biệt,798,Cột gốc (đã thay thế),Chuỗi đường vào gốc kèm 'm'; đã tách số và điền khuyết sang duong_vao_m
+9,Số phòng ngủ,str,33 giá trị phân biệt,513,Cột gốc (đã thay thế),Chuỗi số phòng ngủ gốc; đã tách số và điền khuyết sang so_phong_ngu
+10,"Số phòng tắm, vệ sinh",str,32 giá trị phân biệt,584,Cột gốc (đã thay thế),Chuỗi số WC gốc; đã tách số và điền khuyết sang so_wc
+11,Số tầng,str,11 giá trị phân biệt,283,Cột gốc (đã thay thế),Chuỗi số tầng gốc; đã tách số và điền khuyết sang so_tang
+12,Pháp lý,str,43 giá trị phân biệt,218,Cột gốc (đã thay thế),Chuỗi pháp lý gốc (43 biến thể); đã gom nhóm sang phap_ly_nhom
+13,Nội thất,str,74 giá trị phân biệt,875,Cột gốc (đã thay thế),Chuỗi nội thất gốc (74 biến thể); đã gom nhóm sang noi_that_nhom
+14,Ngày đăng,str,31 giá trị phân biệt,0,Cột gốc (đã thay thế),Ngày đăng dạng chuỗi dd/mm/YYYY; đã chuẩn hóa sang ngay_dang
+15,Ngày hết hạn,str,35 giá trị phân biệt,0,Cột gốc (đã thay thế),Ngày hết hạn dạng chuỗi dd/mm/YYYY; đã chuẩn hóa sang ngay_het_han
+16,Loại tin,str,"Tin VIP Kim Cương, Tin VIP Vàng, Tin VIP Bạc, Tin thường",0,Cột gốc (đã thay thế),Cấp độ tin đăng gốc (NFD); đã chuẩn hóa NFC và encode sang loai_tin_ord
+17,Latitude,float64,10.3859 – 10.9847,0,Đặc trưng EDA & Model,Vĩ độ vị trí BĐS tại TP.HCM (22 dòng lỗi Hà Nội đã điền median theo quan_huyen)
+18,Longitude,float64,106.4847 – 107.1105,0,Đặc trưng EDA & Model,Kinh độ vị trí BĐS tại TP.HCM (22 dòng lỗi Hà Nội đã điền median theo quan_huyen)
+19,Mô tả,str,1839 giá trị phân biệt,0,Văn bản tham chiếu,Nội dung mô tả chi tiết tin đăng
+20,dien_tich_m2,float64,8.0 – 3000.0,0,Đặc trưng EDA & Model,Diện tích BĐS đã tách số thực (đơn vị m²)
+21,gia_ty,float64,0.95 – 1200.0,0,Biến mục tiêu (Target),Giá bán đã quy đổi thống nhất về đơn vị tỷ VNĐ (đã loại 'Thỏa thuận')
+22,quan_huyen,str,22 giá trị phân biệt,0,Đặc trưng EDA & Chờ Encode,Quận/Huyện TP.HCM chuẩn hóa hệ 2021-2025 (22 đơn vị); chờ EDA/ANOVA rồi gom nhóm
+23,mat_tien_m,float64,2.0 – 62.0,0,Đặc trưng EDA & Model,"Chiều rộng mặt tiền (m), đã điền khuyết bằng median theo loai_bds"
+24,duong_vao_m,float64,1.0 – 62.0,0,Đặc trưng EDA & Model,"Độ rộng đường/hẻm vào (m), đã điền khuyết bằng median theo loai_bds"
+25,so_phong_ngu,float64,1.0 – 70.0,0,Đặc trưng EDA & Model,"Số phòng ngủ, đã điền khuyết bằng median theo loai_bds"
+26,so_wc,float64,1.0 – 70.0,0,Đặc trưng EDA & Model,"Số phòng tắm/WC, đã điền khuyết bằng median theo loai_bds"
+27,so_tang,float64,1.0 – 14.0,0,Đặc trưng EDA & Model,"Số tầng công trình, đã điền khuyết bằng median theo loai_bds"
+28,loai_bds,str,"Biệt thự liền kề, Nhà mặt phố, Nhà riêng, Shophouse",0,Đặc trưng EDA (gốc của OHE),Loại hình BĐS trích xuất từ Link (4 nhóm)
+29,phap_ly_nhom,str,"Hợp đồng mua bán, Chưa rõ, Sổ đỏ/Sổ hồng, Đang chờ sổ, Khác",0,Đặc trưng EDA (gốc của OHE),"Tình trạng pháp lý đã gom nhóm (5 nhóm, giữ 'Chưa rõ' theo MNAR)"
+30,noi_that_nhom,str,"Chưa rõ, Đầy đủ, Không nội thất/Thô, Cơ bản",0,Đặc trưng EDA (gốc của OHE),"Tình trạng nội thất đã gom nhóm (4 nhóm, giữ 'Chưa rõ' theo MNAR)"
+31,ngay_dang,str,2026-09-14 – 2026-11-08,0,Thời gian (đã chuẩn hóa),Ngày đăng tin định dạng YYYY-MM-DD
+32,ngay_het_han,str,2026-11-08 – 2027-01-07,0,Thời gian (đã chuẩn hóa),Ngày hết hạn tin định dạng YYYY-MM-DD
+33,mat_tien_m_missing,int64,0 – 1,0,Cờ chỉ báo missing,"1 nếu Mặt tiền ban đầu bị khuyết (MAR), 0 nếu có dữ liệu"
+34,duong_vao_m_missing,int64,0 – 1,0,Cờ chỉ báo missing,"1 nếu Đường vào ban đầu bị khuyết (MAR), 0 nếu có dữ liệu"
+35,so_phong_ngu_missing,int64,0 – 1,0,Cờ chỉ báo missing,"1 nếu Số phòng ngủ ban đầu bị khuyết (MAR), 0 nếu có dữ liệu"
+36,so_wc_missing,int64,0 – 1,0,Cờ chỉ báo missing,"1 nếu Số WC ban đầu bị khuyết (MAR), 0 nếu có dữ liệu"
+37,so_tang_missing,int64,0 – 1,0,Cờ chỉ báo missing,"1 nếu Số tầng ban đầu bị khuyết (MAR), 0 nếu có dữ liệu"
+38,phap_ly_missing,int64,0 – 1,0,Cờ chỉ báo missing,"1 nếu Pháp lý ban đầu bị khuyết (MNAR), 0 nếu có dữ liệu"
+39,noi_that_missing,int64,0 – 1,0,Cờ chỉ báo missing,"1 nếu Nội thất ban đầu bị khuyết (MNAR), 0 nếu có dữ liệu"
+40,loai_tin_chuan,str,"Tin VIP Kim Cương, Tin VIP Vàng, Tin VIP Bạc, Tin thường",0,Trung gian (chuẩn Unicode),Loại tin đã chuẩn hóa Unicode NFC trước khi Ordinal Encoding
+41,loai_tin_ord,int64,0 – 3,0,Đặc trưng Model (Ordinal),"Mã hóa thứ tự Loại tin (0: Tin thường, 1: VIP Bạc, 2: VIP Vàng, 3: VIP Kim Cương)"
+42,loai_bds_Biệt thự liền kề,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ loai_bds: 1 nếu là 'Biệt thự liền kề', ngược lại 0"
+43,loai_bds_Nhà mặt phố,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ loai_bds: 1 nếu là 'Nhà mặt phố', ngược lại 0"
+44,loai_bds_Nhà riêng,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ loai_bds: 1 nếu là 'Nhà riêng', ngược lại 0"
+45,loai_bds_Shophouse,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ loai_bds: 1 nếu là 'Shophouse', ngược lại 0"
+46,phap_ly_nhom_Chưa rõ,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ phap_ly_nhom: 1 nếu là 'Chưa rõ', ngược lại 0"
+47,phap_ly_nhom_Hợp đồng mua bán,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ phap_ly_nhom: 1 nếu là 'Hợp đồng mua bán', ngược lại 0"
+48,phap_ly_nhom_Khác,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ phap_ly_nhom: 1 nếu là 'Khác', ngược lại 0"
+49,phap_ly_nhom_Sổ đỏ/Sổ hồng,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ phap_ly_nhom: 1 nếu là 'Sổ đỏ/Sổ hồng', ngược lại 0"
+50,phap_ly_nhom_Đang chờ sổ,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ phap_ly_nhom: 1 nếu là 'Đang chờ sổ', ngược lại 0"
+51,noi_that_nhom_Chưa rõ,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ noi_that_nhom: 1 nếu là 'Chưa rõ', ngược lại 0"
+52,noi_that_nhom_Cơ bản,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ noi_that_nhom: 1 nếu là 'Cơ bản', ngược lại 0"
+53,noi_that_nhom_Không nội thất/Thô,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ noi_that_nhom: 1 nếu là 'Không nội thất/Thô', ngược lại 0"
+54,noi_that_nhom_Đầy đủ,float64,0.0 – 1.0,0,Đặc trưng Model (One-Hot),"Biến nhị phân One-Hot từ noi_that_nhom: 1 nếu là 'Đầy đủ', ngược lại 0"

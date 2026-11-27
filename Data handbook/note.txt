@@ -1,0 +1,214 @@
+================================================================================
+SO TAY QUYET DINH TIEN XU LY DU LIEU (PREPROCESSING DECISION LOG)
+Du an: Phan tich & Du doan Gia Bat Dong San TP.HCM (DS111 - Vai tro TV1)
+Du lieu nguon : Data/data_bds_scrapling_raw.csv (2.000 dong x 21 cot)
+Du lieu sach  : Data/df_clean.csv (1.839 dong x 54 cot)
+Tu dien cot   : Data handbook/df_clean_dictionary.csv
+================================================================================
+
+PHAN 1: TONG QUAN BIEN DONG KICH THUOC QUA CAC BUOC
+--------------------------------------------------------------------------------
+1. Raw data (data_bds_scrapling_raw.csv) : (2.000, 21)
+2. Sau Buoc 1 (tien_xu_ly_buoc_1)        : (1.869, 22)
+   - Xoa 128 dong loi crawl (6.40% - chi co Link, thieu toan bo 20 cot con lai).
+   - Xoa 3 dong trung Ma tin (cung tin dang co tham so ?c=d1&vrs=1 trung voi ?vrs=1:
+     Ma tin 46094824, 46288463, 46489613).
+   - Bo 2 cot: Huong nha (79.10% missing) va Huong ban cong (88.15% missing).
+   - Them 3 cot chuan hoa: dien_tich_m2, gia_ty, quan_huyen.
+3. Sau Buoc 2 (tien_xu_ly_buoc_2)        : (1.839, 32)
+   - Xoa 30 dong co Khoang gia = "Thoa thuan" (bien muc tieu gia_ty bi NaN).
+   - Tach so 5 cot dinh luong, trich xuat loai_bds, gom nhom phap_ly_nhom &
+     noi_that_nhom, ep kieu ngay_dang / ngay_het_han, sua 22 toa do loi Ha Noi.
+4. Sau Buoc 3 (xu_ly_missing_va_encode)  : (1.839, 54)
+   - Tao 7 cot co chi bao thieu (_missing).
+   - Dien khuyet 5 cot so bang median theo loai_bds.
+   - Chuan hoa Unicode NFC + OrdinalEncoder cho Loai tin -> loai_tin_ord.
+   - OneHotEncoder + ColumnTransformer cho loai_bds (4), phap_ly_nhom (5),
+     noi_that_nhom (4) -> 13 cot nhi phan. Chua quan_huyen lai cho sau EDA/ANOVA.
+
+
+PHAN 2: QUYET DINH VA CO SO LY THUYET CHI TIET DEN TUNG FEATURE
+--------------------------------------------------------------------------------
+
+[1] Link  -->  loai_bds  -->  4 cot One-Hot (loai_bds_*)
+- Quyet dinh:
+  + Giu nguyen cot Link de doi chieu/dinh danh URL.
+  + Trich xuat loai hinh BDS tu URL thanh cot loai_bds gom 4 nhom:
+    Nha rieng (885), Nha mat pho (553), Biet thu lien ke (358), Shophouse (43).
+  + Ma hoa bang OneHotEncoder (4 cot nhi phan), chuan bi dua vao mo hinh.
+- Co so:
+  + Trong bo du lieu khong co cot "Loai hinh BDS" rieng, nhung cau truc URL cua
+    batdongsan.com.vn luon chua tien to phan loai chinh xac.
+  + Day la bien dinh danh khong co thu tu tu nhien (Nominal, 4 nhom it gia tri)
+    nen dung OneHotEncoder (Slide 38 & 41 Bai02_Data_Processing) la toi uu,
+    khong ap dat thu tu gia giua Nha rieng va Nha mat pho.
+
+[2] Ma tin
+- Quyet dinh:
+  + Xoa 128 dong co Ma tin bi NaN (toan bo 20 cot con lai deu NaN).
+  + Xoa 3 dong trung Ma tin (giu ban ghi dau tien).
+  + Ep kieu tu float64 ve int64.
+- Co so:
+  + 128 dong chi co Link la do tin het han/bi xoa khi crawl, khong co gia tri
+    phan tich.
+  + 3 cap trung Ma tin la cung 1 tin dang nhung khac tham so truy van URL (?c=d1),
+    xoa trung dam bao tinh duy nhat (Uniqueness).
+  + Ma tin chi la ID dinh danh, KHONG dua vao mo hinh hoi quy (Slide 45 Bai02).
+
+[3] Tieu de & Mo ta
+- Quyet dinh: Giu nguyen dang van ban de doi chieu/kiem tra logic, khong ma hoa
+  dua vao mo hinh hoi quy co ban.
+- Co so: La van ban tu do phi cau truc; phuc vu kiem tra cheo cac truong hop
+  bat thuong (vi du phat hien tin Ma 43711828 ghi gia 400 ty nhung tieu de 140 ty).
+
+[4] Dia chi  -->  quan_huyen
+- Quyet dinh:
+  + Giu nguyen cot Dia chi goc (khong tao cot dia chi day du moi).
+  + Trich xuat quan_huyen va chuan hoa thong nhat ve he hanh chinh 2021-2025
+    cua TP.HCM gom 22 don vi (gop Quan 2, Quan 9 va cac Phuong/Xa moi sau
+    07/2025 nhu Phuong Binh Trung, Phuong Sai Gon, Xa Nha Be... ve dung
+    Quan/Huyen tuong ung; 0 missing).
+  + CHUA Encode quan_huyen o buoc preprocessing (Huong 1).
+- Co so:
+  + Du lieu thuc te lan lon 3 he ghi dia chi (truoc 2021, 2021-2025, sau 07/2025).
+    Neu khong gom ve 22 don vi, cac phuong le (2-19 mau) se lam loang mau khi
+    chay ANOVA va gay nhieu cho mo hinh.
+  + Theo Slide 8-9 & 40-50 Bai04_EDA, quan_huyen la bien dinh tinh khong thu tu
+    gom 22 nhom; neu One-Hot ngay se phinh 22 cot thua (tang nguy co da cong
+    tuyen va no chieu khi TV3 dung PolynomialFeatures). Do do chon Huong 1:
+    giu quan_huyen dang chu de TV2 chay Boxplot, One-way ANOVA + Tukey HSD, sau
+    EDA moi gom thanh 4-5 nhom (vung/phan khuc gia) roi moi Encode.
+
+[5] Khoang gia  -->  gia_ty (BIEN MUC TIEU / TARGET)
+- Quyet dinh:
+  + Quy doi thong nhat ve don vi ty VND (gia_ty): giu nguyen so "ty", chia 1000
+    voi "trieu" (1 dong), nhan dien_tich_m2 roi chia 1000 voi "trieu/m2" (3 dong).
+  + Xu ly dau cham ngan cach hang nghin theo chuan Viet Nam (khac phuc truong
+    hop "1.200 ty" -> 1200.0 ty, tranh hieu nham thanh 1.2 ty).
+  + Xoa 30 dong "Thoa thuan" (gia_ty = NaN).
+  + Pham vi sau lam sach: 0.95 - 1200.0 ty VND (0 missing).
+- Co so:
+  + Day la bien muc tiêu (y) cua bai toan hoi quy; khong duoc dien khuyet y
+    bang thong ke gia tao vi se lam lech ham mat mat cua mo hinh.
+  + Cac truong hop gia cao (> 300 ty) da duoc doi chieu voi Tieu de/Mo ta: da
+    so la toa nha van phong, khach san, biet thu lon co that (rieng Ma 43711828
+    ghi 400 ty nhung tieu de 140 ty -> ghi nhan de TV2/TV3 xem xet loc outlier
+    hoac bien doi log1p trong Pipeline).
+
+[6] Dien tich  -->  dien_tich_m2
+- Quyet dinh: Tach phan so thuc (bo 'm2', chuan hoa dau '.' hang nghin va ','
+  thap phan) thanh dien_tich_m2 (float64, 8.0 - 3000.0 m2, 0 missing).
+- Co so: Chuyen tu chuoi sang dinh luong lien tuc de phuc vu EDA va hoi quy;
+  dong thoi can thiet de quy doi gia "trieu/m2" sang ty VND.
+
+[7] Huong nha & Huong ban cong
+- Quyet dinh: LOAI BO hoan toan 2 cot nay.
+- Co so: Ty le missing tren tap raw qua lon (Huong nha: 79.10%, Huong ban cong:
+  88.15% - Slide 18-22 Bai02). Viec dien khuyet gan 80-88% du lieu se tao thong
+  tin gia va gay nhieu nang cho mo hinh.
+
+[8] 5 cot kich thuoc & cau truc (Mat tien, Duong vao, So phong ngu, So phong tam/WC, So tang)
+    -->  mat_tien_m, duong_vao_m, so_phong_ngu, so_wc, so_tang  +  5 co *_missing
+- Quyet dinh:
+  + Tach phan so tu chuoi dinh don vi ('m', 'phong', 'tang').
+  + Gan 5 cot co chi bao thieu (_missing: 1 neu NaN, 0 neu co du lieu).
+  + Dien khuyet bang trung vi (median) theo tung nhom loai_bds (fallback bang
+    median toan cuc neu nhom thieu).
+- Co so ly thuyet:
+  + Co che du lieu khuyet: Gia dinh MAR (Missing at Random) - xac suat thieu
+    phu thuoc vao loai hinh BDS (vi du biet thu/nha mat pho thuong ghi ro mat
+    tien, nha hem hoac du an ban giao tho hay bo trong).
+  + Khong xoa dong: Cac cot nay thieu tu 15.39% (so_tang: 283/1839) den 43.39%
+    (duong_vao_m: 798/1839); xoa dong se mat hon nua du lieu va gay thien lech
+    chon mau (Selection Bias).
+  + Chon Median thay vi Mean (Slide 12 Bai02 & Slide 15 Bai04): Kiem toan raw
+    cho thay ca 5 bien deu lech phai manh (Mode < Median < Mean) va co ngoai le
+    (khach san 36 phong, day tro 70 phong, mat tien 51-62m). Median co diem sap
+    50% (khang ngoai le) nen dai dien dung cho nha pho thong.
+  + Dien theo nhom loai_bds (Conditional Median Imputation): Tan dung tinh dong
+    nhat noi nhom (biet thu co mat tien/duong vao/so phong lon hon nha rieng),
+    giup bao toan cau truc phan tang giua cac phan khuc.
+  + Ket hop Missingness Indicator (_missing - Slide 17 Bai02): Giam thieu
+    nhuoc diem thu hep phuong sai cua Single Imputation; trong hoi quy, bien
+    co cho phep dich chuyen he so chan (intercept shift) rieng cho nhom thieu.
+  + Luu y cho TV2: Khi ve phan phoi va tinh tuong quan cua cac cot nay trong EDA,
+    nen loc theo dieu kien *_missing == 0 de tranh dinh gia tao tai gia tri median.
+
+[9] Phap ly  -->  phap_ly_nhom  -->  5 cot One-Hot + phap_ly_missing
+- Quyet dinh:
+  + Chuan hoa 43 bien the chinh ta/dau cau ve 5 nhom: So do/So hong (1.541),
+    Chua ro (218), Hop dong mua ban (57), Dang cho so (14), Khac (9).
+    (Luu y logic: kiem tra "cho so" truoc "so" de khong gom nham "Dang cho so"
+    vao "So do/So hong").
+  + Gan co phap_ly_missing (1 cho 218 dong thieu).
+  + Ma hoa bang OneHotEncoder + ColumnTransformer (5 cot nhi phan).
+- Co so ly thuyet:
+  + Co che thieu MNAR (Missing Not at Random): Nguoi ban bo trong phap ly
+    thuong do giay to chua hoan thien hoac chua muon cong khai. Neu ep dien
+    bang mode ("So do/So hong") se thoi phong gia tao ty le nha co so.
+  + Giu trang thai khuyet bang nhan co dinh "Chua ro" (Slide 14 Bai02) ket hop
+    co phap_ly_missing va OneHotEncoder (Slide 41 Bai02) giup bao toan tin hieu
+    nay cho mo hinh.
+
+[10] Noi that  -->  noi_that_nhom  -->  4 cot One-Hot + noi_that_missing
+- Quyet dinh:
+  + Chuan hoa 74 bien the chuoi ('Full.', 'Day du.', 'Tho', 'Nha tho.'...) ve
+    4 nhom: Chua ro (875), Day du (592), Co ban (267), Khong noi that/Tho (105).
+  + Gan co noi_that_missing (1 cho 875 dong thieu).
+  + Chon OneHotEncoder (4 cot nhi phan) thay vi OrdinalEncoder.
+- Co so ly thuyet:
+  + Co che thieu MNAR (ty le thieu toi 47.58% tren 1.839 dong): Nguoi ban khong
+    ghi noi that thuong la nha cu/nha trong. Khong dien bang mode ("Day du").
+  + Vi co nhom "Chua ro" (khong mang thu tu thap hon hay cao hon "Khong noi
+    that/Tho"), neu dung OrdinalEncoder gan Chua ro = 0 < Khong noi that = 1 se
+    lam mo hinh hoi quy hieu sai thu bac. Do do chuyen sang OneHotEncoder (Slide
+    38 & 41 Bai02) la hop ly va an toan nhat.
+
+[11] Loai tin  -->  loai_tin_chuan  -->  loai_tin_ord
+- Quyet dinh:
+  + Chuan hoa Unicode tu NFD (dau tach roi o "Tin VIP Bạc", "Tin VIP Vàng")
+    ve chuan dung san NFC (loai_tin_chuan).
+  + Ma hoa bang OrdinalEncoder voi thu tu:
+    Tin thuong (0: 1.647) < Tin VIP Bac (1: 140) < Tin VIP Vang (2: 36) <
+    Tin VIP Kim Cuong (3: 16).
+- Co so:
+  + Loai tin la bien dinh tinh co thu tu tu nhien ro rang (Ordinal) theo muc
+    chi phi va do uu tien hien thi cua tin dang -> dung OrdinalEncoder dung
+    chuan Slide 40 Bai02.
+  + Chuan hoa NFC dam bao khong bi loi khop chuoi khi nguoi dung nhap lieu
+    truc tiep tu ban phim hoac giao dien Dashboard.
+
+[12] Latitude & Longitude
+- Quyet dinh:
+  + Phat hien 22 dong co dia chi TP.HCM nhung Latitude > 12 (bi roi ve toa do
+    mac dinh tai Ha Noi: 21.028949, 105.852447).
+  + Gan NaN cho 22 cap toa do sai va dien lai bang median theo tung quan_huyen.
+  + Pham vi sau sua: Latitude (10.3859 - 10.9847), Longitude (106.4847 - 107.1105).
+- Co so: Day la loi ky thuat khi he thong ban do fallback ve toa do Ha Noi.
+  Dien bang median theo quan_huyen xap xi tam hinh hoc (spatial median) cua
+  chinh quan do, giu sai so vi tri nam gon trong ranh gioi TP.HCM.
+
+[13] Ngay dang & Ngay het han  -->  ngay_dang, ngay_het_han
+- Quyet dinh: Ep kieu tu chuoi 'dd/mm/YYYY' sang datetime (YYYY-MM-DD):
+  ngay_dang (2026-09-14 den 2026-11-08), ngay_het_han (2026-11-08 den 2027-01-07).
+- Co so: Dam bao dung kieu du lieu thoi gian thuc te (Slide 7 Bai04_EDA), ho tro
+  kiem tra thoi han tin dang hoac phan tich theo thoi gian neu can.
+
+
+PHAN 3: CAC VAN DE DE LUU Y CHUYEN TIEP CHO TV2 (EDA) & TV3 (MODELING)
+--------------------------------------------------------------------------------
+1. Giu nguyen 19 cot goc trong df_clean.csv (tong 54 cot) theo quy tac giu cot
+   goc de doi chieu (code_style.md). Khi dua vao mo hinh, TV3 chi chon cac cot
+   da lam sach/ma hoa (khong dua cot chuoi goc va Ma tin, Link, Tieu de, Dia
+   chi, Mo ta).
+2. Quan huyen chua Encode: TV2 chay Boxplot, One-way ANOVA & Tukey HSD tren
+   quan_huyen de chot cach gom nhom va Encode cho TV3.
+3. Outlier thuc te & Feature Scaling:
+   - Chua xoa ngoai le gia/dien tich (do da so la Biet thu/Khach san/Building
+     that) va chua Scale cung trong df_clean.csv de bao toan gia tri thuc cho
+     EDA (TV2) va Dashboard (TV1).
+   - TV3 can kiem tra phan phoi lech phai cua gia_ty, dien_tich_m2 va dat
+     StandardScaler / RobustScaler / log1p ben trong Pipeline (fit tren tap
+     train) de tranh data leakage.
+================================================================================
+

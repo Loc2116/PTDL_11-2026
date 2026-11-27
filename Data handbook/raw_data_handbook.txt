@@ -1,0 +1,149 @@
+================================================================================
+RAW DATA HANDBOOK - KIEM TOAN & DANH GIA CHAT LUONG DU LIEU THO
+Nguon du lieu: Data/data_bds_scrapling_raw.csv
+================================================================================
+
+PHAN 1: KIEM TRA KICH THUOC BO DU LIEU, CAC COT VA CAU TRUC DU LIEU
+--------------------------------------------------------------------------------
+- kich_thuoc_raw: (2000, 21)
+- so_dong_co_du_lieu: 1872
+- so_dong_loi_crawl_thieu_toan_bo: 128
+- trung_lap_toan_dong: 0
+- trung_lap_link: 0
+- trung_lap_ma_tin_khac_null: 3
+- trung_lap_tieu_de_khac_null: 4
+
+              ten_cot kieu_du_lieu  so_gia_tri_khac_null  so_missing  ty_le_missing_%  so_gia_tri_duy_nhat
+                 Link          str                  2000           0             0.00                 2000
+               Mã tin      float64                  1872         128             6.40                 1869
+              Tiêu đề          str                  1872         128             6.40                 1868
+              Địa chỉ          str                  1872         128             6.40                 1198
+           Khoảng giá          str                  1872         128             6.40                  517
+            Diện tích          str                  1872         128             6.40                  619
+             Mặt tiền          str                  1198         802            40.10                  124
+            Đường vào          str                  1051         949            47.45                   41
+         Số phòng ngủ          str                  1344         656            32.80                   33
+Số phòng tắm, vệ sinh          str                  1270         730            36.50                   32
+              Số tầng          str                  1576         424            21.20                   11
+            Hướng nhà          str                   418        1582            79.10                    8
+       Hướng ban công          str                   237        1763            88.15                    8
+              Pháp lý          str                  1641         359            17.95                   44
+             Nội thất          str                   977        1023            51.15                   74
+            Ngày đăng          str                  1872         128             6.40                   33
+         Ngày hết hạn          str                  1872         128             6.40                   35
+             Loại tin          str                  1872         128             6.40                    4
+             Latitude      float64                  1872         128             6.40                 1787
+            Longitude      float64                  1872         128             6.40                 1786
+                Mô tả          str                  1872         128             6.40                 1869
+
+
+PHAN 2: PHAN LOAI BIEN DINH LUONG - DINH TINH (21 COT GOC)
+--------------------------------------------------------------------------------
+              ten_cot                   loai_bien                                                           ghi_chu
+           Khoảng giá         Định lượng liên tục   Biến mục tiêu (đang lưu chuỗi: tỷ, triệu, triệu/m², Thỏa thuận)
+            Diện tích         Định lượng liên tục                   Diện tích đất/sử dụng (đang lưu chuỗi kèm 'm²')
+             Mặt tiền         Định lượng liên tục                      Chiều rộng mặt tiền (đang lưu chuỗi kèm 'm')
+            Đường vào         Định lượng liên tục                        Độ rộng đường/hẻm (đang lưu chuỗi kèm 'm')
+             Latitude         Định lượng liên tục                                                  Vĩ độ vị trí BĐS
+            Longitude         Định lượng liên tục                                                Kinh độ vị trí BĐS
+         Số phòng ngủ          Định lượng rời rạc                         Số phòng ngủ (đang lưu chuỗi kèm 'phòng')
+Số phòng tắm, vệ sinh          Định lượng rời rạc                      Số phòng tắm/WC (đang lưu chuỗi kèm 'phòng')
+              Số tầng          Định lượng rời rạc                    Số tầng công trình (đang lưu chuỗi kèm 'tầng')
+              Địa chỉ Định tính / Văn bản địa chỉ               Chứa thông tin Đường, Phường/Xã, Quận/Huyện, TP.HCM
+              Pháp lý       Định tính (Định danh)        Tình trạng giấy tờ pháp lý (Sổ hồng, HĐMB, Đang chờ sổ...)
+            Hướng nhà       Định tính (Định danh)                  8 hướng nhà (Đông, Tây, Nam, Bắc, Đông - Nam...)
+       Hướng ban công       Định tính (Định danh)                                                  8 hướng ban công
+             Loại tin          Định tính (Thứ tự) Cấp độ tin đăng (Tin thường < VIP Bạc < VIP Vàng < VIP Kim Cương)
+             Nội thất          Định tính (Thứ tự)            Mức độ nội thất (Không nội thất/Thô < Cơ bản < Đầy đủ)
+               Mã tin              Định danh (ID)                                Mã tin đăng trên batdongsan.com.vn
+                 Link             Định danh / URL              Đường dẫn tin đăng (có thể trích xuất loại hình BĐS)
+            Ngày đăng                   Thời gian                       Ngày đăng tin (dd/mm/YYYY — đang lưu chuỗi)
+         Ngày hết hạn                   Thời gian                    Ngày hết hạn tin (dd/mm/YYYY — đang lưu chuỗi)
+              Tiêu đề               Văn bản tự do                                               Tiêu đề tin rao bán
+                Mô tả               Văn bản tự do                                  Nội dung mô tả chi tiết tin đăng
+
+
+PHAN 3: TOM TAT THONG KE MO TA TUNG BIEN TREN DU LIEU RAW
+--------------------------------------------------------------------------------
+=== 3.1. THONG KE MO TA BIEN DINH LUONG (TACH SO TAM THOI TỪ RAW) ===
+           bien  count  missing  missing_%    mean  median     std     min      Q1      Q3    IQR      max  outlier_tukey
+      gia_ty_so   1842      158       7.90  27.631  13.500  52.112   0.950   7.400  28.000 20.600 1200.000            192
+   dien_tich_so   1872      128       6.40 141.300  92.000 182.060   8.000  61.000 150.000 89.000 3000.000            190
+    mat_tien_so   1198      802      40.10   7.033   5.000   5.556   2.000   4.000   8.000  4.000   62.000             82
+   duong_vao_so   1051      949      47.45  11.979   8.000   9.488   1.000   6.000  14.500  8.500   62.000             97
+so_phong_ngu_so   1344      656      32.80   4.946   4.000   4.631   1.000   3.000   5.000  2.000   70.000            105
+       so_wc_so   1270      730      36.50   4.900   4.000   4.557   1.000   3.000   5.000  2.000   70.000             92
+     so_tang_so   1576      424      21.20   3.580   4.000   1.568   1.000   2.000   4.000  2.000   14.000             31
+       Latitude   1872      128       6.40  10.911  10.795   1.105  10.386  10.765  10.830  0.065   21.029             44
+      Longitude   1872      128       6.40 106.690 106.693   0.111 105.852 106.654 106.735  0.081  107.110             39
+
+=== 3.2. THONG KE MO TA BIEN DINH TINH ===
+          bien  count  missing  missing_%  nunique           mode  mode_freq  mode_%
+     Hướng nhà    418     1582      79.10        8     Đông - Nam         99    4.95
+Hướng ban công    237     1763      88.15        8     Đông - Nam         48    2.40
+       Pháp lý   1641      359      17.95       44 Sổ đỏ/ Sổ hồng       1340   67.00
+      Nội thất    977     1023      51.15       74         Đầy đủ        490   24.50
+      Loại tin   1872      128       6.40        4     Tin thường       1678   83.90
+
+
+PHAN 4: PHAT HIEN BAT THUONG (KIEU DU LIEU, GIA TRI KHUYET, DU LIEU KHONG HOP LE)
+--------------------------------------------------------------------------------
+=== 4.1. BAT THUONG KIEU DU LIEU ===
+                                                              cot                                                         kieu_hien_tai                                      van_de
+Khoảng giá, Diện tích, Mặt tiền, Đường vào, Số PN, Số WC, Số tầng object/str (dính đơn vị 'tỷ', 'triệu/m²', 'm²', 'm', 'phòng', 'tầng') Cần quy đổi đơn vị & tách số sang float/int
+                                          Ngày đăng, Ngày hết hạn                                             object/str ('dd/mm/YYYY')                        Cần ép kiểu datetime
+                                                           Mã tin                                                               float64            Thực chất là mã định danh nguyên
+
+=== 4.2. BAT THUONG GIA TRI KHUYET (TREN 2.000 DONG RAW) ===
+                  cot  missing  missing_%
+       Hướng ban công     1763      88.15
+            Hướng nhà     1582      79.10
+             Nội thất     1023      51.15
+            Đường vào      949      47.45
+             Mặt tiền      802      40.10
+Số phòng tắm, vệ sinh      730      36.50
+         Số phòng ngủ      656      32.80
+              Số tầng      424      21.20
+              Pháp lý      359      17.95
+               Mã tin      128       6.40
+           Khoảng giá      128       6.40
+              Tiêu đề      128       6.40
+              Địa chỉ      128       6.40
+             Loại tin      128       6.40
+            Diện tích      128       6.40
+            Ngày đăng      128       6.40
+         Ngày hết hạn      128       6.40
+            Longitude      128       6.40
+             Latitude      128       6.40
+                Mô tả      128       6.40
+                 Link        0       0.00
+
+=== 4.3. DU LIEU KHONG HOP LE / NGOAI LAI CUC DOAN ===
+- dong_loi_crawl_chi_co_link: 128
+- gia_thoa_thuan: 30
+- gia_don_vi_trieu_m2: 3
+- gia_don_vi_trieu: 1
+- toa_do_ha_noi_latitude_gt_12: 22
+- so_bien_the_phap_ly: 44
+- so_bien_the_noi_that: 74
+- mat_tien_gt_50m: 3
+- duong_vao_gt_50m: 8
+- so_pn_gt_20: 30
+- gia_ty_gt_200: 26
+
+Mau 5 dong loi toa do Ha Noi (Latitude > 12):
+    Mã tin                                                                   Địa chỉ  Latitude  Longitude
+46288463.0        Vinhomes Saigon Park, Xã Xuân Thới Sơn, Huyện Hóc Môn, Hồ Chí Minh 21.028949 105.852447
+45466043.0      Lavila Kiến Á - Nhà Bè, Đường Nguyễn Hữu Thọ, Xã Nhà Bè, Hồ Chí Minh 21.028949 105.852447
+45389280.0     Vinhomes Grand Park, Đường Nguyễn Xiển, Phường Long Bình, Hồ Chí Minh 21.028949 105.852447
+46328667.0 SOHO - The Global City, Đường Đỗ Xuân Hợp, Phường Bình Trưng, Hồ Chí Minh 21.028949 105.852447
+45803489.0                SOHO - The Global City, Phường An Phú, Quận 2, Hồ Chí Minh 21.028949 105.852447
+
+
+PHAN 5: DANH GIA CHAT LUONG DU LIEU THO TONG THE
+--------------------------------------------------------------------------------
+                    tieu_chi                muc_do                                                                                                                                                                                                                                    nhan_xet_chi_tiet
+  Tính đầy đủ (Completeness)          Cần làm sạch Có 128 dòng lỗi crawl (6.40%) thiếu 20/21 cột. Hướng ban công (88.15%) và Hướng nhà (79.10%) thiếu quá nhiều nên cần loại bỏ. Các cột Nội thất (51.15%), Đường vào (47.45%), Mặt tiền (40.10%), Số WC (36.50%), Số PN (32.80%) thiếu trung bình–cao.
+Tính nhất quán (Consistency) Thấp (chưa chuẩn hóa)                                Khoảng giá lẫn nhiều đơn vị (tỷ, triệu, triệu/m², Thỏa thuận). Địa chỉ lẫn hệ quận cũ (Q2, Q9), 2021–2025 (TP. Thủ Đức) và phường/xã mới sau 07/2025. Pháp lý (44 biến thể) và Nội thất (74 biến thể) chưa đồng nhất.
+      Tính hợp lệ (Validity)          Cần làm sạch                                              Phát hiện 22 dòng lỗi tọa độ Hà Nội (Latitude > 12 dù ở TP.HCM), 30 dòng giá 'Thỏa thuận' không định lượng trực tiếp được, và một số giá trị ngoại lai (biệt thự/tòa nhà CHDV diện tích & giá rất lớn).
+  Tính duy nhất (Uniqueness)                   Tốt                                                                                                                                                   0 dòng trùng hoàn toàn, 0 trùng Link trong 2.000 dòng; có 3 cặp trùng Mã tin ở các Link khác nhau.
