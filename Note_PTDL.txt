@@ -1,0 +1,139 @@
+﻿10/10
+
+
+triết lí dung dashboard 
+- có thì đc + nhưng phải có 
++ động cơ
++ đề xuất hành động
+-> có nghĩa
+GOAL + METRIC + KEY RESULT
+- Goal = đích đến
+- key = phải làm gì?
+- metric = đo tiến độ
+
+
+- đăng kí mini seminar? 
+tham khảo các phương pháp khác để xây dashboard
+gồm: 10-15p
+demo:
+ triết lí xây dựng
+ kĩ thuật xây dung
+ưu tiên code xuất phát từ cấu trúc dữ lieu (series, Dataframe, plot 
+
+
+23/10
+
+
+code Xuất phát từ Data frame ->  pyplot -> hàm plot….
+quyết định sử dụng code, hàm code phải xuất phát từ cấu trúc dữ liệu
+
+
+CODE: yêu cầu tạo dataframe con từ dataset gốc rồi vẽ hình trên cái df con đó.
+
+
+Ổng hỏi vấn đề kĩ thuật thì trả lời được.
+
+
+Phân loại biến -> Định lượng, định lượng rời rạc, Định lượng liên tục
+=> sử dụng trực quan theo loại
+
+btvn: đo kích thước bdl
+phân loại biến 
+phân loại định lượng rời rạc, định lượng, định lượng liên tục
+phân loại: định tính, định tính thứ tự
+  
+
+
+
+30/10 
+
+ghi chu ngay 30/10 ptdl
+ki thuat bieu dien tuong quan:
+trinh bay: Series.corr(other, method = '...',)
+- tranh su dung mac dinh vi no ko du chuan? (dataframe)
+- pearson khi 2 bien so tuyen tinh lien tuc - bi anh huong boi ngoai le
+- spearman khi hai bien co thu bac (ordinal)/ phi tuyen - dua tren thu hang
+- kendall (slide)
+
+
+ANOVA - phan tich theo nhom
+-> tim moi quan he giua cac bien du lieu
+cau hoir: trong cac ket qua tham do duoc, cai ket qua nao co nhieu gia tri nhat?
+
+
+xet bien thien giua cac nhom: F = MeanSquareBetween / MeanSquareWithin
+
+
+-one way anova
+-two way anova
+p value
+Do an:
+UCI = kaggle
+- uu: co san, nhung phai tham khao nhung cai da co + lam them hoan thien
+
+
+Tu cao du lieu:
+nguon: cho tot, ...
+-> phan tich su dung ki thuat lien quan + nang cao (lien quan den chuan dau ra)
+=> case study (8.5 - 10)
+
+
+dataset: - min 15 columns (de dua vao phan tich)
+        - min 200 samples
+Tạo demo rồi trình bày cách làm/ phương pháp áp dụng ngay trên dashboard demo
+
+
+
+
+Kĩ thuật làm dashboard như thế nào 
+
+
+note 13/11
+
+
+Nên sử dụng các thuật toán ml đơn giản cho việc xây dựng mô hình dự đoán
+Rồi sử dụng thuật toán hộp đen để double check
+Đỗ Văn Lộc
+Nên sử dụng các thuật toán ml đơn giản cho việc xây dựng mô hình dự đoán
+Mục đích là chọn mô hình phù hợp với dữ liệu nha
+Kèm metric nữa
+Thang đo đánh giá độ hợp lệ của dữ liệu với mô hình
+Xây dựng pattern - mẫu code (vd: sử dụng mẫu gì gì đó cho code nhằm việc gì...)
+Đỗ Văn Lộc
+Xây dựng pattern - mẫu code (vd: sử dụng mẫu gì gì đó cho code nhằm việc gì...)
+Ghi trong báo cáo
+Ghi báo cáo những gì làm tốt
+Ko nên dồn code lên notebook, tách ra module
+Ko hiểu ý ông già này lắm
+Chắc là pattern oop
+Khi nói encode thì phải trả lời được encode bằng pp gì ? (One hot, bimodial,...) và ở đâu 
+
+
+note 20/11
+
+
+Tuần sau làm bài kiểm tra trên giấy
+Quá trình: Các bài tập điểm cộng. Phát biểu, Nội dung phân công công việc trong đồ án, trả lời khi báo cáo đồ án.
+Thực hành: Bài tập trên lớp. Kiêm tra cách áp dụng các kiến thức đã học trong quá trình báo cáo đồ án
+27.11 làm bài kiểm tra
+Sản phẩm đồ án: Báo cáo, filecode, slide
+Đồ án: Buổi cuối cùng nói
+Mô hình: Sử dụng các thuật toán truyền thống để áp dụng, các bài toán hộp đen cũng được nhưng bắt buộc có các thuật toán truyền thống (thầy ko đủ trình hiểu DL)
+Kiểm định mô hình: vẽ phân phối của biến mục tiêu p -> vẽ phân phối của kết quả dự đoán p^ -> Nếu 2 phân phối tương đồng -> mô hình tốt. Tui thấy sẽ có nhiều cách đánh giá mô hình hơn, mình có thể áp dụng thêm 
+Dựa vào mức độ overlap đó => Lỗi của mô hình (dự đoán sai hay đúng so với thực tế, nếu sai thì sai như thế nào so với thực tế (ví dụ: có xu hướng dự đoán cao hơn so với thực tế) 
+Về sau làm đồ án thì mình cố gắng bám sát vào slide nha
+Dùng mấy cái kĩ thuật có trong đó
+Nâng cao hơn thì sẽ áp dụng ở ngoài
+Phân công công việc cũng được yêu cầu phải được trình bày kĩ trong đồ án
+Nên cần phân công khéo một chút
+Đồ án: Có kết quả so sánh trên các thang đo (metric), chỉ cần dùng thang đo chính để đánh giá. Thầy có thể sẽ hỏi cách tính thang đo, đưa ra ví dụ cề thang đo đó.
+Bài toán của mình là hồi quy
+MSE, R^2
+cách thiết kế thực nghiệm phải hợp lý
+Ý nghĩa của thang đo (kết quả trên metric đó nói lên điều gì, tại sao chọn metric đó)
+Sử dụng Cross validation
+Có thể thực nghiệm trên nhiều mô hình
+có mô hình truyền thống
+Metric: Thang đo đó lấy điểm gì làm chuẩn. Ví dụ R2 lấy chuẩn là đng trung bình. MSE lấy chuẩn là đường hồi quy 
+Xây dựng được một cấu trúc lưu trữ các mô hình đã xây dựng được
+Mô hình có thể đáp ứng được số lượng biến do người dùng input
