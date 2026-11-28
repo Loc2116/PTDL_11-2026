@@ -2,7 +2,9 @@ import re
 import unicodedata
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder
+from scipy import stats
+from sklearn.neighbors import NearestNeighbors
+from sklearn.preprocessing import StandardScaler, OrdinalEncoder, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 
 
@@ -189,6 +191,109 @@ def tien_xu_ly_buoc_2(df_step1):
     return df
 
 
+def kiem_chung_noi_that_missing(df_input):
+    """Kiểm chứng sự tương đồng giá giữa nhóm Nội thất bị khuyết và nhóm 'Không nội thất/Thô' bằng Nearest-Neighbor Matching + Wilcoxon."""
+    df = df_input.copy()
+
+    # Bước 1: Xác định nhóm thiếu nội thất và danh sách cột ghép cặp
+    if "noi_that_missing" in df.columns:
+        df["is_missing_nt"] = df["noi_that_missing"] == 1
+    elif "Nội thất" in df.columns:
+        df["is_missing_nt"] = df["Nội thất"].isna()
+    else:
+        df["is_missing_nt"] = df["noi_that_nhom"] == "Chưa rõ"
+
+    exact_cols = ["quan_huyen", "loai_bds", "phap_ly_nhom"]
+    num_match_cols = [
+        "dien_tich_m2", "mat_tien_m", "duong_vao_m",
+        "so_phong_ngu", "so_wc", "so_tang", "Latitude", "Longitude",
+    ]
+
+    clean_df = df.dropna(subset=exact_cols + num_match_cols + ["gia_ty"]).copy()
+    group_missing = clean_df[clean_df["is_missing_nt"]].copy()
+    group_no_furn = clean_df[
+        (~clean_df["is_missing_nt"])
+        & (clean_df["noi_that_nhom"] == "Không nội thất/Thô")
+    ].copy()
+
+    # Bước 2: Chuẩn hóa các biến số trước khi đo khoảng cách Euclidean
+    scaler = StandardScaler()
+    subset_all = pd.concat([group_no_furn, group_missing], ignore_index=True)
+    scaler.fit(subset_all[num_match_cols])
+
+    # Bước 3: Tìm hàng xóm gần nhất (1-NN) trong cùng nhóm Quận, Loại BĐS, Pháp lý
+    pairs = []
+    for keys, sub_no_furn in group_no_furn.groupby(exact_cols):
+        cond = pd.Series(True, index=group_missing.index)
+        for col, val in zip(exact_cols, keys):
+            cond &= group_missing[col] == val
+        sub_missing = group_missing[cond]
+        if sub_missing.empty:
+            continue
+
+        x_ref = scaler.transform(sub_missing[num_match_cols])
+        x_query = scaler.transform(sub_no_furn[num_match_cols])
+
+        nn = NearestNeighbors(n_neighbors=1, metric="euclidean")
+        nn.fit(x_ref)
+        distances, indices = nn.kneighbors(x_query)
+
+        for i, (dist, idx) in enumerate(zip(distances.ravel(), indices.ravel())):
+            row_nf = sub_no_furn.iloc[i]
+            row_ms = sub_missing.iloc[idx]
+            pairs.append({
+                "quan_huyen": row_nf["quan_huyen"],
+                "loai_bds": row_nf["loai_bds"],
+                "phap_ly_nhom": row_nf["phap_ly_nhom"],
+                "distance": dist,
+                "dien_tich_khong_nt": row_nf["dien_tich_m2"],
+                "dien_tich_missing": row_ms["dien_tich_m2"],
+                "so_tang_khong_nt": row_nf["so_tang"],
+                "so_tang_missing": row_ms["so_tang"],
+                "so_pn_khong_nt": row_nf["so_phong_ngu"],
+                "so_pn_missing": row_ms["so_phong_ngu"],
+                "gia_ty_khong_nt": row_nf["gia_ty"],
+                "gia_ty_missing": row_ms["gia_ty"],
+                "chenh_lech_gia_ty": abs(row_nf["gia_ty"] - row_ms["gia_ty"]),
+            })
+
+    # Bước 4: Lọc 50% cặp có khoảng cách nhỏ nhất (caliper) và kiểm định Wilcoxon
+    matched_df = pd.DataFrame(pairs).sort_values("distance")
+    caliper = matched_df["distance"].quantile(0.5)
+    strict_matched = matched_df[matched_df["distance"] <= caliper].copy()
+
+    diff = strict_matched["gia_ty_khong_nt"] - strict_matched["gia_ty_missing"]
+    if np.allclose(diff, 0):
+        p_value = 1.0
+    else:
+        _, p_value = stats.wilcoxon(
+            strict_matched["gia_ty_khong_nt"],
+            strict_matched["gia_ty_missing"],
+        )
+
+    summary = pd.DataFrame({
+        "Chỉ số": [
+            "Số cặp mẫu tương đồng (sau lọc ngưỡng)",
+            "Giá trung bình - Không nội thất/Thô (tỷ)",
+            "Giá trung bình - Nhóm Missing (tỷ)",
+            "Giá trung vị - Không nội thất/Thô (tỷ)",
+            "Giá trung vị - Nhóm Missing (tỷ)",
+            "Chênh lệch tuyệt đối trung vị giữa các cặp (tỷ)",
+            "p-value (Wilcoxon signed-rank test)",
+        ],
+        "Giá trị": [
+            f"{len(strict_matched)}",
+            f"{strict_matched['gia_ty_khong_nt'].mean():.2f}",
+            f"{strict_matched['gia_ty_missing'].mean():.2f}",
+            f"{strict_matched['gia_ty_khong_nt'].median():.2f}",
+            f"{strict_matched['gia_ty_missing'].median():.2f}",
+            f"{strict_matched['chenh_lech_gia_ty'].median():.2f}",
+            f"{p_value:.4f}",
+        ],
+    })
+    return summary, strict_matched
+
+
 def xu_ly_missing_va_encode(df_step2):
     """Bước 3: Tạo cờ missing, điền khuyết theo nhóm và thực hiện Ordinal / One-Hot Encoding."""
     df = df_step2.copy()
@@ -206,7 +311,13 @@ def xu_ly_missing_va_encode(df_step2):
         df[col] = df[col].fillna(df.groupby("loai_bds")[col].transform("median"))
         df[col] = df[col].fillna(df[col].median())
 
-    # Bước 3.3: Chuẩn hóa Unicode NFC cho Loại tin và dùng OrdinalEncoder (đúng chuẩn Slide 40)
+    # Bước 3.3: Điền 'Chưa rõ' = 'Không nội thất/Thô' (dựa trên thực nghiệm Matching + Wilcoxon) rồi OrdinalEncoder
+    df["noi_that_nhom"] = df["noi_that_nhom"].replace({"Chưa rõ": "Không nội thất/Thô"})
+    ord_noi_that = [["Không nội thất/Thô", "Cơ bản", "Đầy đủ"]]
+    ord_enc_nt = OrdinalEncoder(categories=ord_noi_that)
+    df["noi_that_ord"] = ord_enc_nt.fit_transform(df[["noi_that_nhom"]]).astype(int)
+
+    # Bước 3.4: Chuẩn hóa Unicode NFC cho Loại tin và dùng OrdinalEncoder (đúng chuẩn Slide 40)
     df["loai_tin_chuan"] = df["Loại tin"].apply(
         lambda x: unicodedata.normalize("NFC", str(x).strip()) if pd.notna(x) else "Tin thường"
     )
@@ -214,8 +325,8 @@ def xu_ly_missing_va_encode(df_step2):
     ord_enc = OrdinalEncoder(categories=ord_loai_tin)
     df["loai_tin_ord"] = ord_enc.fit_transform(df[["loai_tin_chuan"]]).astype(int)
 
-    # Bước 3.4: One-Hot Encoding bằng ColumnTransformer cho loai_bds, phap_ly_nhom, noi_that_nhom (chừa quan_huyen lại sau EDA)
-    cot_ohe = ["loai_bds", "phap_ly_nhom", "noi_that_nhom"]
+    # Bước 3.5: One-Hot Encoding bằng ColumnTransformer cho loai_bds, phap_ly_nhom (chừa quan_huyen lại sau EDA)
+    cot_ohe = ["loai_bds", "phap_ly_nhom"]
     ohe = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
     ct = ColumnTransformer(
         transformers=[("ohe", ohe, cot_ohe)],
@@ -241,6 +352,7 @@ if __name__ == "__main__":
     df_step1 = tien_xu_ly_buoc_1(df_raw)
     df_step2 = tien_xu_ly_buoc_2(df_step1)
     df_clean = xu_ly_missing_va_encode(df_step2)
+    summary_nt, _ = kiem_chung_noi_that_missing(df_clean)
 
     df_clean.to_csv(clean_path, index=False, encoding="utf-8-sig")
 
@@ -248,16 +360,20 @@ if __name__ == "__main__":
     print("Kích thước sau Bước 1 (lọc lỗi & chuẩn hóa giá/quận):", df_step1.shape)
     print("Kích thước sau Bước 2 (tách số, nhóm chữ, sửa tọa độ):", df_step2.shape)
     print("Kích thước cuối cùng (df_clean):", df_clean.shape)
+    print("\nKết quả thực nghiệm kiểm chứng Nội thất Missing vs Không nội thất/Thô:")
+    print(summary_nt.to_string(index=False))
     print("\nMissing còn lại trên các cột phân tích chính:")
     cot_chinh = [
         "gia_ty", "dien_tich_m2", "mat_tien_m", "duong_vao_m",
         "so_phong_ngu", "so_wc", "so_tang", "Latitude", "Longitude",
         "quan_huyen", "loai_bds", "phap_ly_nhom", "noi_that_nhom",
-        "loai_tin_ord",
+        "noi_that_ord", "loai_tin_ord",
     ]
     print(df_clean[cot_chinh].isna().sum())
-    print("\nSố cột One-Hot đã tạo:", len([c for c in df_clean.columns if c.startswith(("loai_bds_", "phap_ly_nhom_", "noi_that_nhom_"))]))
-    print("Phân bố loai_tin_ord:")
+    print("\nSố cột One-Hot đã tạo:", len([c for c in df_clean.columns if c.startswith(("loai_bds_", "phap_ly_nhom_"))]))
+    print("Phân bố noi_that_ord:")
+    print(df_clean["noi_that_ord"].value_counts().sort_index())
+    print("\nPhân bố loai_tin_ord:")
     print(df_clean["loai_tin_ord"].value_counts().sort_index())
     print("\nPhân bố loai_bds:")
     print(df_clean["loai_bds"].value_counts())
