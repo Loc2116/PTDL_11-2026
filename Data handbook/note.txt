@@ -2,7 +2,7 @@
 SO TAY QUYET DINH TIEN XU LY DU LIEU (PREPROCESSING DECISION LOG)
 Du an: Phan tich & Du doan Gia Bat Dong San TP.HCM (DS111 - Vai tro TV1)
 Du lieu nguon : Data/data_bds_scrapling_raw.csv (2.000 dong x 21 cot)
-Du lieu sach  : Data/df_clean.csv (1.839 dong x 51 cot)
+Du lieu sach  : Data/df_clean.csv (1.839 dong x 54 cot)
 Tu dien cot   : Data handbook/df_clean_dictionary.csv
 ================================================================================
 
@@ -19,14 +19,13 @@ PHAN 1: TONG QUAN BIEN DONG KICH THUOC QUA CAC BUOC
    - Xoa 30 dong co Khoang gia = "Thoa thuan" (bien muc tieu gia_ty bi NaN).
    - Tach so 5 cot dinh luong, trich xuat loai_bds, gom nhom phap_ly_nhom &
      noi_that_nhom, ep kieu ngay_dang / ngay_het_han, sua 22 toa do loi Ha Noi.
-4. Sau Buoc 3 (xu_ly_missing_va_encode)  : (1.839, 51)
+4. Sau Buoc 3 (xu_ly_missing_va_encode)  : (1.839, 54)
    - Tao 7 cot co chi bao thieu (_missing).
    - Dien khuyet 5 cot so bang median theo loai_bds.
-   - Dien Noi that "Chua ro" = "Khong noi that/Tho" (co thuc nghiem kiem chung
-     Nearest-Neighbor Matching + Wilcoxon p = 0.2041) -> OrdinalEncoder (noi_that_ord).
    - Chuan hoa Unicode NFC + OrdinalEncoder cho Loai tin -> loai_tin_ord.
-   - OneHotEncoder + ColumnTransformer cho loai_bds (4), phap_ly_nhom (5) -> 9 cot
-     nhi phan. Chua quan_huyen lai cho sau EDA/ANOVA.
+   - OneHotEncoder + ColumnTransformer cho loai_bds (4), phap_ly_nhom (5),
+     noi_that_nhom (4, giu "Chua ro" doc lap) -> 13 cot nhi phan. Chua quan_huyen
+     lai cho sau EDA/ANOVA.
 
 
 PHAN 2: QUYET DINH VA CO SO LY THUYET CHI TIET DEN TUNG FEATURE
@@ -152,25 +151,32 @@ PHAN 2: QUYET DINH VA CO SO LY THUYET CHI TIET DEN TUNG FEATURE
     co phap_ly_missing va OneHotEncoder (Slide 41 Bai02) giup bao toan tin hieu
     nay cho mo hinh.
 
-[10] Noi that  -->  noi_that_nhom  -->  noi_that_ord + noi_that_missing
+[10] Noi that  -->  noi_that_nhom  -->  4 cot One-Hot + noi_that_missing
 - Quyet dinh:
   + Chuan hoa 74 bien the chuoi ('Full.', 'Day du.', 'Tho', 'Nha tho.'...) ve
-    nhom thu tu, sau do dien khuyet "Chua ro" (875 dong thieu) = "Khong noi
-    that/Tho" -> con 3 muc: Khong noi that/Tho (980), Co ban (267), Day du (592).
-  + Van giu co noi_that_missing (1 cho 875 dong thieu ban dau) de bao toan dau
-    tich du lieu goc.
-  + Chuyen tu OneHotEncoder sang OrdinalEncoder (noi_that_ord: 0 = Khong noi
-    that/Tho, 1 = Co ban, 2 = Day du).
-- Co so ly thuyet & thuc nghiem:
-  + Thuc nghiem ghep cap tuong dong (1-NN Euclidean Matching tren cung quan_huyen,
-    loai_bds, phap_ly_nhom + 8 bien kich thuoc/vi tri da chuan hoa, loc caliper
-    50%) cho thay tren 47 cap tuong dong: gia trung vi nhom "Khong noi that/Tho"
-    la 18.50 ty so voi nhom "Missing" la 18.90 ty, kiem dinh Wilcoxon cho
-    p-value = 0.2041 (> 0.05) -> khong co su khac biet co y nghia thong ke ve gia
-    giua hai nhom nay.
-  + Ket hop gia dinh MNAR (nha cu/nha trong thuong bi bo trong muc Noi that),
-    viec gop "Chua ro" vao "Khong noi that/Tho" va dung OrdinalEncoder dung chuan
-    Slide 40 Bai02 giup giam chieu va phan anh dung thu bac hoan thien noi that.
+    4 nhom: Chua ro (875), Day du (592), Co ban (267), Khong noi that/Tho (105).
+  + Gan co noi_that_missing (1 cho 875 dong thieu).
+  + Chon OneHotEncoder 4 nhom (giu "Chua ro" doc lap -> 4 cot nhi phan) thay vi
+    gom "Chua ro" vao "Khong noi that/Tho" va OrdinalEncoder.
+- Co so ly thuyet & thuc nghiem (xem chi tiet tai thinghiem_noithat.ipynb):
+  + Ty le missing qua cao (~50% bo du lieu): Tren tap raw 2.000 dong, Noi that
+    thieu toi 51.15% (1.023 dong); tren tap sach 1.839 dong van thieu 47.58%
+    (875 dong; rieng Nha mat pho thieu toi 60.40%). Khi gan mot nua du lieu bi
+    thieu (MNAR), viec co gang dien khuyet bang mode hay ep gop vao mot muc co
+    dinh se gay meo phan phoi va sai lech nghiem trong.
+  + Khong the ap dat thu tu Ordinal cho nhom thieu: Vi giu lai nhan "Chua ro"
+    de phan anh trung thuc phan du lieu missing qua lon nay, ma "Chua ro" khong
+    mang thu tu thap hon hay cao hon "Khong noi that/Tho", nen dung OneHotEncoder
+    4 nhom (Slide 38 & 41 Bai02) la phu hop nhat thay vi OrdinalEncoder.
+  + Kiem chung dao chieu ghep cap (Reverse 1-NN Matching trong cung Quan + Loai
+    BDS + Phap ly cho 875 can thieu) cho thay day la TAP HON HOP: 52.0% (455)
+    gan nhom "Day du", 26.4% (231) gan "Co ban", chi 7.2% (63) gan "Khong noi
+    that/Tho" (con lai 126 khong co cap khop). Gom cum NearestCentroid toan tap
+    cung cho 40.1% Co ban, 32.6% Day du, 27.3% Khong noi that/Tho.
+  + Neu gop "Chua ro" vao "Khong noi that/Tho" se gan nhan sai cho ~78% can
+    thieu von gan Day du/Co ban. Trong khi so sanh 5-fold CV (log1p(gia_ty)),
+    OneHot 4 nhom dat R2 tuong duong (Ridge R2 = 0.6746, RF R2 = 0.8684) ma van
+    trung thuc tuyet doi voi du lieu goc.
 
 [11] Loai tin  -->  loai_tin_chuan  -->  loai_tin_ord
 - Quyet dinh:
