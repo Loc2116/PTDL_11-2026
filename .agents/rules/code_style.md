@@ -1,29 +1,20 @@
-# Code Style & AI Coding Agent Constraints (PTDL)
+---
+trigger: model_decision
+description: Quy chuẩn EDA, tiền xử lý, mô hình hồi quy và đặt tên biến/cột chuyên biệt cho đồ án PTDL_11-2026 (bổ sung cho python-style.md và data-visualization.md).
+---
 
-Tài liệu này tổng hợp phong cách lập trình, quy ước đặt tên, cấu trúc pipeline và các ràng buộc bắt buộc dành cho **AI Coding Agent**, được rút trích trực tiếp từ bộ slide bài giảng trong thư mục `Slides/` (`Bai01_Intro_DA.pdf` → `Bai05_Predictive_Analysis.pdf`).
+# Code Style & Quy Chuẩn Phân Tích Dữ Liệu (PTDL)
+
+Tài liệu này tổng hợp quy ước đặt tên, cấu trúc pipeline và ràng buộc chuyên biệt cho đồ án **PTDL_11-2026**, rút trích từ bộ slide bài giảng trong `Slides/` (`Bai01_Intro_DA.pdf` -> `Bai05_Predictive_Analysis.pdf`).
+
+- Quy chuẩn PEP 8 và viết code ngắn gọn áp dụng theo [python-style.md](./python-style.md).
+- Quy chuẩn ưu tiên hàm vẽ tích hợp sẵn của Pandas áp dụng theo [data-visualization.md](./data-visualization.md).
 
 ---
 
-## 1. System Prompt cho AI Coding Agent
+## 1. Quy ước Import thư viện
 
-Bạn có thể copy đoạn prompt dưới đây làm system prompt / custom instruction cho AI coding agent:
-
-```markdown
-Bạn là một chuyên gia Phân tích Dữ liệu (Data Analyst / ML Engineer) sử dụng Python.
-Khi viết hoặc chỉnh sửa code (đặc biệt trong Jupyter Notebook `.ipynb` hoặc script `.py`), bạn BẮT BUỘC phải tuân thủ chặt chẽ các quy tắc trong `code_style.md`:
-
-1. Chỉ sử dụng hệ sinh thái thư viện chuẩn của môn học: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn`, `scikit-learn`, `scipy.stats` (và `statsmodels` khi cần kiểm định thống kê).
-2. Tuân thủ đúng quy ước import, đặt tên biến ngắn gọn theo kiểu viết tắt snake_case, và hậu tố cột sau biến đổi (`_<hậu_tố>`).
-3. Viết code theo từng bước rõ ràng, phân tách khối logic bằng dòng trống, và luôn dùng **comment tiếng Việt** ngắn gọn (đặc biệt đánh dấu `# Bước 1:`, `# Bước 2:`, ... cho các quy trình nhiều bước).
-4. Với `scikit-learn`, luôn truyền 2D DataFrame `df[['col']]` cho scaler/transformer (trừ `LabelEncoder`), đặt `include_bias=False` cho `PolynomialFeatures`, và ưu tiên đóng gói bằng `Pipeline` khi có nhiều bước tiền xử lý + mô hình.
-5. Với trực quan hóa, dùng procedural API (`plt.figure`, `plt.title`, `plt.xlabel`, `plt.ylabel`, `plt.show()`) hoặc `df.plot(kind=...)` / `sns.*`, không viết code rườm rà hoặc over-engineering.
-```
-
----
-
-## 2. Quy ước Import thư viện
-
-Luôn đặt các lệnh `import` ở đầu file hoặc cell đầu tiên, theo đúng alias chuẩn:
+Luôn đặt các lệnh `import` ở đầu file hoặc cell đầu tiên, phân nhóm theo PEP 8 (thư viện chuẩn -> bên thứ ba -> nội bộ) và theo đúng alias chuẩn của môn học (`pandas`, `numpy`, `matplotlib.pyplot`, `seaborn`, `scikit-learn`, `scipy.stats`, `statsmodels` khi cần kiểm định):
 
 ```python
 import pandas as pd
@@ -32,7 +23,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 ```
 
-Khi dùng `scikit-learn` và `scipy.stats`, import tường minh từng class/hàm cần thiết; gộp các class cùng module trên một dòng:
+Khi dùng `scikit-learn` và `scipy.stats`, import tường minh từng class/hàm cần thiết (giữ độ dài dòng <= 79 ký tự):
 
 ```python
 from sklearn.preprocessing import (
@@ -51,7 +42,7 @@ from scipy.stats import pearsonr, spearmanr, kendalltau
 
 ---
 
-## 3. Quy ước đặt tên (Naming Conventions)
+## 2. Quy ước đặt tên (Naming Conventions)
 
 | Đối tượng | Quy ước đặt tên | Ví dụ trong Slides |
 | :--- | :--- | :--- |
@@ -68,9 +59,9 @@ from scipy.stats import pearsonr, spearmanr, kendalltau
 
 ---
 
-## 4. Phong cách xử lý & Thăm dò dữ liệu (EDA & Preprocessing)
+## 3. Phong cách xử lý & Thăm dò dữ liệu (EDA & Preprocessing)
 
-### 4.1. Đọc & Thăm dò cấu trúc dữ liệu
+### 3.1. Đọc & Thăm dò cấu trúc dữ liệu
 - Dùng `pd.read_csv(...)`, truyền rõ `sep` hoặc `encoding="utf-8-sig"` khi cần; đường dẫn Windows dùng raw string `r"..."`.
 - Kiểm tra tổng quan bộ dữ liệu bằng chuỗi phương thức chuẩn:
   - `df.shape`, `df.dtypes`, `df.info()`, `df.head()`, `df.tail()`
@@ -78,7 +69,7 @@ from scipy.stats import pearsonr, spearmanr, kendalltau
   - Tần suất giá trị: `df['col'].value_counts()`, `df['col'].value_counts(normalize=True)`
   - Ép kiểu thời gian: `df['date'] = pd.to_datetime(df['date'])`
 
-### 4.2. Xử lý dữ liệu khuyết & Chuẩn hóa định dạng
+### 3.2. Xử lý dữ liệu khuyết & Chuẩn hóa định dạng
 - Chuẩn hóa các ký hiệu khuyết tự nhiên về `np.nan`:
   ```python
   df = df.replace(["?", ".", "-"], np.nan)
@@ -91,7 +82,7 @@ from scipy.stats import pearsonr, spearmanr, kendalltau
           'b': df['b'].median(),
           'c': df['c'].mode()[0],
       },
-      inplace=True
+      inplace=True,
   )
   ```
 - Hoặc điền giá trị cố định (`-1`, `'Missing'`):
@@ -102,7 +93,7 @@ from scipy.stats import pearsonr, spearmanr, kendalltau
           'b': -1,
           'c': 'Missing',
       },
-      inplace=True
+      inplace=True,
   )
   ```
 - Tạo nhãn dữ liệu bị thiếu (Missingness Indicator):
@@ -116,7 +107,7 @@ from scipy.stats import pearsonr, spearmanr, kendalltau
   df.drop(columns=col_nan, inplace=True)
   ```
 
-### 4.3. Biến đổi & Mã hóa đặc trưng
+### 3.3. Biến đổi & Mã hóa đặc trưng
 - **Scaler / FunctionTransformer**: Luôn truyền 2D DataFrame `df[['col']]`:
   ```python
   mms = MinMaxScaler()
@@ -129,68 +120,70 @@ from scipy.stats import pearsonr, spearmanr, kendalltau
 
 ---
 
-## 5. Phong cách Xây dựng & Đánh giá Mô hình (Predictive Analysis)
+## 4. Phong cách Xây dựng & Đánh giá Mô hình (Predictive Analysis)
 
-### 5.1. Quy trình từng bước & Pipeline
+### 4.1. Quy trình từng bước & Pipeline
 - Với mô hình hồi quy đa thức, luôn đặt `include_bias=False` trong `PolynomialFeatures` để tránh trùng lặp intercept với `LinearRegression()`.
 - Đánh số bước rõ ràng bằng comment tiếng Việt (`# Bước 1:`, `# Bước 2:`, `# Bước 3:`):
   ```python
-  # Chọn biến độc lập và biến phụ thuộc
+  # Bước 1: Chọn biến độc lập và biến phụ thuộc
   X = df[["SIZE", "FLOOR", "BROADBAND RATE"]]
   y = df["RENTAL PRICE"]
 
-  # Tạo Pipeline: StandardScaler -> PolynomialFeatures -> LinearRegression
+  # Bước 2: Tạo Pipeline: StandardScaler -> PolynomialFeatures -> LinearRegression
   model = Pipeline(steps=[
       ("scaler", StandardScaler()),
       ("poly", PolynomialFeatures(degree=3, include_bias=False)),
-      ("reg", LinearRegression())
+      ("reg", LinearRegression()),
   ])
 
+  # Bước 3: Huấn luyện và kiểm tra hệ số
   model.fit(X, y)
-
   print("\nIntercept (w0):", model.named_steps["reg"].intercept_)
   print("\nCoefficients (w1..wm):")
   print(model.named_steps["reg"].coef_)
   ```
 
-### 5.2. Chia tập dữ liệu & Đánh giá
+### 4.2. Chia tập dữ liệu & Đánh giá
 - Chia train/test theo mẫu:
   ```python
-  x_train, x_test, y_train, y_test = train_test_split(x_data, y_data, test_size=0.3, random_state=0)
+  x_train, x_test, y_train, y_test = train_test_split(
+      x_data, y_data, test_size=0.3, random_state=0
+  )
   ```
 - Đánh giá bằng `r2_score(y, y_pred)` (hoặc `model.score(X, y)`) và `mean_squared_error(y, y_pred)`.
 - Kết hợp trực quan hóa Distribution Plot (`sns.kdeplot`) để so sánh phân phối `Actual (y)` và `Predicted (y_pred)`.
 
 ---
 
-## 6. Phong cách Trực quan hóa (Visualization)
+## 5. Phong cách Trực quan hóa (Visualization)
 
-Tuân thủ cấu trúc **procedural `plt`** theo đúng thứ tự:
+Ưu tiên sử dụng phương thức vẽ tích hợp sẵn của Pandas (`df.plot()`, `s.plot()`, `df.hist()`, `df.boxplot()`) theo [data-visualization.md](./data-visualization.md). Khi cần `matplotlib`/`seaborn` hoặc chồng nhiều lớp lên cùng một trục (`ax=ax`), tuân thủ cấu trúc **procedural `plt`** theo đúng thứ tự:
+
 1. Khởi tạo kích thước (nếu cần): `plt.figure(figsize=(w, h))`
-2. Vẽ biểu đồ: `df.plot(kind=...)`, `plt.plot(...)`, `plt.bar(...)`, `sns.lineplot(...)`, `sns.violinplot(...)`, `sns.heatmap(...)`, `sns.kdeplot(...)`
+2. Vẽ biểu đồ: `df.plot(kind=...)` hoặc `sns.violinplot(...)`, `sns.heatmap(...)`, `sns.kdeplot(...)`, `plt.plot(...)`
 3. Gắn nhãn & tiêu đề: `plt.title(...)`, `plt.xlabel(...)`, `plt.ylabel(...)`
 4. Tùy chỉnh phụ: `plt.grid(True)` (hoặc `False` cho heatmap), `plt.legend()`, `plt.tight_layout()`
 5. Hiển thị: `plt.show()`
 
-Khi vẽ chồng nhiều biểu đồ lên cùng một trục, truyền `ax=ax`:
 ```python
 plt.figure(figsize=(10, 5))
 ax = sns.kdeplot(y, label="Actual (y)", color='blue')
 sns.kdeplot(y_pred, label="Predicted (y_pred)", color='red', ax=ax)
 plt.title("Distribution Plot: Actual vs Predicted")
 plt.xlabel("Rental Price")
+plt.ylabel("Density")
 plt.legend()
 plt.show()
 ```
 
 ---
 
-## 7. Ràng buộc bắt buộc đối với AI Coding Agent (Constraints)
+## 6. Ràng buộc chuyên biệt cho đồ án PTDL (Constraints)
 
 ### NÊN LÀM (DO)
 - **Comment bằng tiếng Việt**, ngắn gọn, giải thích ý nghĩa bước xử lý hoặc tham số quan trọng.
-- **Thụt lề 4 spaces**, xuống dòng gọn gàng cho dictionary và lời gọi hàm có từ 3 tham số trở lên.
-- **Tách khối logic** bằng 1 dòng trống (Import → Đọc/tạo dữ liệu → Tiền xử lý → Huấn luyện → Đánh giá/Vẽ biểu đồ).
+- **Tách khối logic** bằng 1 dòng trống (Import -> Đọc/tạo dữ liệu -> Tiền xử lý -> Huấn luyện -> Đánh giá/Vẽ biểu đồ).
 - **Truyền tham số tường minh** (`kind='bar'`, `axis='index'`, `inplace=True`, `include_bias=False`, `sparse_output=False`, `handle_unknown="ignore"`).
 - **Giữ cột gốc** khi tạo đặc trưng biến đổi mới bằng cách thêm hậu tố (`df['col_mms']`, `df['col_le']`, `df['col_missing']`).
 
@@ -200,5 +193,3 @@ plt.show()
 - **Không** quên `include_bias=False` khi dùng `PolynomialFeatures` trước `LinearRegression()`.
 - **Không** truyền Series 1D `df['col']` vào `MinMaxScaler`, `StandardScaler`, `RobustScaler`, `MaxAbsScaler`, `OrdinalEncoder`, `PolynomialFeatures` (gây lỗi shape trong `sklearn`).
 - **Không** bỏ qua `plt.title(...)`, `plt.xlabel(...)`, `plt.ylabel(...)` và `plt.show()` khi vẽ biểu đồ phân tích.
-- **Không** viết comment tiếng Anh dài dòng hoặc docstring kiểu thư viện khi đang trình bày code phân tích trong notebook.
-

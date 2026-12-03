@@ -14,4 +14,4 @@ description: Quy chuẩn viết, chỉnh sửa và review mã nguồn Python (.p
 - **Phân biệt `.py` và `.ipynb`:**
   - Với script/module `.py`: viết docstring chuẩn **PEP 257** đầy đủ cho module, class và hàm khi cần thiết.
   - Với notebook phân tích (`.ipynb`): giữ cấu trúc tuyến tính theo từng bước (`# Bước 1:`, ...) kèm comment tiếng Việt ngắn gọn; tránh OOP/class phức tạp hoặc docstring dài dòng kiểu thư viện.
-- **Quy chuẩn đồ án PTDL:** Tuân thủ quy ước đặt tên, đầu vào 2D (`df[['col']]`) cho scaler/transformer, `include_bias=False` cho `PolynomialFeatures` và hệ sinh thái thư viện chuẩn tại [code_style.md](../../requirement/code_style.md).
+- **Quy chuẩn đồ án PTDL:** Tuân thủ quy ước đặt tên, đầu vào 2D (`df[['col']]`) cho scaler/transformer, `include_bias=False` cho `PolynomialFeatures` và hệ sinh thái thư viện chuẩn tại [code_style.md](./code_style.md).
