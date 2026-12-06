@@ -5,7 +5,7 @@ description: Quy chuẩn EDA, tiền xử lý, mô hình hồi quy và đặt t�
 
 # Code Style & Quy Chuẩn Phân Tích Dữ Liệu (PTDL)
 
-Tài liệu này tổng hợp quy ước đặt tên, cấu trúc pipeline và ràng buộc chuyên biệt cho đồ án **PTDL_11-2026**, rút trích từ bộ slide bài giảng trong `Slides/` (`Bai01_Intro_DA.pdf` -> `Bai05_Predictive_Analysis.pdf`).
+Tài liệu này tổng hợp quy ước đặt tên, cấu trúc pipeline và ràng buộc chuyên biệt cho đồ án **PTDL_11-2026**, rút trích từ bộ slide bài giảng trong `slides/` (`Bai01_Intro_DA.pdf` -> `Bai05_Predictive_Analysis.pdf`).
 
 - Quy chuẩn PEP 8 và viết code ngắn gọn áp dụng theo [python-style.md](./python-style.md).
 - Quy chuẩn ưu tiên hàm vẽ tích hợp sẵn của Pandas áp dụng theo [data-visualization.md](./data-visualization.md).

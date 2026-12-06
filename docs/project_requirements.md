@@ -1,12 +1,12 @@
 # Bản Đồ Thực Thi Đồ Án Môn DS111 (Phân Tích Dữ Liệu)
 
-Tài liệu này tổng hợp toàn bộ yêu cầu từ [Template_DS111.docx](file:///C:/Users/ADMIN/Downloads/PTDL/Template_DS111.docx) và các ghi chú thực chiến trên lớp từ [Note_PTDL.txt](file:///C:/Users/ADMIN/Downloads/PTDL/Note_PTDL.txt) để làm kim chỉ nam thực thi đồ án.
+Tài liệu này tổng hợp toàn bộ yêu cầu từ [Template_DS111.docx](./templates/Template_DS111.docx) và các ghi chú thực chiến trên lớp từ [course_notes.txt](./course_notes.txt) để làm kim chỉ nam thực thi đồ án.
 
 ---
 
 ## 1. Sơ đồ Pipeline tổng thể
 
-![Pipeline thực thi đồ án DS111](Ảnh/pipeline_ds111.png)
+![Pipeline thực thi đồ án DS111](../assets/project_pipeline_diagram.png)
 
 ```mermaid
 flowchart TD
@@ -27,7 +27,7 @@ flowchart TD
 
 ## 2. Chi tiết từng giai đoạn (Map Template & Note)
 
-| Giai đoạn | Yêu cầu kỹ thuật ([Note_PTDL.txt](file:///C:/Users/ADMIN/Downloads/PTDL/Note_PTDL.txt)) | Yêu cầu báo cáo ([Template_DS111.docx](file:///C:/Users/ADMIN/Downloads/PTDL/Template_DS111.docx)) |
+| Giai đoạn | Yêu cầu kỹ thuật ([course_notes.txt](./course_notes.txt)) | Yêu cầu báo cáo ([Template_DS111.docx](./templates/Template_DS111.docx)) |
 | :--- | :--- | :--- |
 | **1. Bài toán & Triết lý** | Xác định rõ **Goal – Metric – Key Result** (động cơ + chỉ số đo + hành động đề xuất). | **Mục GIỚI THIỆU** (2 đoạn văn, ~10 dòng/nửa trang, **không gạch đầu dòng**): trả lời Làm gì, Mục tiêu, Công cụ/Giải pháp, Kết quả + Cam kết minh bạch dữ liệu/AI. |
 | **2. Dữ liệu** | Tự cào (Chợ Tốt, BĐS...) để đạt mức **Case Study (8.5–10đ)**; tối thiểu **15 cột, 200 mẫu**. | **Mục MÔ TẢ BỘ DỮ LỆU** (bắt buộc, 1–2 trang): Bảng mô tả cột (`STT \| Tên cột \| Kiểu dữ liệu \| Phạm vi \| Giải thích`), thống kê dòng/cột/missing, trình bày các bước tự thu thập. |
@@ -44,7 +44,7 @@ flowchart TD
 ## 3. Checklist chống mất điểm & Chuẩn bị bảo vệ
 
 ### Các lỗi bị trừ điểm nặng
-- [ ] **Không** tự ý sửa cấu trúc/style của [Template_DS111.docx](file:///C:/Users/ADMIN/Downloads/PTDL/Template_DS111.docx) (**-2 điểm**).
+- [ ] **Không** tự ý sửa cấu trúc/style của [Template_DS111.docx](./templates/Template_DS111.docx) (**-2 điểm**).
 - [ ] **Không** trình bày sai định dạng Tài liệu tham khảo `[TLTK]` (**-1 điểm**); hạn chế trích dẫn blog công nghệ, Wikipedia, Facebook, YouTube.
 - [ ] **Không** đưa code vào phần nội dung chính báo cáo, **không** thêm Lời cảm ơn / Tóm tắt / Mục lục, **không** nén file khi nộp (**-0.5 điểm/lần**).
 - [ ] **Không** thiếu cam kết minh bạch nguồn dữ liệu / dự án mẫu ở phần Giới thiệu (copy nguyên văn trên Internet sẽ nhận **0 điểm**).
