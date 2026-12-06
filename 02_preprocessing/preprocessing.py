@@ -1,5 +1,7 @@
 import re
 import unicodedata
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder
@@ -234,8 +236,9 @@ def xu_ly_missing_va_encode(df_step2):
 
 
 if __name__ == "__main__":
-    raw_path = r"C:\Users\ADMIN\Downloads\PTDL\Data\data_bds_scrapling_raw.csv"
-    clean_path = r"C:\Users\ADMIN\Downloads\PTDL\Data\df_clean.csv"
+    repo_root = Path(__file__).resolve().parents[1]
+    raw_path = repo_root / "data" / "raw" / "raw_listings.csv"
+    clean_path = repo_root / "data" / "processed" / "clean_listings.csv"
 
     df_raw = pd.read_csv(raw_path, encoding="utf-8-sig")
     df_step1 = tien_xu_ly_buoc_1(df_raw)

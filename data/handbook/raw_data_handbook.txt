@@ -1,6 +1,6 @@
 ================================================================================
 RAW DATA HANDBOOK - KIEM TOAN & DANH GIA CHAT LUONG DU LIEU THO
-Nguon du lieu: Data/data_bds_scrapling_raw.csv
+Nguon du lieu: data/raw/raw_listings.csv
 ================================================================================
 
 PHAN 1: KIEM TRA KICH THUOC BO DU LIEU, CAC COT VA CAU TRUC DU LIEU
