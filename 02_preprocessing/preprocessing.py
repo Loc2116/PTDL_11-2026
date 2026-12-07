@@ -8,41 +8,6 @@ from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 
 
-# Ánh xạ các Phường/Xã mới (sau 07/2025) và Quận cũ (Q2, Q9) về hệ hành chính 2021-2025 (22 đơn vị cấp huyện TP.HCM)
-PHUONG_XA_TO_QUAN = {
-    "Quận 2": "Thành phố Thủ Đức",
-    "Quận 9": "Thành phố Thủ Đức",
-    "Phường Bình Trưng": "Thành phố Thủ Đức",
-    "Phường Long Bình": "Thành phố Thủ Đức",
-    "Phường Long Trường": "Thành phố Thủ Đức",
-    "Phường Hiệp Bình": "Thành phố Thủ Đức",
-    "Phường Phước Long": "Thành phố Thủ Đức",
-    "Phường Cát Lái": "Thành phố Thủ Đức",
-    "Phường Long Phước": "Thành phố Thủ Đức",
-    "Phường An Khánh": "Thành phố Thủ Đức",
-    "Phường Tam Bình": "Thành phố Thủ Đức",
-    "Phường Tăng Nhơn Phú": "Thành phố Thủ Đức",
-    "Xã Nhà Bè": "Huyện Nhà Bè",
-    "Phường Tân Mỹ": "Quận 7",
-    "Phường Phú Thuận": "Quận 7",
-    "Phường Tân Hưng": "Quận 7",
-    "Phường Tân Thuận": "Quận 7",
-    "Phường Gò Vấp": "Quận Gò Vấp",
-    "Phường An Nhơn": "Quận Gò Vấp",
-    "Phường Hạnh Thông": "Quận Gò Vấp",
-    "Phường Tân Sơn Nhì": "Quận Tân Phú",
-    "Xã Bình Hưng": "Huyện Bình Chánh",
-    "Xã Tân Vĩnh Lộc": "Huyện Bình Chánh",
-    "Phường Sài Gòn": "Quận 1",
-    "Phường An Lạc": "Quận Bình Tân",
-    "Phường Xóm Chiếu": "Quận 4",
-    "Phường Thới An": "Quận 12",
-    "Phường Đông Hưng Thuận": "Quận 12",
-    "Phường Hòa Hưng": "Quận 10",
-    "Phường Thạnh Mỹ Tây": "Quận Bình Thạnh",
-}
-
-
 def tach_so_tu_chuoi(val):
     """Tách giá trị số thực từ chuỗi có đơn vị (định dạng VN: '.' là hàng nghìn, ',' là thập phân)."""
     if pd.isna(val):
@@ -80,15 +45,14 @@ def chuan_hoa_gia_ty(row):
 
 
 def trich_xuat_quan_huyen(dia_chi):
-    """Trích xuất Quận/Huyện từ cột Địa chỉ và chuẩn hóa về hệ 2021-2025."""
+    """Trích xuất khu vực Quận/Huyện từ cột Địa chỉ như bản raw."""
     if pd.isna(dia_chi):
         return np.nan
     parts = [p.strip() for p in str(dia_chi).split(",") if p.strip()]
     if len(parts) < 2:
         return np.nan
 
-    khu_vuc = parts[-2]
-    return PHUONG_XA_TO_QUAN.get(khu_vuc, khu_vuc)
+    return parts[-2]
 
 
 def trich_xuat_loai_bds(link):
@@ -107,14 +71,24 @@ def trich_xuat_loai_bds(link):
     return "Khác"
 
 
+def chuan_hoa_chuoi_nfc(val):
+    """Chuẩn hóa chuỗi về Unicode NFC và bỏ khoảng trắng thừa."""
+    return unicodedata.normalize("NFC", str(val).strip())
+
+
 def gom_nhom_phap_ly(val):
-    """Chuẩn hóa các biến thể của cột Pháp lý về 4 nhóm chính."""
+    """Chuẩn hóa các biến thể của cột Pháp lý về 5 nhóm chính."""
     if pd.isna(val):
         return "Chưa rõ"
-    s = str(val).strip().lower()
+    s = chuan_hoa_chuoi_nfc(val).lower()
     if "chờ sổ" in s:
         return "Đang chờ sổ"
-    if any(k in s for k in ["sổ", "so hong", "so do", "hoàn công", "chính chủ"]):
+    if "vi bằng" in s and "sổ" not in s:
+        return "Khác"
+    if any(
+        k in s
+        for k in ["sổ", "so hong", "so do", "hoàn công", "chính chủ", "shr"]
+    ):
         return "Sổ đỏ/Sổ hồng"
     if any(k in s for k in ["hợp đồng", "hđmb", "hdmb", "mua bán"]):
         return "Hợp đồng mua bán"
@@ -122,15 +96,33 @@ def gom_nhom_phap_ly(val):
 
 
 def gom_nhom_noi_that(val):
-    """Chuẩn hóa các biến thể của cột Nội thất về 4 nhóm thứ tự."""
+    """Chuẩn hóa các biến thể của cột Nội thất về 4 nhóm."""
     if pd.isna(val):
         return "Chưa rõ"
-    s = str(val).strip().lower()
-    if any(k in s for k in ["không", "thô", "trống", "nhà trống", "nguyên bản"]):
+    s = chuan_hoa_chuoi_nfc(val).lower()
+    if not s or s.isdigit():
+        return "Chưa rõ"
+    if any(
+        k in s
+        for k in ["không", "thô", "trống", "nhà trống", "nguyên bản"]
+    ):
         return "Không nội thất/Thô"
-    if any(k in s for k in ["đầy đủ", "full", "cao cấp", "đẹp", "hoàn thiện", "dọn vào"]):
+    if any(
+        k in s
+        for k in [
+            "đầy đủ", "full", "cao cấp", "đẹp", "hoàn thiện",
+            "dọn vào", "sang trọng", "xịn", "tiện nghi",
+            "tivi", "tủ lạnh", "máy lạnh",
+        ]
+    ):
         return "Đầy đủ"
-    if any(k in s for k in ["cơ bản", "tương đối"]):
+    if any(
+        k in s
+        for k in [
+            "cơ bản", "căn bản", "tương đối", "dính tường",
+            "liền tường", "có nt", "rèm", "một số",
+        ]
+    ):
         return "Cơ bản"
     return "Cơ bản"
 
@@ -191,32 +183,35 @@ def tien_xu_ly_buoc_2(df_step1):
     return df
 
 
-def xu_ly_missing_va_encode(df_step2):
-    """Bước 3: Tạo cờ missing, điền khuyết theo nhóm và thực hiện Ordinal / One-Hot Encoding."""
+def tao_co_missing_va_encode(df_step2):
+    """Bước 3: Tạo cờ missing và thực hiện Ordinal / One-Hot Encoding."""
     df = df_step2.copy()
 
-    # Bước 3.1: Tạo cờ dữ liệu bị thiếu (_missing) trước khi điền khuyết
-    cot_so_thieu = ["mat_tien_m", "duong_vao_m", "so_phong_ngu", "so_wc", "so_tang"]
+    # Bước 3.1: Tạo cờ dữ liệu bị thiếu (_missing) trước khi encode
+    cot_so_thieu = [
+        "mat_tien_m", "duong_vao_m", "so_phong_ngu", "so_wc", "so_tang"
+    ]
     for col in cot_so_thieu:
         df[f"{col}_missing"] = df[col].isna().astype(int)
 
     df["phap_ly_missing"] = df["Pháp lý"].isna().astype(int)
-    df["noi_that_missing"] = df["Nội thất"].isna().astype(int)
+    df["noi_that_missing"] = (
+        df["Nội thất"].isna() | (df["noi_that_nhom"] == "Chưa rõ")
+    ).astype(int)
 
-    # Bước 3.2: Điền khuyết giá trị số bằng trung vị (median) theo từng loại BĐS, fallback bằng median toàn cục
-    for col in cot_so_thieu:
-        df[col] = df[col].fillna(df.groupby("loai_bds")[col].transform("median"))
-        df[col] = df[col].fillna(df[col].median())
-
-    # Bước 3.3: Chuẩn hóa Unicode NFC cho Loại tin và dùng OrdinalEncoder (đúng chuẩn Slide 40)
+    # Bước 3.2: Chuẩn hóa NFC cho Loại tin và dùng OrdinalEncoder
     df["loai_tin_chuan"] = df["Loại tin"].apply(
-        lambda x: unicodedata.normalize("NFC", str(x).strip()) if pd.notna(x) else "Tin thường"
+        lambda x: chuan_hoa_chuoi_nfc(x) if pd.notna(x) else "Tin thường"
     )
-    ord_loai_tin = [["Tin thường", "Tin VIP Bạc", "Tin VIP Vàng", "Tin VIP Kim Cương"]]
+    ord_loai_tin = [
+        ["Tin thường", "Tin VIP Bạc", "Tin VIP Vàng", "Tin VIP Kim Cương"]
+    ]
     ord_enc = OrdinalEncoder(categories=ord_loai_tin)
-    df["loai_tin_ord"] = ord_enc.fit_transform(df[["loai_tin_chuan"]]).astype(int)
+    df["loai_tin_ord"] = ord_enc.fit_transform(
+        df[["loai_tin_chuan"]]
+    ).astype(int)
 
-    # Bước 3.4: One-Hot Encoding bằng ColumnTransformer cho loai_bds, phap_ly_nhom, noi_that_nhom (chừa quan_huyen lại sau EDA)
+    # Bước 3.3: One-Hot Encoding (chừa quan_huyen lại sau EDA)
     cot_ohe = ["loai_bds", "phap_ly_nhom", "noi_that_nhom"]
     ohe = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
     ct = ColumnTransformer(
@@ -224,7 +219,9 @@ def xu_ly_missing_va_encode(df_step2):
         remainder="drop",
     )
     x_one_hot = ct.fit_transform(df[cot_ohe])
-    feature_names = ct.named_transformers_["ohe"].get_feature_names_out(cot_ohe)
+    feature_names = ct.named_transformers_["ohe"].get_feature_names_out(
+        cot_ohe
+    )
     df_one_hot = pd.DataFrame(
         x_one_hot,
         columns=feature_names,
@@ -235,31 +232,70 @@ def xu_ly_missing_va_encode(df_step2):
     return df
 
 
+def dien_khuyet_du_lieu(df_not_impute):
+    """Bước 4 (tạm thời): Điền khuyết 5 cột số bằng median theo loai_bds."""
+    df = df_not_impute.copy()
+    cot_so_thieu = [
+        "mat_tien_m", "duong_vao_m", "so_phong_ngu", "so_wc", "so_tang"
+    ]
+
+    # Tạm điền median theo loai_bds, fallback median toàn cục (chưa chốt)
+    for col in cot_so_thieu:
+        df[col] = df[col].fillna(
+            df.groupby("loai_bds")[col].transform("median")
+        )
+        df[col] = df[col].fillna(df[col].median())
+
+    return df
+
+
 if __name__ == "__main__":
     repo_root = Path(__file__).resolve().parents[1]
     raw_path = repo_root / "data" / "raw" / "raw_listings.csv"
-    clean_path = repo_root / "data" / "processed" / "clean_listings.csv"
+    not_impute_path = (
+        repo_root / "data" / "processed" / "data_clean_notImpute.csv"
+    )
+    clean_path = repo_root / "data" / "processed" / "data_clean.csv"
 
     df_raw = pd.read_csv(raw_path, encoding="utf-8-sig")
     df_step1 = tien_xu_ly_buoc_1(df_raw)
     df_step2 = tien_xu_ly_buoc_2(df_step1)
-    df_clean = xu_ly_missing_va_encode(df_step2)
 
+    df_not_impute = tao_co_missing_va_encode(df_step2)
+    df_not_impute.to_csv(not_impute_path, index=False, encoding="utf-8-sig")
+
+    df_clean = dien_khuyet_du_lieu(df_not_impute)
     df_clean.to_csv(clean_path, index=False, encoding="utf-8-sig")
 
     print("Kích thước ban đầu (raw):", df_raw.shape)
-    print("Kích thước sau Bước 1 (lọc lỗi & chuẩn hóa giá/quận):", df_step1.shape)
-    print("Kích thước sau Bước 2 (tách số, nhóm chữ, sửa tọa độ):", df_step2.shape)
-    print("Kích thước cuối cùng (df_clean):", df_clean.shape)
-    print("\nMissing còn lại trên các cột phân tích chính:")
+    print(
+        "Kích thước sau Bước 1 (lọc lỗi & chuẩn hóa giá/quận):",
+        df_step1.shape,
+    )
+    print(
+        "Kích thước sau Bước 2 (tách số, nhóm chữ, sửa tọa độ):",
+        df_step2.shape,
+    )
+    print(
+        "Kích thước data_clean_notImpute (chưa điền khuyết):",
+        df_not_impute.shape,
+    )
+    print("Kích thước data_clean (đã điền khuyết):", df_clean.shape)
     cot_chinh = [
         "gia_ty", "dien_tich_m2", "mat_tien_m", "duong_vao_m",
         "so_phong_ngu", "so_wc", "so_tang", "Latitude", "Longitude",
         "quan_huyen", "loai_bds", "phap_ly_nhom", "noi_that_nhom",
         "loai_tin_ord",
     ]
+    print("\nMissing trên data_clean_notImpute:")
+    print(df_not_impute[cot_chinh].isna().sum())
+    print("\nMissing còn lại trên data_clean:")
     print(df_clean[cot_chinh].isna().sum())
-    print("\nSố cột One-Hot đã tạo:", len([c for c in df_clean.columns if c.startswith(("loai_bds_", "phap_ly_nhom_", "noi_that_nhom_"))]))
+    ohe_cols = [
+        c for c in df_clean.columns
+        if c.startswith(("loai_bds_", "phap_ly_nhom_", "noi_that_nhom_"))
+    ]
+    print("\nSố cột One-Hot đã tạo:", len(ohe_cols))
     print("Phân bố loai_tin_ord:")
     print(df_clean["loai_tin_ord"].value_counts().sort_index())
     print("\nPhân bố loai_bds:")
