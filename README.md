@@ -21,6 +21,8 @@ PTDL_11-2026/
 │   └── preprocessing.py
 ├── 03_eda/                             # Bước 3: Thăm dò dữ liệu & chọn đặc trưng
 │   └── eda_feature_selection.ipynb
+├── 04_modeling/                        # Bước 4: Huấn luyện & đánh giá mô hình
+├── 05_dashboard/                       # Bước 5: Dashboard trực quan & dự đoán
 ├── data/                               # Dữ liệu xuyên suốt các giai đoạn
 │   ├── raw/raw_listings.csv            # Dữ liệu thô (2.000 mẫu, 21 cột)
 │   ├── processed/clean_listings.csv    # Dữ liệu sau làm sạch & mã hóa
