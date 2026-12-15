@@ -10,6 +10,10 @@ from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder
 
+_PRE_DIR = str(Path(__file__).resolve().parents[1])
+if _PRE_DIR not in sys.path:
+    sys.path.insert(0, _PRE_DIR)
+
 from preprocessing import (
     chuan_hoa_gia_ty,
     gom_nhom_noi_that,
@@ -170,7 +174,7 @@ def transform_with_fitted(df_sub, fitted):
 def main():
     """Chia 80/20, fit trên Train, transform sang Test và xuất CSV."""
     sys.stdout.reconfigure(encoding="utf-8")
-    repo_root = Path(__file__).resolve().parents[1]
+    repo_root = Path(__file__).resolve().parents[2]
     raw_path = repo_root / "data" / "raw" / "raw_listings.csv"
     ref_path = repo_root / "data" / "processed" / "clean_listings_spatial.csv"
     cache_dir = repo_root / "data" / "external"

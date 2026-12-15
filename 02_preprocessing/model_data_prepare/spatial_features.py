@@ -818,7 +818,7 @@ def check_multicollinearity(df):
 def main():
     """Chạy toàn bộ pipeline tạo đặc trưng không gian PTDL_11-2026."""
     sys.stdout.reconfigure(encoding="utf-8")
-    repo_root = Path(__file__).resolve().parents[1]
+    repo_root = Path(__file__).resolve().parents[2]
     clean_path = repo_root / "data" / "processed" / "clean_listings.csv"
     raw_path = repo_root / "data" / "raw" / "raw_listings.csv"
     cache_dir = repo_root / "data" / "external"

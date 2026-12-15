@@ -1,3 +1,4 @@
+import math
 import re
 import unicodedata
 from pathlib import Path
@@ -6,6 +7,42 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder
 from sklearn.compose import ColumnTransformer
+
+
+# Ánh xạ phường/xã mới & quận cũ về 22 đơn vị hành chính TP.HCM (cho Model)
+PHUONG_XA_TO_QUAN = {
+    "Quận 2": "Thành phố Thủ Đức",
+    "Quận 9": "Thành phố Thủ Đức",
+    "Phường Bình Trưng": "Thành phố Thủ Đức",
+    "Phường Long Bình": "Thành phố Thủ Đức",
+    "Phường Long Trường": "Thành phố Thủ Đức",
+    "Phường Hiệp Bình": "Thành phố Thủ Đức",
+    "Phường Phước Long": "Thành phố Thủ Đức",
+    "Phường Cát Lái": "Thành phố Thủ Đức",
+    "Phường Long Phước": "Thành phố Thủ Đức",
+    "Phường An Khánh": "Thành phố Thủ Đức",
+    "Phường Tam Bình": "Thành phố Thủ Đức",
+    "Phường Tăng Nhơn Phú": "Thành phố Thủ Đức",
+    "Xã Nhà Bè": "Huyện Nhà Bè",
+    "Phường Tân Mỹ": "Quận 7",
+    "Phường Phú Thuận": "Quận 7",
+    "Phường Tân Hưng": "Quận 7",
+    "Phường Tân Hưng Thuận": "Quận 12",
+    "Phường Tân Thuận": "Quận 7",
+    "Phường Gò Vấp": "Quận Gò Vấp",
+    "Phường An Nhơn": "Quận Gò Vấp",
+    "Phường Hạnh Thông": "Quận Gò Vấp",
+    "Phường Tân Sơn Nhì": "Quận Tân Phú",
+    "Xã Bình Hưng": "Huyện Bình Chánh",
+    "Xã Tân Vĩnh Lộc": "Huyện Bình Chánh",
+    "Phường Sài Gòn": "Quận 1",
+    "Phường An Lạc": "Quận Bình Tân",
+    "Phường Xóm Chiếu": "Quận 4",
+    "Phường Thới An": "Quận 12",
+    "Phường Đông Hưng Thuận": "Quận 12",
+    "Phường Hòa Hưng": "Quận 10",
+    "Phường Thạnh Mỹ Tây": "Quận Bình Thạnh",
+}
 
 
 def tach_so_tu_chuoi(val):
@@ -53,6 +90,14 @@ def trich_xuat_quan_huyen(dia_chi):
         return np.nan
 
     return parts[-2]
+
+
+def chuan_hoa_quan_huyen(khu_vuc):
+    """Chuẩn hóa tên phường/quận về 22 đơn vị cấp huyện (2021-2025)."""
+    if pd.isna(khu_vuc):
+        return np.nan
+    s = str(khu_vuc).strip()
+    return PHUONG_XA_TO_QUAN.get(s, s)
 
 
 def trich_xuat_loai_bds(link):
@@ -183,11 +228,228 @@ def tien_xu_ly_buoc_2(df_step1):
     return df
 
 
+# Bộ mẫu regex khôi phục giá trị thiếu từ Tiêu đề & Mô tả
+PAT_TRAP_MT = re.compile(
+    r"(?:cách|ra|tới|đến)\s+(?:mặt\s*tiền|\bmt\b)\s*"
+    r"\d+(?:[.,]\d+)?\s*(?:m|mét)\b"
+    r"|(?:mặt\s*tiền|\bmt\b)\s+(?:đường|hẻm|trước|sau)\s*"
+    r"(?:rộng|lớn)?\s*\d+(?:[.,]\d+)?\s*(?:m|mét)\b"
+)
+PAT_MT_KW = re.compile(
+    r"(?<!đường\s)(?<!hẻm\s)(?<!ngõ\s)(?<!lề\s)"
+    r"(?:mặt\s*tiền|bề\s*ngang|ngang|\bmt\b)\s*"
+    r"(?:nhà|đất|lớn|rộng|đẹp|chuẩn|vuông)?\s*[:=]?\s*"
+    r"(\d+(?:[.,]\d+)?)\s*(?:m|mét)\b"
+)
+PAT_MT_DIM = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*(?:m|mét)?\s*[x×*]\s*"
+    r"(\d+(?:[.,]\d+)?)\s*(?:m|mét)?\b"
+)
+PAT_MT_RONG = re.compile(
+    r"(?<!mở\s)(?<!đường\s)(?<!sá\s)(?<!hẻm\s)(?<!ngõ\s)"
+    r"(?<!vỉa\s)(?<!lề\s)(?<!hành\s)(?<!nhựa\s)"
+    r"\brộng\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:m|mét)\b"
+)
+
+PAT_TRAP_DV = re.compile(
+    r"(?:cách|ra|tới|đến)\s+(?:mặt\s*tiền\s+đường|mặt\s*tiền|\bmt\b|"
+    r"đường(?:\s+[^\d,.\n]{1,25})?|hẻm|ngã\s*\w+)\s*"
+    r"\d+(?:[.,]\d+)?\s*(?:m|mét)\b"
+    r"|(?:cách|ra)\s+\d+(?:[.,]\d+)?\s*(?:m|mét)\b"
+    r"|(?:dự\s*phóng|quy\s*hoạch|tương\s*lai|mở\s*rộng)\s+"
+    r"(?:đường(?:\s+trước\s*nhà)?|mặt\s*đường)?\s*"
+    r"\d+(?:[.,]\d+)?\s*(?:m|mét)\b"
+)
+PAT_DV_RULES = [
+    (
+        "hem_hxh_ngo",
+        re.compile(
+            r"(?:hẻm\s*(?:xe\s*hơi|xe\s*tải|ô\s*tô|oto|nhựa|"
+            r"bê\s*tông|betong|bt|thông|hông|trước\s*nhà|rộng|lớn)?|"
+            r"\b(?:hxh|ngõ)\b)\s*"
+            r"(?:rộng|hơn|khoảng|tầm|trên|tới|gần)?\s*[:=]?\s*"
+            r"(\d+(?:[.,]\d+)?)\s*(?:m|mét)\b"
+        ),
+    ),
+    (
+        "duong_lo_gioi",
+        re.compile(
+            r"(?:đường\s*(?:trước\s*nhà|nhựa|bê\s*tông|betong|"
+            r"đôi|chính|lớn|rộng|hông|sá|mặt\s*tiền)?|lộ\s*giới|\blg\b)\s*"
+            r"(?:rộng|hơn|khoảng|tầm|trên|tới|gần)?\s*[:=]?\s*"
+            r"(\d+(?:[.,]\d+)?)\s*(?:m|mét)\b"
+        ),
+    ),
+    (
+        "duong_ten_rong",
+        re.compile(
+            r"\bđường\s+(?:[^,.\d\n]{1,25}\s+)?rộng\s*"
+            r"(?:khoảng|tầm|hơn|trên)?\s*(\d+(?:[.,]\d+)?)\s*(?:m|mét)\b"
+        ),
+    ),
+]
+
+PAT_TANG_RULES = [
+    (
+        "tret_n_lau",
+        re.compile(r"(?:1\s*)?trệt\s*(?:\+|và|,|\s)*(\d+)\s*lầu\b"),
+    ),
+    (
+        "tret_n_lau_viet_tat",
+        re.compile(r"\b1\s*t\s*[+,]?\s*(\d+)\s*l\b"),
+    ),
+    (
+        "tret_lau_don",
+        re.compile(r"\b(?:1\s*)?trệt\s*(?:\+|và|,)?\s*(?:1\s*)?lầu\b"),
+    ),
+    ("n_tang", re.compile(r"\b(\d+)\s*tầng\b")),
+    ("n_lau", re.compile(r"\b(\d+)\s*lầu\b")),
+    ("n_tam", re.compile(r"\b(\d+(?:[.,]5)?)\s*tấm\b")),
+    ("cap_4_nha_tret", re.compile(r"\b(?:cấp\s*4|nhà\s*trệt)\b")),
+]
+
+PAT_PN_RULES = [
+    (
+        "pn_phong_ngu",
+        re.compile(r"\b(\d+)\s*(?:pn|p\.?\s*ngủ|ph[oò]ng\s*ngủ|ngủ)\b"),
+    ),
+    (
+        "phong_chdv_tong",
+        re.compile(
+            r"\b(\d+)\s*ph[oò]ng(?!\s*(?:tắm|vệ\s*sinh|khách|bếp|thờ|"
+            r"ăn|giặt|kho|học|làm\s*việc|sinh\s*hoạt|karaoke|xông|máy))\b"
+        ),
+    ),
+]
+
+PAT_WC_RULES = [
+    ("wc_toilet", re.compile(r"\b(\d+)\s*(?:wc|toilet|tolet)\b")),
+    (
+        "ve_sinh_phong_tam",
+        re.compile(
+            r"\b(\d+)\s*(?:nhà\s*vệ\s*sinh|phòng\s*vệ\s*sinh|"
+            r"p\.?\s*vệ\s*sinh|vệ\s*sinh|phòng\s*tắm|nvs|vs)\b"
+        ),
+    ),
+]
+
+
+def _parse_decimal_vn(val):
+    """Chuyển chuỗi số thập phân (dấu phẩy hoặc chấm) sang float."""
+    try:
+        return float(str(val).strip().replace(",", "."))
+    except ValueError:
+        return np.nan
+
+
+def trich_xuat_mat_tien_text(text, area):
+    """Trích xuất bề ngang mặt tiền (m) từ Tiêu đề/Mô tả."""
+    cleaned = PAT_TRAP_MT.sub(" ", text)
+    m_kw = PAT_MT_KW.search(cleaned)
+    if m_kw:
+        v = _parse_decimal_vn(m_kw.group(1))
+        if 2.0 <= v <= 62.0:
+            return v, "kw_mat_tien_ngang", m_kw.group(0).strip()
+    for m_dim in PAT_MT_DIM.finditer(cleaned):
+        a = _parse_decimal_vn(m_dim.group(1))
+        b = _parse_decimal_vn(m_dim.group(2))
+        if 2.0 <= a <= 62.0 and 4.0 <= b <= 150.0:
+            ratio = (a * b) / max(area, 1.0)
+            if 0.35 <= ratio <= 2.8:
+                return a, "dim_nx_d", m_dim.group(0).strip()
+    m_rg = PAT_MT_RONG.search(cleaned)
+    if m_rg:
+        v = _parse_decimal_vn(m_rg.group(1))
+        if 2.0 <= v <= 62.0:
+            return v, "kw_rong", m_rg.group(0).strip()
+    return np.nan, None, None
+
+
+def trich_xuat_duong_vao_text(text):
+    """Trích xuất độ rộng đường/hẻm (m) từ Tiêu đề/Mô tả."""
+    cleaned = PAT_TRAP_DV.sub(" ", text)
+    for rule_name, pat in PAT_DV_RULES:
+        m = pat.search(cleaned)
+        if m:
+            v = _parse_decimal_vn(m.group(1))
+            if 1.0 <= v <= 62.0:
+                return v, rule_name, m.group(0).strip()
+    return np.nan, None, None
+
+
+def trich_xuat_so_tang_text(text):
+    """Trích xuất số tầng từ Tiêu đề/Mô tả (trệt + N lầu, tầng, cấp 4)."""
+    for rule_name, pat in PAT_TANG_RULES:
+        m = pat.search(text)
+        if not m:
+            continue
+        if rule_name in ("tret_n_lau", "tret_n_lau_viet_tat", "n_lau"):
+            v = int(m.group(1)) + 1
+        elif rule_name == "tret_lau_don":
+            v = 2
+        elif rule_name == "n_tang":
+            v = int(m.group(1))
+        elif rule_name == "n_tam":
+            v = math.ceil(_parse_decimal_vn(m.group(1)))
+        else:
+            v = 1
+        if 1 <= v <= 15:
+            return float(v), rule_name, m.group(0).strip()
+    return np.nan, None, None
+
+
+def _trich_xuat_dem_text(text, rules, max_val=70):
+    """Trích xuất số lượng phòng ngủ hoặc WC theo danh sách rule."""
+    for rule_name, pat in rules:
+        m = pat.search(text)
+        if m:
+            v = int(m.group(1))
+            if 1 <= v <= max_val:
+                return float(v), rule_name, m.group(0).strip()
+    return np.nan, None, None
+
+
+def trich_xuat_so_pn_text(text):
+    """Trích xuất số phòng ngủ từ Tiêu đề/Mô tả."""
+    return _trich_xuat_dem_text(text, PAT_PN_RULES)
+
+
+def trich_xuat_so_wc_text(text):
+    """Trích xuất số WC/phòng tắm từ Tiêu đề/Mô tả."""
+    return _trich_xuat_dem_text(text, PAT_WC_RULES)
+
+
+def khoi_phuc_missing_tu_van_ban(df_in):
+    """Khôi phục giá trị thiếu thật ở 5 cột số bằng regex từ văn bản."""
+    df = df_in.copy()
+    texts = (
+        df["Tiêu đề"].fillna("") + " | " + df["Mô tả"].fillna("")
+    ).str.lower()
+
+    mask_mt = df["mat_tien_m"].isna()
+    df.loc[mask_mt, "mat_tien_m"] = [
+        trich_xuat_mat_tien_text(texts.at[i], df.at[i, "dien_tich_m2"])[0]
+        for i in df.index[mask_mt]
+    ]
+
+    extractors = [
+        ("duong_vao_m", trich_xuat_duong_vao_text),
+        ("so_tang", trich_xuat_so_tang_text),
+        ("so_phong_ngu", trich_xuat_so_pn_text),
+        ("so_wc", trich_xuat_so_wc_text),
+    ]
+    for col, fn in extractors:
+        mask = df[col].isna()
+        df.loc[mask, col] = [fn(texts.at[i])[0] for i in df.index[mask]]
+
+    return df
+
+
 def tao_co_missing_va_encode(df_step2):
-    """Bước 3: Tạo cờ missing và thực hiện Ordinal / One-Hot Encoding."""
+    """Bước 3: Tạo cờ missing gốc, khôi phục text và Encode."""
     df = df_step2.copy()
 
-    # Bước 3.1: Tạo cờ dữ liệu bị thiếu (_missing) trước khi encode
+    # Bước 3.1: Tạo cờ dữ liệu bị thiếu (_missing) từ form gốc
     cot_so_thieu = [
         "mat_tien_m", "duong_vao_m", "so_phong_ngu", "so_wc", "so_tang"
     ]
@@ -199,7 +461,10 @@ def tao_co_missing_va_encode(df_step2):
         df["Nội thất"].isna() | (df["noi_that_nhom"] == "Chưa rõ")
     ).astype(int)
 
-    # Bước 3.2: Chuẩn hóa NFC cho Loại tin và dùng OrdinalEncoder
+    # Bước 3.2: Khôi phục giá trị thật bị thiếu từ Tiêu đề & Mô tả
+    df = khoi_phuc_missing_tu_van_ban(df)
+
+    # Bước 3.3: Chuẩn hóa NFC cho Loại tin và dùng OrdinalEncoder
     df["loai_tin_chuan"] = df["Loại tin"].apply(
         lambda x: chuan_hoa_chuoi_nfc(x) if pd.notna(x) else "Tin thường"
     )
@@ -211,7 +476,7 @@ def tao_co_missing_va_encode(df_step2):
         df[["loai_tin_chuan"]]
     ).astype(int)
 
-    # Bước 3.3: One-Hot Encoding (chừa quan_huyen lại sau EDA)
+    # Bước 3.4: One-Hot Encoding (chừa quan_huyen lại sau EDA)
     cot_ohe = ["loai_bds", "phap_ly_nhom", "noi_that_nhom"]
     ohe = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
     ct = ColumnTransformer(
@@ -232,40 +497,29 @@ def tao_co_missing_va_encode(df_step2):
     return df
 
 
-def dien_khuyet_du_lieu(df_not_impute):
-    """Bước 4 (tạm thời): Điền khuyết 5 cột số bằng median theo loai_bds."""
-    df = df_not_impute.copy()
-    cot_so_thieu = [
-        "mat_tien_m", "duong_vao_m", "so_phong_ngu", "so_wc", "so_tang"
-    ]
-
-    # Tạm điền median theo loai_bds, fallback median toàn cục (chưa chốt)
-    for col in cot_so_thieu:
-        df[col] = df[col].fillna(
-            df.groupby("loai_bds")[col].transform("median")
-        )
-        df[col] = df[col].fillna(df[col].median())
-
-    return df
-
-
-if __name__ == "__main__":
+def run_eda_clean_pipeline(
+    raw_path=None,
+    out_path=None,
+):
+    """Chạy tiền xử lý EDA từ raw và xuất bản sạch chưa điền khuyết."""
     repo_root = Path(__file__).resolve().parents[1]
-    raw_path = repo_root / "data" / "raw" / "raw_listings.csv"
-    not_impute_path = (
-        repo_root / "data" / "processed" / "data_clean_notImpute.csv"
-    )
-    clean_path = repo_root / "data" / "processed" / "data_clean.csv"
+    if raw_path is None:
+        raw_path = repo_root / "data" / "raw" / "raw_listings.csv"
+    if out_path is None:
+        out_path = (
+            repo_root / "data" / "processed" / "data_clean_notImpute.csv"
+        )
 
     df_raw = pd.read_csv(raw_path, encoding="utf-8-sig")
     df_step1 = tien_xu_ly_buoc_1(df_raw)
     df_step2 = tien_xu_ly_buoc_2(df_step1)
-
     df_not_impute = tao_co_missing_va_encode(df_step2)
-    df_not_impute.to_csv(not_impute_path, index=False, encoding="utf-8-sig")
+    df_not_impute.to_csv(out_path, index=False, encoding="utf-8-sig")
+    return df_raw, df_step1, df_step2, df_not_impute
 
-    df_clean = dien_khuyet_du_lieu(df_not_impute)
-    df_clean.to_csv(clean_path, index=False, encoding="utf-8-sig")
+
+if __name__ == "__main__":
+    df_raw, df_step1, df_step2, df_not_impute = run_eda_clean_pipeline()
 
     print("Kích thước ban đầu (raw):", df_raw.shape)
     print(
@@ -277,30 +531,27 @@ if __name__ == "__main__":
         df_step2.shape,
     )
     print(
-        "Kích thước data_clean_notImpute (chưa điền khuyết):",
+        "Kích thước data_clean_notImpute (cho EDA, chưa impute):",
         df_not_impute.shape,
     )
-    print("Kích thước data_clean (đã điền khuyết):", df_clean.shape)
     cot_chinh = [
         "gia_ty", "dien_tich_m2", "mat_tien_m", "duong_vao_m",
         "so_phong_ngu", "so_wc", "so_tang", "Latitude", "Longitude",
         "quan_huyen", "loai_bds", "phap_ly_nhom", "noi_that_nhom",
         "loai_tin_ord",
     ]
-    print("\nMissing trên data_clean_notImpute:")
+    print("\nMissing thật còn lại trên data_clean_notImpute:")
     print(df_not_impute[cot_chinh].isna().sum())
-    print("\nMissing còn lại trên data_clean:")
-    print(df_clean[cot_chinh].isna().sum())
     ohe_cols = [
-        c for c in df_clean.columns
+        c for c in df_not_impute.columns
         if c.startswith(("loai_bds_", "phap_ly_nhom_", "noi_that_nhom_"))
     ]
     print("\nSố cột One-Hot đã tạo:", len(ohe_cols))
     print("Phân bố loai_tin_ord:")
-    print(df_clean["loai_tin_ord"].value_counts().sort_index())
+    print(df_not_impute["loai_tin_ord"].value_counts().sort_index())
     print("\nPhân bố loai_bds:")
-    print(df_clean["loai_bds"].value_counts())
+    print(df_not_impute["loai_bds"].value_counts())
     print("\nPhân bố phap_ly_nhom:")
-    print(df_clean["phap_ly_nhom"].value_counts())
+    print(df_not_impute["phap_ly_nhom"].value_counts())
     print("\nPhân bố noi_that_nhom:")
-    print(df_clean["noi_that_nhom"].value_counts())
+    print(df_not_impute["noi_that_nhom"].value_counts())
