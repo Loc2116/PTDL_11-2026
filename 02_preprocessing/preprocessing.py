@@ -9,20 +9,65 @@ from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 
 
-# Ánh xạ phường/xã mới & quận cũ về 22 đơn vị hành chính TP.HCM (cho Model)
+# Ánh xạ phường thuộc TP. Thủ Đức (cũ & mới) về 3 quận: Q2, Q9, Thủ Đức
+PHUONG_THU_DUC_TO_QUAN = {
+    # Quận 2
+    "Phường Thảo Điền": "Quận 2",
+    "Phường Thạnh Mỹ Lợi": "Quận 2",
+    "Phường An Khánh": "Quận 2",
+    "Phường An Phú": "Quận 2",
+    "Phường An Lợi Đông": "Quận 2",
+    "Phường Thủ Thiêm": "Quận 2",
+    "Phường Bình An": "Quận 2",
+    "Phường Bình Khánh": "Quận 2",
+    "Phường Bình Trưng": "Quận 2",
+    "Phường Bình Trưng Đông": "Quận 2",
+    "Phường Bình Trưng Tây": "Quận 2",
+    "Phường Cát Lái": "Quận 2",
+    # Quận 9
+    "Phường Phú Hữu": "Quận 9",
+    "Phường Long Trường": "Quận 9",
+    "Phường Long Bình": "Quận 9",
+    "Phường Long Phước": "Quận 9",
+    "Phường Long Thạnh Mỹ": "Quận 9",
+    "Phường Trường Thạnh": "Quận 9",
+    "Phường Hiệp Phú": "Quận 9",
+    "Phường Tân Phú": "Quận 9",
+    "Phường Phước Bình": "Quận 9",
+    "Phường Phước Long": "Quận 9",
+    "Phường Phước Long A": "Quận 9",
+    "Phường Phước Long B": "Quận 9",
+    "Phường Tăng Nhơn Phú": "Quận 9",
+    "Phường Tăng Nhơn Phú A": "Quận 9",
+    "Phường Tăng Nhơn Phú B": "Quận 9",
+    # Quận Thủ Đức
+    "Phường Hiệp Bình": "Quận Thủ Đức",
+    "Phường Hiệp Bình Phước": "Quận Thủ Đức",
+    "Phường Hiệp Bình Chánh": "Quận Thủ Đức",
+    "Phường Linh Trung": "Quận Thủ Đức",
+    "Phường Linh Tây": "Quận Thủ Đức",
+    "Phường Linh Chiểu": "Quận Thủ Đức",
+    "Phường Linh Đông": "Quận Thủ Đức",
+    "Phường Linh Xuân": "Quận Thủ Đức",
+    "Phường Bình Thọ": "Quận Thủ Đức",
+    "Phường Trường Thọ": "Quận Thủ Đức",
+    "Phường Tam Bình": "Quận Thủ Đức",
+    "Phường Tam Phú": "Quận Thủ Đức",
+    "Phường Bình Chiểu": "Quận Thủ Đức",
+}
+
+# Ánh xạ phường/xã mới (sau 07/2025) về 24 quận/huyện TP.HCM
 PHUONG_XA_TO_QUAN = {
-    "Quận 2": "Thành phố Thủ Đức",
-    "Quận 9": "Thành phố Thủ Đức",
-    "Phường Bình Trưng": "Thành phố Thủ Đức",
-    "Phường Long Bình": "Thành phố Thủ Đức",
-    "Phường Long Trường": "Thành phố Thủ Đức",
-    "Phường Hiệp Bình": "Thành phố Thủ Đức",
-    "Phường Phước Long": "Thành phố Thủ Đức",
-    "Phường Cát Lái": "Thành phố Thủ Đức",
-    "Phường Long Phước": "Thành phố Thủ Đức",
-    "Phường An Khánh": "Thành phố Thủ Đức",
-    "Phường Tam Bình": "Thành phố Thủ Đức",
-    "Phường Tăng Nhơn Phú": "Thành phố Thủ Đức",
+    "Phường Bình Trưng": "Quận 2",
+    "Phường Cát Lái": "Quận 2",
+    "Phường An Khánh": "Quận 2",
+    "Phường Long Bình": "Quận 9",
+    "Phường Long Trường": "Quận 9",
+    "Phường Phước Long": "Quận 9",
+    "Phường Long Phước": "Quận 9",
+    "Phường Tăng Nhơn Phú": "Quận 9",
+    "Phường Hiệp Bình": "Quận Thủ Đức",
+    "Phường Tam Bình": "Quận Thủ Đức",
     "Xã Nhà Bè": "Huyện Nhà Bè",
     "Phường Tân Mỹ": "Quận 7",
     "Phường Phú Thuận": "Quận 7",
@@ -82,18 +127,22 @@ def chuan_hoa_gia_ty(row):
 
 
 def trich_xuat_quan_huyen(dia_chi):
-    """Trích xuất khu vực Quận/Huyện từ cột Địa chỉ như bản raw."""
+    """Trích xuất và chuẩn hóa Quận/Huyện về 24 đơn vị (tách Q2/Q9/Thủ Đức)."""
     if pd.isna(dia_chi):
         return np.nan
     parts = [p.strip() for p in str(dia_chi).split(",") if p.strip()]
     if len(parts) < 2:
         return np.nan
 
-    return parts[-2]
+    khu_vuc = parts[-2]
+    if khu_vuc == "Thành phố Thủ Đức" and len(parts) >= 3:
+        phuong = parts[-3]
+        return PHUONG_THU_DUC_TO_QUAN.get(phuong, khu_vuc)
+    return PHUONG_XA_TO_QUAN.get(khu_vuc, khu_vuc)
 
 
 def chuan_hoa_quan_huyen(khu_vuc):
-    """Chuẩn hóa tên phường/quận về 22 đơn vị cấp huyện (2021-2025)."""
+    """Chuẩn hóa tên phường/xã về 24 quận/huyện TP.HCM."""
     if pd.isna(khu_vuc):
         return np.nan
     s = str(khu_vuc).strip()

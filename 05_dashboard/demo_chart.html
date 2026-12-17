@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS111 Demo Chart — Phân tầng Địa lý Giá BĐS TP.HCM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #F4F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --color-unit-price: #1D4ED8;
+      --color-unit-mid: #3B82F6;
+      --color-unit-soft: #DBEAFE;
+      --color-total-price: #EA580C;
+      --color-total-soft: #FFEDD5;
+      --color-supply: #0F766E;
+      --color-supply-soft: #CCFBF1;
+      --color-violet: #6D28D9;
+
+      --insight-bg: #EFF6FF;
+      --insight-border: #3B82F6;
+      --action-bg: #F0FDF4;
+      --action-border: #16A34A;
+      --warn-amber: #B45309;
+      --warn-bg: #FEF3C7;
+
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .dashboard-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 24px 28px;
+    }
+
+    /* Header */
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-unit-price);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .dash-header h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .gmk-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .badge b {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .badge-goal {
+      border-color: #BFDBFE;
+      background: #EFF6FF;
+    }
+
+    .badge-metric {
+      border-color: #FED7AA;
+      background: #FFF7ED;
+    }
+
+    .badge-kr {
+      border-color: #BBF7D0;
+      background: #F0FDF4;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--color-unit-price);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    .kpi-card.orange {
+      border-top-color: var(--color-total-price);
+    }
+
+    .kpi-card.violet {
+      border-top-color: var(--color-violet);
+    }
+
+    .kpi-card.teal {
+      border-top-color: var(--color-supply);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub b {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Control Bar */
+    .control-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .filter-group,
+    .right-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-right: 2px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 150ms ease;
+    }
+
+    .pill small {
+      font-size: 11px;
+      font-weight: 600;
+      background: #E2E8F0;
+      color: var(--text-secondary);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill:hover {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: var(--color-unit-price);
+    }
+
+    .pill.active {
+      background: var(--color-unit-price);
+      border-color: var(--color-unit-price);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .pill.active small {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .seg:hover {
+      color: var(--text-primary);
+    }
+
+    .seg.active {
+      background: var(--bg-card);
+      color: var(--color-unit-price);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      user-select: none;
+    }
+
+    .toggle-check input {
+      accent-color: var(--color-unit-price);
+      cursor: pointer;
+    }
+
+    /* Main Workspace Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(320px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-head h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .inline-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .inline-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .dot.blue {
+      background: var(--color-unit-price);
+    }
+
+    .dot.orange {
+      background: var(--color-total-price);
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px var(--color-total-price);
+    }
+
+    .chart-canvas {
+      width: 100%;
+      min-height: 540px;
+      flex: 1;
+    }
+
+    .chart-footnote {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .median-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--text-secondary);
+    }
+
+    /* Insight Column */
+    .insight-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .narrative-card {
+      background: var(--insight-bg);
+      border-color: #BFDBFE;
+      border-left: 4px solid var(--insight-border);
+      flex: 1;
+    }
+
+    .action-card {
+      background: var(--action-bg);
+      border-color: #BBF7D0;
+      border-left: 4px solid var(--action-border);
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-tag.blue {
+      color: var(--color-unit-price);
+    }
+
+    .section-tag.green {
+      color: #15803D;
+    }
+
+    .narrative-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .narrative-list li {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(191, 219, 254, 0.8);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .narrative-list b {
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .num-blue {
+      color: var(--color-unit-price);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-orange {
+      color: var(--color-total-price);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-teal {
+      color: var(--color-supply);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .warn-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--warn-amber);
+      background: var(--warn-bg);
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .action-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .action-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .action-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #16A34A;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1120px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-shell {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard-shell">
+    <!-- 1. HEADER -->
+    <header class="dash-header">
+      <div class="title-block">
+        <div class="eyebrow">DS111 • Đồ án Phân tích Dữ liệu BĐS TP.HCM • Biểu đồ Mẫu Tương tác</div>
+        <h1>Phân tầng Địa lý Giá BĐS TP.HCM: Tổng giá vs Đơn giá theo Quận/Huyện</h1>
+      </div>
+      <div class="gmk-badges">
+        <span class="badge badge-goal"><b>Goal:</b> Định vị mặt bằng giá &amp; chênh lệch vùng</span>
+        <span class="badge badge-metric"><b>Metric:</b> Median (tr/m² &amp; tỷ VNĐ)</span>
+        <span class="badge badge-kr"><b>KR:</b> ANOVA η² = 21.99% (p &lt; 0.0001)</span>
+      </div>
+    </header>
+
+    <!-- 2. KPI STRIP -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Đơn giá trung vị phân khúc</div>
+        <div class="kpi-value" id="kpi-unit">—</div>
+        <div class="kpi-sub" id="kpi-unit-sub">—</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">Tổng giá trung vị phân khúc</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+        <div class="kpi-sub" id="kpi-total-sub">—</div>
+      </div>
+      <div class="kpi-card violet">
+        <div class="kpi-label">Đỉnh đơn giá &amp; độ phân hóa</div>
+        <div class="kpi-value" id="kpi-spread">—</div>
+        <div class="kpi-sub" id="kpi-spread-sub">—</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Quy mô mẫu &amp; thủ phủ nguồn cung</div>
+        <div class="kpi-value" id="kpi-supply">—</div>
+        <div class="kpi-sub" id="kpi-supply-sub">—</div>
+      </div>
+    </section>
+
+    <!-- 3. CONTROL BAR -->
+    <section class="control-bar">
+      <div class="filter-group" id="type-pills" role="tablist" aria-label="Lọc theo loại BĐS">
+        <span class="ctrl-label">Loại BĐS:</span>
+        <button class="pill active" data-type="Tất cả">Tất cả <small>1.839</small></button>
+        <button class="pill" data-type="Nhà riêng">Nhà riêng <small>885</small></button>
+        <button class="pill" data-type="Nhà mặt phố">Nhà mặt phố <small>553</small></button>
+        <button class="pill" data-type="Biệt thự liền kề">Biệt thự liền kề <small>358</small></button>
+        <button class="pill" data-type="Shophouse">Shophouse <small>43</small></button>
+      </div>
+
+      <div class="right-controls">
+        <div class="segmented-control" id="view-toggle" aria-label="Chế độ biểu đồ">
+          <button class="seg active" data-view="combo">Combo Ngang</button>
+          <button class="seg" data-view="bubble">4 Góc phần tư</button>
+        </div>
+
+        <div class="segmented-control" id="sort-toggle" aria-label="Tiêu chí sắp xếp">
+          <button class="seg active" data-sort="median_don_gia">Đơn giá</button>
+          <button class="seg" data-sort="median_gia_ty">Tổng giá</button>
+          <button class="seg" data-sort="count">Số tin</button>
+        </div>
+
+        <label class="toggle-check" title="Ẩn các quận có dưới 3 tin để tránh nhiễu mẫu quá nhỏ">
+          <input type="checkbox" id="chk-min3" checked />
+          <span>Quận ≥ 3 tin</span>
+        </label>
+
+        <label class="toggle-check" title="Hiển thị thanh sai số khoảng tứ phân vị Q1–Q3 của đơn giá">
+          <input type="checkbox" id="chk-iqr" />
+          <span>Hiện Q1–Q3</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 4. MAIN WORKSPACE -->
+    <main class="main-grid">
+      <article class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h2 id="chart-title">Mặt bằng Đơn giá (cột xanh) &amp; Tổng giá trung vị (điểm cam) theo Quận/Huyện</h2>
+            <p class="card-sub" id="chart-sub">Đường nét đứt thể hiện Trung vị toàn phân khúc đang chọn • Di chuột vào
+              từng quận để xem Q1–Q3 &amp; diện tích trung vị</p>
+          </div>
+          <div class="inline-legend" id="chart-legend">
+            <span><i class="dot blue"></i>Đơn giá trung vị (tr/m² — trục dưới)</span>
+            <span><i class="dot orange"></i>Tổng giá trung vị (tỷ — trục trên)</span>
+          </div>
+        </div>
+        <div id="geo-chart" class="chart-canvas"></div>
+        <footer class="chart-footnote">
+          <span><b>Nguồn dữ liệu thật:</b> <code>data/processed/data_clean_notImpute.csv</code> (1.839 bản ghi sạch trước điền khuyết, 24
+            quận/huyện TP.HCM — đã tách Quận 2, Quận 9, Quận Thủ Đức).</span>
+          <span class="median-pill">ℹ Dùng <b>Trung vị (Median)</b> vì giá BĐS lệch phải mạnh (Skewness = +9.87; Mean
+            27.66 tỷ gấp 2.05× Median 13.50 tỷ).</span>
+        </footer>
+      </article>
+
+      <aside class="insight-col">
+        <section class="card narrative-card">
+          <div class="section-tag blue">✦ Smart Narrative Động </div>
+          <ul class="narrative-list" id="smart-narrative"></ul>
+          <div class="warn-note" id="sample-warning" style="display: none;"></div>
+        </section>
+
+        <section class="card action-card">
+          <div class="section-tag green">★ Key Result &amp; Khuyến nghị Hành động</div>
+          <ul class="action-list" id="action-list"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // Dữ liệu thật trích xuất từ data/processed/data_clean_notImpute.csv (1.839 bản ghi trước điền khuyết, 24 quận/huyện)
+    const RAW_DATA = {
+      "Tất cả": {
+        summary: { count: 1839, median_gia_ty: 13.5, mean_gia_ty: 27.66, q1_gia_ty: 7.4, q3_gia_ty: 28.0, median_don_gia_tr_m2: 145.12, q1_don_gia_tr_m2: 107.19, q3_don_gia_tr_m2: 218.0, median_dien_tich_m2: 90.4, pct_le_20: 65.52, pct_gt_100: 4.08 },
+        districts: [
+          { quan_huyen: "Quận 1", count: 92, median_gia_ty: 40.0, q1_gia_ty: 22.0, q3_gia_ty: 77.5, median_don_gia: 370.73, q1_don_gia: 294.28, q3_don_gia: 625.0, median_dien_tich: 87.65 },
+          { quan_huyen: "Quận 3", count: 53, median_gia_ty: 24.0, q1_gia_ty: 8.8, q3_gia_ty: 60.0, median_don_gia: 265.84, q1_don_gia: 224.83, q3_don_gia: 400.0, median_dien_tich: 92.7 },
+          { quan_huyen: "Quận 5", count: 22, median_gia_ty: 22.0, q1_gia_ty: 15.35, q3_gia_ty: 29.62, median_don_gia: 237.05, q1_don_gia: 214.99, q3_don_gia: 343.98, median_dien_tich: 82.5 },
+          { quan_huyen: "Quận 10", count: 63, median_gia_ty: 19.5, q1_gia_ty: 9.85, q3_gia_ty: 27.4, median_don_gia: 231.78, q1_don_gia: 172.97, q3_don_gia: 327.37, median_dien_tich: 83.6 },
+          { quan_huyen: "Quận 2", count: 179, median_gia_ty: 30.0, q1_gia_ty: 17.05, q3_gia_ty: 54.1, median_don_gia: 219.3, q1_don_gia: 142.18, q3_don_gia: 288.51, median_dien_tich: 126.0 },
+          { quan_huyen: "Quận Phú Nhuận", count: 54, median_gia_ty: 10.65, q1_gia_ty: 7.32, q3_gia_ty: 21.88, median_don_gia: 207.08, q1_don_gia: 160.32, q3_don_gia: 271.81, median_dien_tich: 57.0 },
+          { quan_huyen: "Quận Tân Bình", count: 102, median_gia_ty: 16.25, q1_gia_ty: 8.22, q3_gia_ty: 25.38, median_don_gia: 167.45, q1_don_gia: 131.57, q3_don_gia: 202.17, median_dien_tich: 87.44 },
+          { quan_huyen: "Quận 7", count: 161, median_gia_ty: 16.9, q1_gia_ty: 8.0, q3_gia_ty: 35.0, median_don_gia: 162.5, q1_don_gia: 119.2, q3_don_gia: 228.37, median_dien_tich: 109.0 },
+          { quan_huyen: "Quận 6", count: 28, median_gia_ty: 11.5, q1_gia_ty: 8.15, q3_gia_ty: 15.35, median_don_gia: 161.72, q1_don_gia: 143.22, q3_don_gia: 178.13, median_dien_tich: 72.0 },
+          { quan_huyen: "Huyện Cần Giờ", count: 11, median_gia_ty: 16.0, q1_gia_ty: 12.34, q3_gia_ty: 24.84, median_don_gia: 160.0, q1_don_gia: 152.77, q3_don_gia: 207.08, median_dien_tich: 100.0 },
+          { quan_huyen: "Quận 11", count: 27, median_gia_ty: 8.5, q1_gia_ty: 6.7, q3_gia_ty: 15.38, median_don_gia: 156.68, q1_don_gia: 139.5, q3_don_gia: 198.75, median_dien_tich: 60.0 },
+          { quan_huyen: "Quận Bình Thạnh", count: 154, median_gia_ty: 12.89, q1_gia_ty: 7.99, q3_gia_ty: 27.75, median_don_gia: 154.2, q1_don_gia: 126.4, q3_don_gia: 201.53, median_dien_tich: 86.5 },
+          { quan_huyen: "Quận 4", count: 9, median_gia_ty: 5.7, q1_gia_ty: 5.3, q3_gia_ty: 8.9, median_don_gia: 151.79, q1_don_gia: 134.75, q3_don_gia: 257.97, median_dien_tich: 48.0 },
+          { quan_huyen: "Quận Gò Vấp", count: 92, median_gia_ty: 9.9, q1_gia_ty: 6.49, q3_gia_ty: 19.85, median_don_gia: 131.51, q1_don_gia: 111.3, q3_don_gia: 187.5, median_dien_tich: 79.05 },
+          { quan_huyen: "Quận Tân Phú", count: 105, median_gia_ty: 9.7, q1_gia_ty: 6.7, q3_gia_ty: 20.0, median_don_gia: 125.81, q1_don_gia: 104.0, q3_don_gia: 151.56, median_dien_tich: 76.0 },
+          { quan_huyen: "Quận Thủ Đức", count: 164, median_gia_ty: 12.7, q1_gia_ty: 7.4, q3_gia_ty: 27.0, median_don_gia: 123.08, q1_don_gia: 88.2, q3_don_gia: 175.76, median_dien_tich: 110.0 },
+          { quan_huyen: "Quận 9", count: 172, median_gia_ty: 15.9, q1_gia_ty: 9.15, q3_gia_ty: 24.92, median_don_gia: 119.32, q1_don_gia: 90.21, q3_don_gia: 155.42, median_dien_tich: 117.5 },
+          { quan_huyen: "Quận 8", count: 29, median_gia_ty: 7.28, q1_gia_ty: 4.6, q3_gia_ty: 10.5, median_don_gia: 118.62, q1_don_gia: 106.45, q3_don_gia: 157.5, median_dien_tich: 62.0 },
+          { quan_huyen: "Huyện Nhà Bè", count: 68, median_gia_ty: 9.39, q1_gia_ty: 5.57, q3_gia_ty: 15.57, median_don_gia: 117.81, q1_don_gia: 88.23, q3_don_gia: 137.55, median_dien_tich: 96.8 },
+          { quan_huyen: "Quận Bình Tân", count: 104, median_gia_ty: 7.4, q1_gia_ty: 5.5, q3_gia_ty: 10.22, median_don_gia: 107.19, q1_don_gia: 87.7, q3_don_gia: 128.08, median_dien_tich: 70.5 },
+          { quan_huyen: "Quận 12", count: 86, median_gia_ty: 6.99, q1_gia_ty: 5.93, q3_gia_ty: 8.5, median_don_gia: 101.62, q1_don_gia: 83.62, q3_don_gia: 115.65, median_dien_tich: 68.5 },
+          { quan_huyen: "Huyện Bình Chánh", count: 33, median_gia_ty: 8.0, q1_gia_ty: 6.4, q3_gia_ty: 10.5, median_don_gia: 86.25, q1_don_gia: 73.68, q3_don_gia: 113.27, median_dien_tich: 104.2 },
+          { quan_huyen: "Huyện Hóc Môn", count: 26, median_gia_ty: 6.04, q1_gia_ty: 5.44, q3_gia_ty: 8.0, median_don_gia: 52.57, q1_don_gia: 31.65, q3_don_gia: 64.79, median_dien_tich: 108.1 },
+          { quan_huyen: "Huyện Củ Chi", count: 5, median_gia_ty: 7.0, q1_gia_ty: 1.45, q3_gia_ty: 8.2, median_don_gia: 18.36, q1_don_gia: 15.28, q3_don_gia: 20.19, median_dien_tich: 353.0 }
+        ]
+      },
+      "Nhà riêng": {
+        summary: { count: 885, median_gia_ty: 7.6, mean_gia_ty: 10.38, q1_gia_ty: 5.8, q3_gia_ty: 11.5, median_don_gia_tr_m2: 122.93, q1_don_gia_tr_m2: 94.83, q3_don_gia_tr_m2: 157.5, median_dien_tich_m2: 64.0, pct_le_20: 91.64, pct_gt_100: 0.0 },
+        districts: [
+          { quan_huyen: "Quận 1", count: 20, median_gia_ty: 19.9, q1_gia_ty: 15.5, q3_gia_ty: 22.23, median_don_gia: 286.32, q1_don_gia: 237.18, q3_don_gia: 322.25, median_dien_tich: 65.0 },
+          { quan_huyen: "Quận 5", count: 12, median_gia_ty: 17.75, q1_gia_ty: 14.48, q3_gia_ty: 22.75, median_don_gia: 229.87, q1_don_gia: 208.99, q3_don_gia: 267.1, median_dien_tich: 77.2 },
+          { quan_huyen: "Quận 3", count: 31, median_gia_ty: 13.5, q1_gia_ty: 6.84, q3_gia_ty: 23.25, median_don_gia: 227.03, q1_don_gia: 196.79, q3_don_gia: 259.1, median_dien_tich: 63.5 },
+          { quan_huyen: "Quận 10", count: 41, median_gia_ty: 16.5, q1_gia_ty: 7.8, q3_gia_ty: 22.0, median_don_gia: 200.51, q1_don_gia: 160.0, q3_don_gia: 233.25, median_dien_tich: 82.0 },
+          { quan_huyen: "Quận Phú Nhuận", count: 39, median_gia_ty: 8.5, q1_gia_ty: 6.88, q3_gia_ty: 12.95, median_don_gia: 183.63, q1_don_gia: 153.5, q3_don_gia: 217.02, median_dien_tich: 51.0 },
+          { quan_huyen: "Quận 6", count: 13, median_gia_ty: 9.1, q1_gia_ty: 6.5, q3_gia_ty: 10.6, median_don_gia: 144.44, q1_don_gia: 136.67, q3_don_gia: 159.38, median_dien_tich: 63.0 },
+          { quan_huyen: "Quận 11", count: 17, median_gia_ty: 6.8, q1_gia_ty: 5.8, q3_gia_ty: 8.5, median_don_gia: 141.67, q1_don_gia: 108.89, q3_don_gia: 150.0, median_dien_tich: 53.0 },
+          { quan_huyen: "Quận 4", count: 6, median_gia_ty: 5.5, q1_gia_ty: 4.51, q3_gia_ty: 6.9, median_don_gia: 140.38, q1_don_gia: 93.55, q3_don_gia: 150.34, median_dien_tich: 45.15 },
+          { quan_huyen: "Quận Bình Thạnh", count: 101, median_gia_ty: 9.3, q1_gia_ty: 6.95, q3_gia_ty: 14.2, median_don_gia: 138.81, q1_don_gia: 110.61, q3_don_gia: 170.69, median_dien_tich: 70.0 },
+          { quan_huyen: "Quận Tân Bình", count: 58, median_gia_ty: 8.73, q1_gia_ty: 6.58, q3_gia_ty: 14.1, median_don_gia: 137.72, q1_don_gia: 118.06, q3_don_gia: 172.04, median_dien_tich: 60.25 },
+          { quan_huyen: "Quận 7", count: 73, median_gia_ty: 7.9, q1_gia_ty: 5.8, q3_gia_ty: 13.38, median_don_gia: 124.78, q1_don_gia: 90.41, q3_don_gia: 155.0, median_dien_tich: 65.4 },
+          { quan_huyen: "Quận Tân Phú", count: 55, median_gia_ty: 6.75, q1_gia_ty: 5.7, q3_gia_ty: 8.85, median_don_gia: 119.61, q1_don_gia: 99.87, q3_don_gia: 128.55, median_dien_tich: 57.4 },
+          { quan_huyen: "Quận 2", count: 39, median_gia_ty: 8.6, q1_gia_ty: 7.25, q3_gia_ty: 9.35, median_don_gia: 117.95, q1_don_gia: 94.07, q3_don_gia: 138.26, median_dien_tich: 77.6 },
+          { quan_huyen: "Quận Gò Vấp", count: 60, median_gia_ty: 7.8, q1_gia_ty: 5.5, q3_gia_ty: 10.07, median_don_gia: 117.81, q1_don_gia: 96.93, q3_don_gia: 137.11, median_dien_tich: 62.0 },
+          { quan_huyen: "Quận 8", count: 20, median_gia_ty: 6.72, q1_gia_ty: 3.95, q3_gia_ty: 9.14, median_don_gia: 110.13, q1_don_gia: 101.22, q3_don_gia: 137.84, median_dien_tich: 56.0 },
+          { quan_huyen: "Quận Bình Tân", count: 67, median_gia_ty: 6.2, q1_gia_ty: 5.0, q3_gia_ty: 7.5, median_don_gia: 101.04, q1_don_gia: 73.74, q3_don_gia: 115.61, median_dien_tich: 66.0 },
+          { quan_huyen: "Quận 12", count: 62, median_gia_ty: 6.72, q1_gia_ty: 5.72, q3_gia_ty: 7.89, median_don_gia: 100.22, q1_don_gia: 85.24, q3_don_gia: 113.23, median_dien_tich: 66.5 },
+          { quan_huyen: "Huyện Nhà Bè", count: 36, median_gia_ty: 5.64, q1_gia_ty: 4.98, q3_gia_ty: 7.6, median_don_gia: 98.01, q1_don_gia: 68.9, q3_don_gia: 118.07, median_dien_tich: 64.0 },
+          { quan_huyen: "Quận 9", count: 35, median_gia_ty: 5.8, q1_gia_ty: 4.65, q3_gia_ty: 7.75, median_don_gia: 97.01, q1_don_gia: 78.62, q3_don_gia: 106.67, median_dien_tich: 56.0 },
+          { quan_huyen: "Quận Thủ Đức", count: 77, median_gia_ty: 7.5, q1_gia_ty: 6.5, q3_gia_ty: 9.5, median_don_gia: 96.61, q1_don_gia: 68.65, q3_don_gia: 129.26, median_dien_tich: 73.0 },
+          { quan_huyen: "Huyện Bình Chánh", count: 10, median_gia_ty: 5.53, q1_gia_ty: 4.49, q3_gia_ty: 7.54, median_don_gia: 57.3, q1_don_gia: 39.46, q3_don_gia: 80.27, median_dien_tich: 106.1 },
+          { quan_huyen: "Huyện Hóc Môn", count: 10, median_gia_ty: 5.67, q1_gia_ty: 2.75, q3_gia_ty: 7.2, median_don_gia: 47.56, q1_don_gia: 30.59, q3_don_gia: 53.03, median_dien_tich: 108.1 },
+          { quan_huyen: "Huyện Củ Chi", count: 3, median_gia_ty: 1.45, q1_gia_ty: 1.25, q3_gia_ty: 4.22, median_don_gia: 15.28, q1_don_gia: 13.1, q3_don_gia: 17.74, median_dien_tich: 132.8 }
+        ]
+      },
+      "Nhà mặt phố": {
+        summary: { count: 553, median_gia_ty: 23.9, mean_gia_ty: 45.55, q1_gia_ty: 13.8, q3_gia_ty: 45.0, median_don_gia_tr_m2: 193.75, q1_don_gia_tr_m2: 130.58, q3_don_gia_tr_m2: 298.61, median_dien_tich_m2: 113.0, pct_le_20: 42.5, pct_gt_100: 9.58 },
+        districts: [
+          { quan_huyen: "Quận 4", count: 2, median_gia_ty: 65.0, q1_gia_ty: 50.0, q3_gia_ty: 80.0, median_don_gia: 555.56, q1_don_gia: 520.83, q3_don_gia: 590.28, median_dien_tich: 112.0 },
+          { quan_huyen: "Quận 3", count: 21, median_gia_ty: 89.0, q1_gia_ty: 38.0, q3_gia_ty: 110.0, median_don_gia: 446.32, q1_don_gia: 368.93, q3_don_gia: 579.27, median_dien_tich: 150.0 },
+          { quan_huyen: "Quận 1", count: 69, median_gia_ty: 44.0, q1_gia_ty: 26.2, q3_gia_ty: 100.0, median_don_gia: 412.03, q1_don_gia: 333.33, q3_don_gia: 688.52, median_dien_tich: 92.0 },
+          { quan_huyen: "Quận 10", count: 20, median_gia_ty: 30.5, q1_gia_ty: 19.25, q3_gia_ty: 113.25, median_don_gia: 402.95, q1_don_gia: 303.4, q3_don_gia: 507.14, median_dien_tich: 102.0 },
+          { quan_huyen: "Quận 5", count: 9, median_gia_ty: 28.5, q1_gia_ty: 25.0, q3_gia_ty: 36.0, median_don_gia: 343.37, q1_don_gia: 238.1, q3_don_gia: 390.0, median_dien_tich: 99.0 },
+          { quan_huyen: "Quận Phú Nhuận", count: 15, median_gia_ty: 23.0, q1_gia_ty: 19.7, q3_gia_ty: 92.5, median_don_gia: 330.77, q1_don_gia: 295.83, q3_don_gia: 413.79, median_dien_tich: 68.0 },
+          { quan_huyen: "Quận 11", count: 10, median_gia_ty: 17.25, q1_gia_ty: 15.16, q3_gia_ty: 21.0, median_don_gia: 222.26, q1_don_gia: 193.12, q3_don_gia: 265.32, median_dien_tich: 79.5 },
+          { quan_huyen: "Quận 2", count: 38, median_gia_ty: 40.0, q1_gia_ty: 30.0, q3_gia_ty: 79.75, median_don_gia: 219.65, q1_don_gia: 180.72, q3_don_gia: 275.51, median_dien_tich: 198.0 },
+          { quan_huyen: "Quận Bình Thạnh", count: 51, median_gia_ty: 35.0, q1_gia_ty: 21.25, q3_gia_ty: 54.5, median_don_gia: 207.32, q1_don_gia: 159.98, q3_don_gia: 259.52, median_dien_tich: 150.18 },
+          { quan_huyen: "Quận Tân Bình", count: 43, median_gia_ty: 25.0, q1_gia_ty: 18.5, q3_gia_ty: 39.0, median_don_gia: 191.96, q1_don_gia: 168.53, q3_don_gia: 242.91, median_dien_tich: 138.0 },
+          { quan_huyen: "Quận 7", count: 42, median_gia_ty: 22.25, q1_gia_ty: 16.6, q3_gia_ty: 37.75, median_don_gia: 187.56, q1_don_gia: 164.16, q3_don_gia: 224.7, median_dien_tich: 110.5 },
+          { quan_huyen: "Quận 8", count: 9, median_gia_ty: 10.35, q1_gia_ty: 8.2, q3_gia_ty: 15.8, median_don_gia: 183.93, q1_don_gia: 123.44, q3_don_gia: 193.75, median_dien_tich: 74.0 },
+          { quan_huyen: "Quận 6", count: 15, median_gia_ty: 13.0, q1_gia_ty: 11.75, q3_gia_ty: 15.5, median_don_gia: 175.68, q1_don_gia: 159.74, q3_don_gia: 208.59, median_dien_tich: 76.0 },
+          { quan_huyen: "Quận Gò Vấp", count: 11, median_gia_ty: 18.5, q1_gia_ty: 14.25, q3_gia_ty: 24.0, median_don_gia: 150.89, q1_don_gia: 132.86, q3_don_gia: 166.97, median_dien_tich: 100.0 },
+          { quan_huyen: "Quận Thủ Đức", count: 54, median_gia_ty: 22.65, q1_gia_ty: 11.05, q3_gia_ty: 34.62, median_don_gia: 150.66, q1_don_gia: 108.52, q3_don_gia: 204.62, median_dien_tich: 120.0 },
+          { quan_huyen: "Quận Tân Phú", count: 42, median_gia_ty: 14.75, q1_gia_ty: 10.5, q3_gia_ty: 26.67, median_don_gia: 149.72, q1_don_gia: 126.38, q3_don_gia: 196.05, median_dien_tich: 101.0 },
+          { quan_huyen: "Quận Bình Tân", count: 31, median_gia_ty: 13.6, q1_gia_ty: 8.45, q3_gia_ty: 23.3, median_don_gia: 127.5, q1_don_gia: 106.77, q3_don_gia: 158.75, median_dien_tich: 100.0 },
+          { quan_huyen: "Quận 12", count: 23, median_gia_ty: 8.5, q1_gia_ty: 6.95, q3_gia_ty: 14.69, median_don_gia: 112.65, q1_don_gia: 76.34, q3_don_gia: 129.64, median_dien_tich: 82.0 },
+          { quan_huyen: "Huyện Nhà Bè", count: 6, median_gia_ty: 13.1, q1_gia_ty: 9.62, q3_gia_ty: 15.3, median_don_gia: 107.07, q1_don_gia: 97.84, q3_don_gia: 110.22, median_dien_tich: 128.9 },
+          { quan_huyen: "Quận 9", count: 24, median_gia_ty: 15.0, q1_gia_ty: 12.62, q3_gia_ty: 19.85, median_don_gia: 101.59, q1_don_gia: 81.7, q3_don_gia: 125.0, median_dien_tich: 151.75 },
+          { quan_huyen: "Huyện Bình Chánh", count: 6, median_gia_ty: 8.1, q1_gia_ty: 7.25, q3_gia_ty: 9.29, median_don_gia: 79.55, q1_don_gia: 75.04, q3_don_gia: 81.5, median_dien_tich: 100.2 },
+          { quan_huyen: "Huyện Hóc Môn", count: 10, median_gia_ty: 7.5, q1_gia_ty: 5.74, q3_gia_ty: 10.62, median_don_gia: 53.1, q1_don_gia: 35.53, q3_don_gia: 63.87, median_dien_tich: 130.0 },
+          { quan_huyen: "Huyện Củ Chi", count: 2, median_gia_ty: 12.6, q1_gia_ty: 10.4, q3_gia_ty: 14.8, median_don_gia: 20.79, q1_don_gia: 19.58, q3_don_gia: 22.01, median_dien_tich: 639.5 }
+        ]
+      },
+      "Biệt thự liền kề": {
+        summary: { count: 358, median_gia_ty: 26.25, mean_gia_ty: 42.74, q1_gia_ty: 16.61, q3_gia_ty: 50.0, median_don_gia_tr_m2: 167.87, q1_don_gia_tr_m2: 119.88, q3_don_gia_tr_m2: 250.0, median_dien_tich_m2: 147.5, pct_le_20: 38.83, pct_gt_100: 5.87 },
+        districts: [
+          { quan_huyen: "Quận 1", count: 3, median_gia_ty: 230.0, q1_gia_ty: 166.0, q3_gia_ty: 490.0, median_don_gia: 1022.22, q1_don_gia: 715.11, q3_don_gia: 1368.25, median_dien_tich: 250.0 },
+          { quan_huyen: "Quận Bình Thạnh", count: 2, median_gia_ty: 192.5, q1_gia_ty: 138.75, q3_gia_ty: 246.25, median_don_gia: 709.28, q1_don_gia: 643.76, q3_don_gia: 774.81, median_dien_tich: 252.0 },
+          { quan_huyen: "Quận 10", count: 2, median_gia_ty: 87.5, q1_gia_ty: 71.25, q3_gia_ty: 103.75, median_don_gia: 520.83, q1_don_gia: 468.75, q3_don_gia: 572.92, median_dien_tich: 188.0 },
+          { quan_huyen: "Quận 3", count: 1, median_gia_ty: 65.0, q1_gia_ty: 65.0, q3_gia_ty: 65.0, median_don_gia: 282.61, q1_don_gia: 282.61, q3_don_gia: 282.61, median_dien_tich: 230.0 },
+          { quan_huyen: "Quận 2", count: 88, median_gia_ty: 35.73, q1_gia_ty: 25.0, q3_gia_ty: 59.38, median_don_gia: 258.41, q1_don_gia: 184.09, q3_don_gia: 305.66, median_dien_tich: 149.7 },
+          { quan_huyen: "Quận 7", count: 41, median_gia_ty: 45.0, q1_gia_ty: 32.0, q3_gia_ty: 80.0, median_don_gia: 250.0, q1_don_gia: 170.63, q3_don_gia: 337.84, median_dien_tich: 200.0 },
+          { quan_huyen: "Quận Gò Vấp", count: 20, median_gia_ty: 29.75, q1_gia_ty: 20.38, q3_gia_ty: 49.25, median_don_gia: 216.0, q1_don_gia: 203.35, q3_don_gia: 243.39, median_dien_tich: 110.0 },
+          { quan_huyen: "Huyện Cần Giờ", count: 11, median_gia_ty: 16.0, q1_gia_ty: 12.34, q3_gia_ty: 24.84, median_don_gia: 160.0, q1_don_gia: 152.77, q3_don_gia: 207.08, median_dien_tich: 100.0 },
+          { quan_huyen: "Quận Thủ Đức", count: 28, median_gia_ty: 31.0, q1_gia_ty: 19.08, q3_gia_ty: 40.75, median_don_gia: 143.75, q1_don_gia: 111.09, q3_don_gia: 201.89, median_dien_tich: 196.25 },
+          { quan_huyen: "Huyện Nhà Bè", count: 26, median_gia_ty: 16.65, q1_gia_ty: 11.7, q3_gia_ty: 29.0, median_don_gia: 132.15, q1_don_gia: 119.83, q3_don_gia: 142.4, median_dien_tich: 122.5 },
+          { quan_huyen: "Quận 9", count: 100, median_gia_ty: 18.0, q1_gia_ty: 13.0, q3_gia_ty: 29.62, median_don_gia: 131.94, q1_don_gia: 102.88, q3_don_gia: 168.23, median_dien_tich: 144.0 },
+          { quan_huyen: "Huyện Bình Chánh", count: 17, median_gia_ty: 10.0, q1_gia_ty: 8.0, q3_gia_ty: 18.0, median_don_gia: 112.39, q1_don_gia: 90.91, q3_don_gia: 141.59, median_dien_tich: 105.0 },
+          { quan_huyen: "Quận Bình Tân", count: 5, median_gia_ty: 19.6, q1_gia_ty: 16.6, q3_gia_ty: 52.0, median_don_gia: 98.81, q1_don_gia: 97.78, q3_don_gia: 132.5, median_dien_tich: 300.0 },
+          { quan_huyen: "Quận Tân Bình", count: 1, median_gia_ty: 17.4, q1_gia_ty: 17.4, q3_gia_ty: 17.4, median_don_gia: 96.67, q1_don_gia: 96.67, q3_don_gia: 96.67, median_dien_tich: 180.0 },
+          { quan_huyen: "Huyện Hóc Môn", count: 6, median_gia_ty: 6.04, q1_gia_ty: 5.62, q3_gia_ty: 15.39, median_don_gia: 86.25, q1_don_gia: 57.97, q3_don_gia: 118.7, median_dien_tich: 96.0 },
+          { quan_huyen: "Quận Tân Phú", count: 7, median_gia_ty: 22.0, q1_gia_ty: 20.7, q3_gia_ty: 22.77, median_don_gia: 57.16, q1_don_gia: 55.3, q3_don_gia: 64.12, median_dien_tich: 367.4 }
+        ]
+      },
+      "Shophouse": {
+        summary: { count: 43, median_gia_ty: 25.5, mean_gia_ty: 27.96, q1_gia_ty: 11.1, q3_gia_ty: 31.9, median_don_gia_tr_m2: 203.03, q1_don_gia_tr_m2: 152.33, q3_don_gia_tr_m2: 299.47, median_dien_tich_m2: 95.0, pct_le_20: 46.51, pct_gt_100: 2.33 },
+        districts: [
+          { quan_huyen: "Quận Gò Vấp", count: 1, median_gia_ty: 80.0, q1_gia_ty: 80.0, q3_gia_ty: 80.0, median_don_gia: 421.05, q1_don_gia: 421.05, q3_don_gia: 421.05, median_dien_tich: 190.0 },
+          { quan_huyen: "Quận 2", count: 14, median_gia_ty: 29.0, q1_gia_ty: 27.92, q3_gia_ty: 32.25, median_don_gia: 305.26, q1_don_gia: 261.25, q3_don_gia: 339.47, median_dien_tich: 95.0 },
+          { quan_huyen: "Quận Thủ Đức", count: 5, median_gia_ty: 32.0, q1_gia_ty: 31.8, q3_gia_ty: 55.0, median_don_gia: 260.0, q1_don_gia: 228.57, q3_don_gia: 268.98, median_dien_tich: 140.0 },
+          { quan_huyen: "Quận 9", count: 13, median_gia_ty: 11.2, q1_gia_ty: 10.0, q3_gia_ty: 18.0, median_don_gia: 171.43, q1_don_gia: 153.56, q3_don_gia: 192.98, median_dien_tich: 69.5 },
+          { quan_huyen: "Quận 4", count: 1, median_gia_ty: 5.6, q1_gia_ty: 5.6, q3_gia_ty: 5.6, median_don_gia: 157.3, q1_don_gia: 157.3, q3_don_gia: 157.3, median_dien_tich: 35.6 },
+          { quan_huyen: "Quận Bình Tân", count: 1, median_gia_ty: 9.67, q1_gia_ty: 9.67, q3_gia_ty: 9.67, median_don_gia: 151.09, q1_don_gia: 151.09, q3_don_gia: 151.09, median_dien_tich: 64.0 },
+          { quan_huyen: "Quận 7", count: 5, median_gia_ty: 15.0, q1_gia_ty: 12.0, q3_gia_ty: 38.5, median_don_gia: 134.48, q1_don_gia: 119.2, q3_don_gia: 137.61, median_dien_tich: 108.0 },
+          { quan_huyen: "Quận 5", count: 1, median_gia_ty: 7.9, q1_gia_ty: 7.9, q3_gia_ty: 7.9, median_don_gia: 101.28, q1_don_gia: 101.28, q3_don_gia: 101.28, median_dien_tich: 78.0 },
+          { quan_huyen: "Quận Tân Phú", count: 1, median_gia_ty: 32.07, q1_gia_ty: 32.07, q3_gia_ty: 32.07, median_don_gia: 77.0, q1_don_gia: 77.0, q3_don_gia: 77.0, median_dien_tich: 416.5 },
+          { quan_huyen: "Quận 12", count: 1, median_gia_ty: 3.2, q1_gia_ty: 3.2, q3_gia_ty: 3.2, median_don_gia: 21.19, q1_don_gia: 21.19, q3_don_gia: 21.19, median_dien_tich: 151.0 }
+        ]
+      }
+    };
+
+    const ACTIONS_BY_TYPE = {
+      "Tất cả": [
+        "<b>Người mua ở thực (≤ 10 tỷ):</b> Ưu tiên Bình Tân, Quận 12, Nhà Bè, Quận 9 và Quận Thủ Đức (đơn giá ~102–123 tr/m²) hoặc Quận 4/11 nếu chấp nhận diện tích gọn 45–60 m² để ở sát lõi trung tâm.",
+        "<b>Hiệu quả tách TP. Thủ Đức (η² tăng 18.81% → 21.99%):</b> Quận 2 đạt <b>219.3 tr/m²</b> (trung vị 30.0 tỷ — thuộc nhóm cao cấp), cao gần gấp đôi Quận 9 (<b>119.3 tr/m²</b>) và Quận Thủ Đức (<b>123.1 tr/m²</b>).",
+        "<b>Nhà đầu tư / Môi giới:</b> Luôn đối chiếu đồng thời <i>Tổng giá</i> và <i>Đơn giá (tr/m²)</i> để tránh hiểu nhầm khu vực diện tích nhỏ (Quận 4, Phú Nhuận) là 'giá rẻ'."
+      ],
+      "Nhà riêng": [
+        "<b>Phân khúc phổ thông chủ lực:</b> 91.6% nhà riêng nằm dưới 20 tỷ (trung vị 7.6 tỷ, 64 m²) — phù hợp làm nhóm mục tiêu chính cho người mua ở thực.",
+        "<b>Tối ưu ngân sách 6–8 tỷ:</b> Quận Thủ Đức (77 tin, 96.6 tr/m²), Quận 9 (35 tin, 97.0 tr/m²), Quận 12, Bình Tân và Nhà Bè có nguồn cung dồi dào và mặt bằng đơn giá ổn định quanh 97–101 tr/m².",
+        "<b>So sánh lõi vs cận lõi:</b> Quận Phú Nhuận & Quận 4 có tổng giá khá dễ tiếp cận (5.5–8.5 tỷ) nhờ diện tích nhỏ (45–51 m²) dù đơn giá ở mức cao (140–184 tr/m²)."
+      ],
+      "Nhà mặt phố": [
+        "<b>Phân khúc vốn lớn & biên độ rộng:</b> Trung vị 23.9 tỷ nhưng 9.6% căn vượt 100 tỷ (lõi Q.1, Q.3, Q.10 đạt 403–446 tr/m²) → khi định giá cần kiểm soát mạnh sai số đuôi phải.",
+        "<b>Phân tầng rõ tại khu Đông:</b> Nhà mặt phố Quận 2 đạt <b>219.7 tr/m²</b> (40.0 tỷ), cao hơn rõ rệt Quận Thủ Đức (<b>150.7 tr/m²</b>, 54 tin) và hơn gấp đôi Quận 9 (<b>101.6 tr/m²</b>, 24 tin).",
+        "<b>Kiểm tra kỹ thông số thương mại:</b> Với nhà mặt phố, cần bổ sung mặt tiền, đường vào và hợp đồng thuê (HĐT) vào form định giá động."
+      ],
+      "Biệt thự liền kề": [
+        "<b>Tập trung nguồn cung cực mạnh:</b> Riêng Quận 9 (100 tin), Quận 2 (88 tin), Quận 7 (41 tin) và Quận Thủ Đức (28 tin) chiếm 71.8% toàn bộ phân khúc biệt thự — trọng tâm là các khu compound lớn.",
+        "<b>Chênh lệch gấp đôi giữa Q.2 và Q.9:</b> Biệt thự Quận 2 đạt <b>258.4 tr/m²</b> (trung vị 35.7 tỷ), gấp gần 2× Quận 9 (<b>131.9 tr/m²</b>, trung vị 18.0 tỷ) và cao hơn hẳn Quận Thủ Đức (<b>143.8 tr/m²</b>).",
+        "<b>Giải thích nghịch lý EDA:</b> Đa số tin 'Hợp đồng mua bán' và 'Nhà thô' nằm ở phân khúc này nên không được diễn giải thô rằng chưa có sổ thì đắt hơn có sổ."
+      ],
+      "Shophouse": [
+        "<b>Thị trường ngách tập trung tại khu Đông:</b> Quận 2 (14 tin, <b>305.3 tr/m²</b>, 29.0 tỷ), Quận 9 (13 tin, <b>171.4 tr/m²</b>, 11.2 tỷ) và Quận Thủ Đức (5 tin, <b>260.0 tr/m²</b>) chiếm 74.4% toàn bộ tin đăng Shophouse.",
+        "<b>Cảnh báo độ tin cậy mẫu:</b> Nhiều quận chỉ có 1 tin đăng nên cần bật lọc <code>Quận ≥ 3 tin</code> khi so sánh mặt bằng giá liên quận.",
+        "<b>Khuyến nghị định giá:</b> Nên đối chiếu Shophouse cùng dự án/tuyến phố (KNN bán kính gần) thay vì dùng trung bình toàn quận."
+      ]
+    };
+
+    let state = {
+      type: "Tất cả",
+      view: "combo",
+      sort: "median_don_gia",
+      min3: true,
+      showIQR: false
+    };
+
+    const fmt = (n, d = 1) => Number(n).toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtInt = (n) => Number(n).toLocaleString("vi-VN");
+
+    function getTierLabel(d) {
+      if (d.median_don_gia >= 200) return "Lõi trung tâm / Cao cấp";
+      if (d.median_don_gia >= 120) return "Cận trung tâm";
+      return "Vành đai / Ngoại thành";
+    }
+
+    function getFilteredDistricts() {
+      const group = RAW_DATA[state.type];
+      let list = [...group.districts];
+      const hiddenCount = list.filter(d => d.count < 3).length;
+      if (state.min3) {
+        list = list.filter(d => d.count >= 3);
+      }
+      list.sort((a, b) => b[state.sort] - a[state.sort]);
+      return { list, hiddenCount, summary: group.summary };
+    }
+
+    function updateKPIs(summary, list) {
+      document.getElementById("kpi-unit").textContent = `${fmt(summary.median_don_gia_tr_m2, 1)} tr/m²`;
+      document.getElementById("kpi-unit-sub").innerHTML =
+        `Q1–Q3: <b>${fmt(summary.q1_don_gia_tr_m2, 0)} – ${fmt(summary.q3_don_gia_tr_m2, 0)}</b> tr/m² • DT tv: <b>${fmt(summary.median_dien_tich_m2, 0)} m²</b>`;
+
+      document.getElementById("kpi-total").textContent = `${fmt(summary.median_gia_ty, 2)} tỷ`;
+      const ratioMean = (summary.mean_gia_ty / summary.median_gia_ty).toFixed(2);
+      document.getElementById("kpi-total-sub").innerHTML =
+        `vs Mean <b>${fmt(summary.mean_gia_ty, 2)} tỷ</b> (gấp ${ratioMean}×) • ≤20 tỷ: <b>${fmt(summary.pct_le_20, 1)}%</b>`;
+
+      const byUnit = [...list].sort((a, b) => b.median_don_gia - a.median_don_gia);
+      if (byUnit.length >= 2) {
+        const top = byUnit[0];
+        const bot = byUnit[byUnit.length - 1];
+        const mult = (top.median_don_gia / bot.median_don_gia).toFixed(1);
+        document.getElementById("kpi-spread").textContent = `${top.quan_huyen.replace("Quận ", "Q.").replace("Thành phố ", "TP. ").replace("Huyện ", "H.")}`;
+        document.getElementById("kpi-spread-sub").innerHTML =
+          `<b>${fmt(top.median_don_gia, 1)} tr/m²</b> • gấp <b>${mult}×</b> ${bot.quan_huyen} (${fmt(bot.median_don_gia, 1)})`;
+      } else if (byUnit.length === 1) {
+        document.getElementById("kpi-spread").textContent = byUnit[0].quan_huyen;
+        document.getElementById("kpi-spread-sub").innerHTML = `<b>${fmt(byUnit[0].median_don_gia, 1)} tr/m²</b>`;
+      }
+
+      const byCount = [...RAW_DATA[state.type].districts].sort((a, b) => b.count - a.count);
+      const leader = byCount[0];
+      const share = ((leader.count / summary.count) * 100).toFixed(1);
+      document.getElementById("kpi-supply").textContent = `${fmtInt(summary.count)} tin`;
+      document.getElementById("kpi-supply-sub").innerHTML =
+        `Dẫn đầu: <b>${leader.quan_huyen}</b> (${fmtInt(leader.count)} tin — <b>${share}%</b>)`;
+    }
+
+    function updateNarrative(summary, list, hiddenCount) {
+      const byUnit = [...list].sort((a, b) => b.median_don_gia - a.median_don_gia);
+      const byTotal = [...list].sort((a, b) => b.median_gia_ty - a.median_gia_ty);
+      const bySupply = [...list].sort((a, b) => b.count - a.count);
+
+      const topU = byUnit[0];
+      const botU = byUnit[byUnit.length - 1];
+      const topS = bySupply[0];
+      const shareS = ((topS.count / summary.count) * 100).toFixed(1);
+
+      // Tìm quận lệch hạng mạnh nhất giữa Đơn giá và Tổng giá (nghịch lý diện tích)
+      let paradox = null;
+      let maxRankDiff = -1;
+      byUnit.forEach((d, idxU) => {
+        const idxT = byTotal.findIndex(x => x.quan_huyen === d.quan_huyen);
+        const diff = idxT - idxU; // dương: đơn giá cao nhưng tổng giá thấp
+        if (diff > maxRankDiff && d.count >= 5) {
+          maxRankDiff = diff;
+          paradox = { d, rankU: idxU + 1, rankT: idxT + 1 };
+        }
+      });
+
+      const items = [];
+      items.push(
+        `Phân khúc <b>${state.type}</b> (${fmtInt(summary.count)} tin) có mặt bằng trung vị <span class="num-blue">${fmt(summary.median_don_gia_tr_m2, 1)} tr/m²</span> và tổng giá <span class="num-orange">${fmt(summary.median_gia_ty, 2)} tỷ</span> (diện tích trung vị <b>${fmt(summary.median_dien_tich_m2, 0)} m²</b>).`
+      );
+
+      if (byUnit.length >= 2) {
+        const mult = (topU.median_don_gia / botU.median_don_gia).toFixed(1);
+        items.push(
+          `<b>Phân hóa địa lý rõ nét:</b> <b>${topU.quan_huyen}</b> dẫn đầu đơn giá (<span class="num-blue">${fmt(topU.median_don_gia, 1)} tr/m²</span>, tổng giá <span class="num-orange">${fmt(topU.median_gia_ty, 1)} tỷ</span>), cao gấp <b>${mult}×</b> so với <b>${botU.quan_huyen}</b> (${fmt(botU.median_don_gia, 1)} tr/m²).`
+        );
+      }
+
+      if (paradox && maxRankDiff >= 4) {
+        items.push(
+          `<b>Nghịch lý Tổng giá vs Đơn giá:</b> <b>${paradox.d.quan_huyen}</b> xếp hạng <b>#${paradox.rankU}</b> về đơn giá (<span class="num-blue">${fmt(paradox.d.median_don_gia, 1)} tr/m²</span>) nhưng tụt xuống hạng <b>#${paradox.rankT}</b> về tổng giá (<span class="num-orange">${fmt(paradox.d.median_gia_ty, 2)} tỷ</span>) do diện tích trung vị nhỏ (<b>${fmt(paradox.d.median_dien_tich, 0)} m²</b>).`
+        );
+      } else {
+        items.push(
+          `<b>Thủ phủ nguồn cung:</b> <b>${topS.quan_huyen}</b> áp đảo với <span class="num-teal">${fmtInt(topS.count)} tin (${shareS}%)</span>, tổng giá trung vị <span class="num-orange">${fmt(topS.median_gia_ty, 1)} tỷ</span> và diện tích <b>${fmt(topS.median_dien_tich, 0)} m²</b>.`
+        );
+      }
+
+      if (paradox && maxRankDiff >= 4) {
+        items.push(
+          `<b>Tập trung nguồn cung:</b> <b>${topS.quan_huyen}</b> chiếm <span class="num-teal">${shareS}%</span> (${fmtInt(topS.count)} tin), tổng giá trung vị <span class="num-orange">${fmt(topS.median_gia_ty, 1)} tỷ</span> trên diện tích rộng <b>${fmt(topS.median_dien_tich, 0)} m²</b>.`
+        );
+      }
+
+      document.getElementById("smart-narrative").innerHTML = items.map(s => `<li>${s}</li>`).join("");
+
+      const warnEl = document.getElementById("sample-warning");
+      if (state.min3 && hiddenCount > 0) {
+        warnEl.style.display = "block";
+        warnEl.innerHTML = `⚠ Đang ẩn <b>${hiddenCount} quận/huyện</b> có dưới 3 tin đăng trong phân khúc <b>${state.type}</b> để tránh nhiễu thống kê. Bỏ chọn <i>"Quận ≥ 3 tin"</i> nếu muốn xem đầy đủ.`;
+      } else if (!state.min3 && list.some(d => d.count < 3)) {
+        const smallN = list.filter(d => d.count < 3).length;
+        warnEl.style.display = "block";
+        warnEl.innerHTML = `⚠ Đang hiển thị <b>${smallN} quận/huyện</b> có cỡ mẫu rất nhỏ (n &lt; 3, làm mờ + ký hiệu *) — chỉ mang tính tham khảo.`;
+      } else {
+        warnEl.style.display = "none";
+      }
+
+      document.getElementById("action-list").innerHTML = ACTIONS_BY_TYPE[state.type].map(s => `<li>${s}</li>`).join("");
+    }
+
+    function renderComboChart(list, summary) {
+      // Đảo mảng để giá trị cao nhất nằm ở trên cùng
+      const ordered = [...list].reverse();
+      const yLabels = ordered.map(d => `${d.quan_huyen}  (n=${d.count})${d.count < 10 ? "*" : ""}`);
+      const unitVals = ordered.map(d => d.median_don_gia);
+      const totalVals = ordered.map(d => d.median_gia_ty);
+
+      const barColors = ordered.map((d, idx) => {
+        const isTop3 = idx >= ordered.length - 3;
+        if (d.count < 3) return "rgba(148, 163, 184, 0.55)";
+        if (d.count < 10) return "rgba(59, 130, 246, 0.55)";
+        return isTop3 ? "#1D4ED8" : "#3B82F6";
+      });
+
+      const hoverTexts = ordered.map(d => {
+        const share = ((d.count / summary.count) * 100).toFixed(1);
+        const warn = d.count < 10 ? `<br><span style="color:#D97706">⚠ Mẫu nhỏ (n=${d.count}), cân nhắc khi so sánh</span>` : "";
+        return (
+          `<b>${d.quan_huyen}</b> • <i>${getTierLabel(d)}</i><br>` +
+          `• Đơn giá trung vị: <b>${fmt(d.median_don_gia, 1)} tr/m²</b> (Q1–Q3: ${fmt(d.q1_don_gia, 0)}–${fmt(d.q3_don_gia, 0)})<br>` +
+          `• Tổng giá trung vị: <b>${fmt(d.median_gia_ty, 2)} tỷ VNĐ</b> (Q1–Q3: ${fmt(d.q1_gia_ty, 1)}–${fmt(d.q3_gia_ty, 1)})<br>` +
+          `• Diện tích trung vị: <b>${fmt(d.median_dien_tich, 1)} m²</b> | Số tin: <b>${d.count}</b> (${share}%)` +
+          warn
+        );
+      });
+
+      const barTrace = {
+        type: "bar",
+        orientation: "h",
+        name: "Đơn giá trung vị (tr/m²)",
+        y: yLabels,
+        x: unitVals,
+        xaxis: "x",
+        marker: {
+          color: barColors,
+          line: { width: 0 }
+        },
+        text: unitVals.map(v => `${fmt(v, 0)}`),
+        textposition: "outside",
+        textfont: { size: 11, color: "#1E3A8A", family: "Be Vietnam Pro, sans-serif" },
+        cliponaxis: false,
+        customdata: hoverTexts,
+        hovertemplate: "%{customdata}<extra></extra>"
+      };
+
+      if (state.showIQR) {
+        barTrace.error_x = {
+          type: "data",
+          symmetric: false,
+          array: ordered.map(d => Math.max(0, d.q3_don_gia - d.median_don_gia)),
+          arrayminus: ordered.map(d => Math.max(0, d.median_don_gia - d.q1_don_gia)),
+          color: "rgba(15, 23, 42, 0.35)",
+          thickness: 1.4,
+          width: 3
+        };
+      }
+
+      const scatterTrace = {
+        type: "scatter",
+        mode: "markers",
+        name: "Tổng giá trung vị (tỷ VNĐ)",
+        y: yLabels,
+        x: totalVals,
+        xaxis: "x2",
+        marker: {
+          color: "#EA580C",
+          size: 11,
+          symbol: "circle",
+          line: { color: "#FFFFFF", width: 2 }
+        },
+        customdata: hoverTexts,
+        hovertemplate: "%{customdata}<extra></extra>"
+      };
+
+      const maxUnit = Math.max(...unitVals, summary.median_don_gia_tr_m2) * (state.showIQR ? 1.35 : 1.18);
+      const maxTotal = Math.max(...totalVals, summary.median_gia_ty) * 1.18;
+      const chartHeight = Math.max(460, ordered.length * 29 + 115);
+
+      const layout = {
+        height: chartHeight,
+        margin: { l: 175, r: 44, t: 54, b: 48 },
+        paper_bgcolor: "#FFFFFF",
+        plot_bgcolor: "#FFFFFF",
+        font: { family: "Be Vietnam Pro, sans-serif", color: "#0F172A", size: 12 },
+        showlegend: false,
+        bargap: 0.28,
+        hoverlabel: {
+          bgcolor: "#FFFFFF",
+          bordercolor: "#CBD5E1",
+          font: { family: "Be Vietnam Pro, sans-serif", size: 12, color: "#0F172A" }
+        },
+        yaxis: {
+          automargin: false,
+          tickfont: { size: 11.5, color: "#1E293B" },
+          gridcolor: "#F1F5F9",
+          zeroline: false
+        },
+        xaxis: {
+          title: { text: "Đơn giá trung vị (triệu VNĐ / m²)", font: { size: 12, color: "#1D4ED8" }, standoff: 8 },
+          range: [0, maxUnit],
+          gridcolor: "#E2E8F0",
+          zerolinecolor: "#CBD5E1",
+          tickfont: { size: 11, color: "#475569" }
+        },
+        xaxis2: {
+          title: { text: "Tổng giá trung vị (tỷ VNĐ)", font: { size: 12, color: "#EA580C" }, standoff: 6 },
+          overlaying: "x",
+          side: "top",
+          range: [0, maxTotal],
+          showgrid: false,
+          zeroline: false,
+          tickfont: { size: 11, color: "#C2410C" }
+        },
+        shapes: [
+          {
+            type: "line",
+            xref: "x",
+            yref: "paper",
+            x0: summary.median_don_gia_tr_m2,
+            x1: summary.median_don_gia_tr_m2,
+            y0: 0,
+            y1: 1,
+            line: { color: "#64748B", width: 1.5, dash: "dash" }
+          }
+        ],
+        annotations: [
+          {
+            xref: "x",
+            yref: "paper",
+            x: summary.median_don_gia_tr_m2,
+            y: 0.01,
+            xanchor: "left",
+            yanchor: "bottom",
+            xshift: 5,
+            text: `Trung vị: ${fmt(summary.median_don_gia_tr_m2, 1)} tr/m²`,
+            showarrow: false,
+            font: { size: 11, color: "#475569" },
+            bgcolor: "rgba(255,255,255,0.88)",
+            borderpad: 3
+          }
+        ]
+      };
+
+      Plotly.react("geo-chart", [barTrace, scatterTrace], layout, {
+        responsive: true,
+        displayModeBar: true,
+        displaylogo: false,
+        modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"]
+      });
+    }
+
+    function renderBubbleChart(list, summary) {
+      const sizes = list.map(d => Math.max(12, Math.sqrt(d.count) * 3.1));
+      const hoverTexts = list.map(d => {
+        const share = ((d.count / summary.count) * 100).toFixed(1);
+        return (
+          `<b>${d.quan_huyen}</b><br>` +
+          `• Đơn giá trung vị: <b>${fmt(d.median_don_gia, 1)} tr/m²</b><br>` +
+          `• Tổng giá trung vị: <b>${fmt(d.median_gia_ty, 2)} tỷ VNĐ</b><br>` +
+          `• Diện tích trung vị: <b>${fmt(d.median_dien_tich, 1)} m²</b><br>` +
+          `• Quy mô mẫu: <b>${d.count} tin</b> (${share}%)`
+        );
+      });
+
+      const trace = {
+        type: "scatter",
+        mode: "markers+text",
+        x: list.map(d => d.median_don_gia),
+        y: list.map(d => d.median_gia_ty),
+        text: list.map(d =>
+          d.quan_huyen
+            .replace("Thành phố ", "TP. ")
+            .replace("Quận ", "Q.")
+            .replace("Huyện ", "H.")
+        ),
+        textposition: "top center",
+        textfont: { size: 10.5, color: "#1E293B", family: "Be Vietnam Pro, sans-serif" },
+        marker: {
+          size: sizes,
+          color: list.map(d => d.median_dien_tich),
+          colorscale: [
+            [0, "#93C5FD"],
+            [0.45, "#2563EB"],
+            [1, "#EA580C"]
+          ],
+          showscale: true,
+          colorbar: {
+            title: { text: "DT trung vị (m²)", font: { size: 11 } },
+            thickness: 12,
+            len: 0.72
+          },
+          opacity: 0.86,
+          line: { color: "#FFFFFF", width: 1.5 }
+        },
+        customdata: hoverTexts,
+        hovertemplate: "%{customdata}<extra></extra>"
+      };
+
+      const layout = {
+        height: 550,
+        margin: { l: 64, r: 28, t: 32, b: 56 },
+        paper_bgcolor: "#FFFFFF",
+        plot_bgcolor: "#FFFFFF",
+        font: { family: "Be Vietnam Pro, sans-serif", color: "#0F172A", size: 12 },
+        hoverlabel: {
+          bgcolor: "#FFFFFF",
+          bordercolor: "#CBD5E1",
+          font: { family: "Be Vietnam Pro, sans-serif", size: 12, color: "#0F172A" }
+        },
+        xaxis: {
+          title: { text: "Đơn giá trung vị (triệu VNĐ / m²)", font: { size: 12, color: "#1D4ED8" } },
+          gridcolor: "#E2E8F0",
+          zeroline: false
+        },
+        yaxis: {
+          title: { text: "Tổng giá trung vị (tỷ VNĐ)", font: { size: 12, color: "#EA580C" } },
+          gridcolor: "#E2E8F0",
+          zeroline: false
+        },
+        shapes: [
+          {
+            type: "line", xref: "x", yref: "paper",
+            x0: summary.median_don_gia_tr_m2, x1: summary.median_don_gia_tr_m2, y0: 0, y1: 1,
+            line: { color: "#94A3B8", width: 1.4, dash: "dash" }
+          },
+          {
+            type: "line", xref: "paper", yref: "y",
+            x0: 0, x1: 1, y0: summary.median_gia_ty, y1: summary.median_gia_ty,
+            line: { color: "#94A3B8", width: 1.4, dash: "dash" }
+          }
+        ],
+        annotations: [
+          {
+            xref: "paper", yref: "paper", x: 0.99, y: 0.98, xanchor: "right", yanchor: "top",
+            text: "↗ Đơn giá CAO • Tổng giá CAO (Lõi trung tâm / Biệt thự)",
+            showarrow: false, font: { size: 11, color: "#1D4ED8" }, bgcolor: "rgba(239,246,255,0.85)", borderpad: 4
+          },
+          {
+            xref: "paper", yref: "paper", x: 0.99, y: 0.02, xanchor: "right", yanchor: "bottom",
+            text: "↘ Đơn giá CAO • Tổng giá THẤP (Diện tích nhỏ: Q.4, Phú Nhuận)",
+            showarrow: false, font: { size: 11, color: "#B45309" }, bgcolor: "rgba(254,243,199,0.85)", borderpad: 4
+          },
+          {
+            xref: "paper", yref: "paper", x: 0.01, y: 0.02, xanchor: "left", yanchor: "bottom",
+            text: "↙ Đơn giá THẤP • Tổng giá THẤP (Vùng đệm ở thực)",
+            showarrow: false, font: { size: 11, color: "#0F766E" }, bgcolor: "rgba(204,251,241,0.85)", borderpad: 4
+          }
+        ]
+      };
+
+      Plotly.react("geo-chart", [trace], layout, {
+        responsive: true,
+        displayModeBar: true,
+        displaylogo: false,
+        modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"]
+      });
+    }
+
+    function renderAll() {
+      const { list, hiddenCount, summary } = getFilteredDistricts();
+      updateKPIs(summary, list);
+      updateNarrative(summary, list, hiddenCount);
+
+      const titleEl = document.getElementById("chart-title");
+      const subEl = document.getElementById("chart-sub");
+      const legendEl = document.getElementById("chart-legend");
+      const sortToggle = document.getElementById("sort-toggle");
+      const iqrToggle = document.getElementById("chk-iqr").parentElement;
+
+      if (state.view === "combo") {
+        titleEl.textContent = `Mặt bằng Đơn giá (cột xanh) & Tổng giá trung vị (điểm cam) — ${state.type}`;
+        subEl.textContent = `Hiển thị ${list.length} quận/huyện • Đường nét đứt = Trung vị toàn phân khúc (${fmt(summary.median_don_gia_tr_m2, 1)} tr/m²)`;
+        legendEl.style.display = "flex";
+        sortToggle.style.display = "inline-flex";
+        iqrToggle.style.display = "inline-flex";
+        renderComboChart(list, summary);
+      } else {
+        titleEl.textContent = `Bản đồ Phân vị 4 Góc: Đơn giá vs Tổng giá — ${state.type}`;
+        subEl.textContent = `Kích thước bong bóng = Số tin đăng • Màu sắc = Diện tích trung vị (m²) • Hai đường nét đứt = Trung vị toàn phân khúc`;
+        legendEl.style.display = "none";
+        sortToggle.style.display = "none";
+        iqrToggle.style.display = "none";
+        renderBubbleChart(list, summary);
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll("#type-pills .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#type-pills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.type = btn.dataset.type;
+        // Tự động tắt min3 khi chọn Shophouse để người dùng vẫn thấy đủ bức tranh (có cảnh báo mẫu nhỏ)
+        if (state.type === "Shophouse") {
+          state.min3 = false;
+          document.getElementById("chk-min3").checked = false;
+        }
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("#view-toggle .seg").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#view-toggle .seg").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("#sort-toggle .seg").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sort-toggle .seg").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.sort = btn.dataset.sort;
+        renderAll();
+      });
+    });
+
+    document.getElementById("chk-min3").addEventListener("change", (e) => {
+      state.min3 = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById("chk-iqr").addEventListener("change", (e) => {
+      state.showIQR = e.target.checked;
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+
+</html>
