@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quy trình Bài 05 &amp; Yêu cầu Đồ án DS111</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.16);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.3;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.96rem;
+    }
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    nav.toc a {
+      text-decoration: none;
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    nav.toc a:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.28rem;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      color: #1e293b;
+      font-size: 1.05rem;
+    }
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fcfdff;
+    }
+    .box.primary {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+    .box.accent {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+    }
+    .box.warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .badge.green {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .badge.amber {
+      background: #fef3c7;
+      color: var(--warn);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+    .formula {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-family: Consolas, monospace;
+      font-size: 0.92rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 28px;
+    }
+    @media print {
+      body { background: #ffffff; }
+      nav.toc { display: none; }
+      section.card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tổng Hợp Quy Trình <code>Bai05_Predictive_Analysis.pdf</code> &amp; Yêu Cầu Đồ Án <code>Note_PTDL.docx</code></h1>
+      <p>Tài liệu chuẩn hóa quy trình học máy dự đoán (43 trang / 86 slide) kết hợp ghi chú thực chiến đồ án DS111 và hiện trạng dự án <strong>PTDL_11-2026</strong>.</p>
+    </header>
+
+    <nav class="toc">
+      <a href="#phan-1">1. Quy trình Bài 05 (Predictive Analysis)</a>
+      <a href="#phan-2">2. Yêu cầu Đồ án (Note_PTDL.docx)</a>
+      <a href="#phan-3">3. Ánh xạ vào Dự án PTDL_11-2026</a>
+    </nav>
+
+    <section id="phan-1" class="card">
+      <h2>Phần 1: Các quy trình trong <code>Bai05_Predictive_Analysis.pdf</code></h2>
+
+      <h3>1.1. Khung tư duy &amp; 5 nhóm thuật toán học máy</h3>
+      <div class="box primary">
+        <strong>Luồng tổng quát:</strong> <code>Data (Historical Data)</code> &rarr; <code>Insight (Patterns ML)</code> &rarr; <code>Decision (Actions, Strategy)</code> — dùng học máy có giám sát học quy luật từ dữ liệu lịch sử để dự đoán giá trị chưa biết và hỗ trợ ra quyết định định giá.
+      </div>
+      <ul>
+        <li><strong>Information-Based Learning:</strong> <code>ID3</code>, <code>C4.5 / C5.0</code>, Ensemble (<code>Random Forest</code>, <code>Gradient Boosting Trees</code>).</li>
+        <li><strong>Similarity-Based Learning:</strong> <code>k-Nearest Neighbors (k-NN)</code>, <code>weighted k-NN</code>, hồi quy dựa trên khoảng cách.</li>
+        <li><strong>Probability-Based Learning:</strong> <code>Naive Bayes</code>, <code>Bayesian Networks</code> (định lý Bayes).</li>
+        <li><strong>Error-Based Learning:</strong> <code>Linear Regression</code>, <code>Logistic Regression</code>, <code>Gradient Descent</code>, chính quy hóa <code>Ridge</code>, <code>Lasso</code> (tối thiểu hóa <code>SSE</code>).</li>
+        <li><strong>Deep Learning:</strong> <code>ANN</code>, <code>CNN</code>, <code>RNN</code>, <code>LSTM</code>, <code>GRU</code>.</li>
+      </ul>
+
+      <h3>1.2. Quy trình xây dựng 3 cấp độ mô hình hồi quy &amp; <code>Pipeline</code></h3>
+      <div class="grid-2">
+        <div class="box">
+          <strong>Cấp 1 &amp; 2 — Tuyến tính đơn biến &amp; đa biến</strong>
+          <ul>
+            <li>Simple Linear: <code>M(d) = w0 + w1*d</code></li>
+            <li>Multivariable Linear: <code>M(d) = w0 + w1*d1 + ... + wm*dm</code></li>
+            <li>Triển khai: <code>LinearRegression().fit(X, y)</code>, đọc <code>model.intercept_</code> và <code>model.coef_</code>.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>Cấp 3 — Hồi quy đa thức &amp; <code>Pipeline</code></strong>
+          <ol>
+            <li><code>StandardScaler()</code> — chuẩn hóa thang đo.</li>
+            <li><code>PolynomialFeatures(degree=2/3, include_bias=False)</code> — <strong>bắt buộc bỏ bias</strong> để tránh trùng intercept với <code>LinearRegression</code>.</li>
+            <li><code>LinearRegression()</code> — huấn luyện &amp; truy cập hệ số qua <code>model.named_steps["reg"]</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>1.3. Quy trình đánh giá, chọn mô hình <code>Good Fitting</code> &amp; triển khai cuối</h3>
+      <div class="formula">
+        MSE = (1/n) * &Sigma;(y_i - y_hat_i)^2  (chuẩn: đường hồi quy) &nbsp;|&nbsp;
+        R&sup2; = 1 - MSE(hồi quy) / MSE(trung bình y&#772;)  (chuẩn: đường trung bình)
+      </div>
+      <ul>
+        <li><strong>Trực quan bằng <code>Distribution Plot</code> (<code>sns.kdeplot</code> Actual <code>y</code> vs Predicted <code>y_pred</code>):</strong>
+          <ul>
+            <li>2 đường gần trùng nhau &rarr; mô hình rất tốt.</li>
+            <li><code>y_pred</code> lệch phải &rarr; dự đoán quá cao; lệch trái &rarr; dự đoán quá thấp.</li>
+            <li><code>y_pred</code> co/thu hẹp lại so với thực tế &rarr; mô hình bị <strong>underfit</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Đánh giá ngoài mẫu &amp; <code>k-Fold Cross-Validation</code>:</strong> Chia <code>train_test_split</code> + chạy <code>k-Fold CV</code> để tận dụng dữ liệu chọn mô hình <strong>Good Fitting</strong>, tránh <strong>Overfitting</strong> (outlier làm "bẻ gãy" đường hồi quy) và <strong>Underfitting</strong> (thiếu dữ liệu/đặc trưng hoặc thuật toán quá đơn giản).</li>
+        <li><strong>Tái huấn luyện toàn bộ dữ liệu (Slide 56–57, tr. 28–29):</strong> Sau khi hoàn thành đánh giá mô hình, nên <strong>dùng lại toàn bộ 100% dữ liệu</strong> để huấn luyện lại mô hình cuối đạt hiệu suất tốt nhất.</li>
+      </ul>
+    </section>
+
+    <section id="phan-2" class="card">
+      <h2>Phần 2: Yêu cầu đồ án trong <code>Note_PTDL.docx</code></h2>
+
+      <div class="grid-2">
+        <div class="box accent">
+          <strong>1. Triết lý Dashboard &amp; Trực quan (10/10, 23/10)</strong>
+          <ul>
+            <li>Cấu trúc bắt buộc: <code>GOAL + METRIC + KEY RESULT</code> + có <strong>động cơ</strong> + <strong>đề xuất hành động</strong>.</li>
+            <li>Demo 10–15 phút nêu rõ triết lý &amp; kỹ thuật xây dựng.</li>
+            <li>Code xuất phát từ cấu trúc dữ liệu: tạo <code>df</code> con từ dataset gốc rồi mới vẽ (<code>df.plot()</code> / <code>pyplot</code>) theo đúng loại biến (định lượng rời rạc/liên tục, định tính, định tính thứ tự).</li>
+          </ul>
+        </div>
+        <div class="box accent">
+          <strong>2. Tương quan, ANOVA &amp; Dữ liệu (30/10)</strong>
+          <ul>
+            <li>Dùng tường minh <code>Series.corr(other, method='pearson'|'spearman'|'kendall')</code>, tránh mặc định <code>df.corr()</code>.</li>
+            <li>Chạy <strong>ANOVA</strong> (<code>F = MSB / MSW</code>, <code>p-value</code>) tìm nhóm có giá trị nhất.</li>
+            <li>Tự cào dữ liệu (Chợ Tốt...) + kỹ thuật nâng cao &rarr; khung <strong>Case Study (8.5–10đ)</strong>; tối thiểu <strong>&ge; 15 cột, &ge; 200 mẫu</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box warn">
+          <strong>3. Chiến lược mô hình &amp; Code Pattern (13/11)</strong>
+          <ul>
+            <li>Bắt buộc có <strong>thuật toán truyền thống</strong> làm nền, sau đó dùng <strong>hộp đen để double-check</strong> (không dùng Deep Learning).</li>
+            <li><strong>Không dồn code lên notebook</strong>, tách thành module <code>.py</code> và xây dựng <strong>Code Pattern</strong> rõ ràng để viết vào báo cáo.</li>
+            <li>Nêu rõ phương pháp <strong>Encoding</strong> (One-Hot, Ordinal...) và áp dụng ở cột nào.</li>
+          </ul>
+        </div>
+        <div class="box warn">
+          <strong>4. Kiểm định, Lưu trữ &amp; Input động (20/11)</strong>
+          <ul>
+            <li>Báo cáo/Slide giải thích được <code>MSE</code>, <code>R&sup2;</code> (chuẩn so sánh, cách tính, ví dụ), dùng <code>Cross-Validation</code> và <code>Distribution Plot</code> (mức overlap &amp; hướng lệch).</li>
+            <li><strong>Xây dựng cấu trúc lưu trữ các mô hình đã huấn luyện</strong>.</li>
+            <li><strong>Mô hình đáp ứng được số lượng biến thay đổi do người dùng input</strong>.</li>
+            <li>Trình bày kỹ <strong>phân công công việc</strong>; đủ 3 sản phẩm (Báo cáo + Code + Slide).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="phan-3" class="card">
+      <h2>Phần 3: Ánh xạ yêu cầu vào hiện trạng dự án <code>PTDL_11-2026</code></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Yêu cầu từ <code>Bai05</code> &amp; <code>Note_PTDL.docx</code></th>
+            <th>Tệp / Module triển khai</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dữ liệu tự cào (&ge; 15 cột, &ge; 200 mẫu) &amp; chia Train/Test chống rò rỉ</td>
+            <td><code>01_crawling/scrapling_crawler.py</code>, <code>data/processed/clean_listings_spatial.csv</code> (1.818 &times; 75), <code>02_preprocessing/split_and_preprocess.py</code></td>
+            <td><span class="badge green">Đạt dư</span></td>
+          </tr>
+          <tr>
+            <td>Tách module tiền xử lý, giải thích rõ Encoding &amp; GIS</td>
+            <td><code>02_preprocessing/preprocessing.py</code>, <code>spatial_features.py</code>, <code>03_interior_encoding_experiment.ipynb</code></td>
+            <td><span class="badge green">Hoàn tất</span></td>
+          </tr>
+          <tr>
+            <td>Phân loại biến, tạo <code>df</code> con, <code>Series.corr</code> &amp; kiểm định <code>ANOVA</code></td>
+            <td><code>03_eda/eda_feature_selection.ipynb</code>, <code>03_eda/eda_results_summary.md</code></td>
+            <td><span class="badge green">Hoàn tất</span></td>
+          </tr>
+          <tr>
+            <td>Mô hình Truyền thống &rarr; Hộp đen double-check, <code>Pipeline(include_bias=False)</code>, <code>CV</code>, <code>MSE/R&sup2;</code>, <code>Distribution Plot</code></td>
+            <td><code>04_modeling/kaggle_final/DS111_6_phases.ipynb</code> (5 họ mới), <code>04_modeling/feature_selector.py</code>, <code>archive/v1_and_ablation/modeling_benchmark.ipynb</code>, <code>results/experiment_summary.md</code>, <code>figures/01–04*.png</code></td>
+            <td><span class="badge green">Hoàn tất</span></td>
+          </tr>
+          <tr>
+            <td>Phân tích lỗi đuôi &gt; 100 tỷ, đặc trưng OOF &amp; <code>Tweedie/Hybrid</code>, Ablation 23 biến</td>
+            <td><code>04_modeling/tail_features.py</code>, <code>archive/v1_and_ablation/tail_improvement.ipynb</code>, <code>archive/v1_and_ablation/feature_ablation_23.ipynb</code>, <code>results/error_analysis.md</code>, <code>ablation_23_summary.md</code></td>
+            <td><span class="badge green">Hoàn tất</span></td>
+          </tr>
+          <tr>
+            <td>Cấu trúc lưu trữ model, tái huấn luyện <strong>100%</strong> (1.818 mẫu) &amp; nhận <strong>input động</strong></td>
+            <td><code>04_modeling/model_registry.py</code>, <code>results/deploy_registry.json</code>, <code>models/deploy/*.joblib</code>, <code>results/deploy_handoff.md</code></td>
+            <td><span class="badge green">Hoàn tất</span></td>
+          </tr>
+          <tr>
+            <td>Dashboard (<code>Goal - Metric - Key Result</code>) &amp; ghép Báo cáo <code>Template_DS111.docx</code> (5–10 trang)</td>
+            <td><code>05_dashboard/app.py</code> (đã dựng demo Streamlit), <code>docs/templates/Template_DS111.docx</code></td>
+            <td><span class="badge amber">Đang đồng bộ 5 họ &amp; báo cáo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      PTDL_11-2026 &mdash; Tổng hợp từ <code>slides/Bai05_Predictive_Analysis.pdf</code> &amp; <code>Note_PTDL.docx</code>
+    </footer>
+  </div>
+</body>
+</html>

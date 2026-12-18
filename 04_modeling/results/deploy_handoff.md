@@ -1,21 +1,22 @@
 # Hướng Dẫn Bàn Giao `ModelRegistry` & Chuẩn Hóa Phần Việc Kiên (`TV3`)
 
-Tài liệu này chốt phần kiến trúc kỹ thuật của **Võ Đình Kiên (TV3)** đối chiếu với [Bai05_Predictive_Analysis.pdf](../../slides/Bai05_Predictive_Analysis.pdf), [Note_PTDL.docx](../../../Note_PTDL.docx) và [PhanCong_DS111.xlsx](../../../PhanCong_DS111.xlsx) để bàn giao trực tiếp cho Dashboard (`05_dashboard/`) và Báo cáo `Template_DS111.docx`.
+Tài liệu này ghi nhận kiến trúc `ModelRegistry` cục bộ của **Võ Đình Kiên (TV3)** đối chiếu với [Bai05_Predictive_Analysis.pdf](../../slides/Bai05_Predictive_Analysis.pdf), [Note_PTDL.docx](../../docs/Note_PTDL.docx) và [PhanCong_DS111.xlsx](../../docs/templates/PhanCong_DS111.xlsx).
+
+> **Lưu ý cập nhật cấu hình mô hình:** Tuyến thực nghiệm chính thức tại [kaggle_final/DS111_6_phases.ipynb](../kaggle_final/DS111_6_phases.ipynb) đã **loại bỏ `MLP`**, chuẩn hóa thành **5 họ mô hình (`Simple`, `OLS`, `Poly`, `XGBoost`, `LightGBM` — kèm biến thể `Tweedie p=1.5`)** và **đã chạy hoàn tất trên Kaggle** tại [../kaggle_final/README.md](../kaggle_final/README.md) (quán quân toàn cục là **`LGBM_Tweedie` trên `FS4`**: `OOF MAE = 7.8756` tỷ, `Test MAE = 5.9448` tỷ, `Test R² = 0.8857`, `Test R² log = 0.9189`; gói deploy mới nằm tại [../kaggle_final/delivery/](../kaggle_final/delivery/)). Các phần dưới đây ghi nhận **bộ `7` tệp `models/deploy/` cục bộ** (tương thích `model_registry.py`) từ chặng trước để giữ tương thích ngược.
 
 ---
 
-## Lựa chọn cho báo cáo và dashboard
+## Kiến trúc hiện tại & Mốc lịch sử đối chiếu
 
-Trên bộ FS3 gồm 67 biến, [XGBoost v2](../v2_24q_iterative/models/xgboost_fs3_67_spatialext.joblib) là **ứng viên triển khai chính**. [MLP Huber](../v3_mlp_regression/models/mlp_huber.pt) đại diện cho **Deep Learning** trong báo cáo. MLP MSE dùng để đối chứng tác động của hàm mất mát. Xem [bảng so sánh ở mục 7.1](../../docs/tong_hop_thu_nghiem_va_chon_mo_hinh.md).
-
-Danh sách 7 mô hình bên dưới vẫn giữ nguyên. Dashboard hiện dùng `XGB_Tweedie15_FS4_Pruned` cho đầu vào giàu thông tin. Khi tích hợp ứng viên FS3, cần dùng đúng 67 biến và quy trình tiền xử lý v2.
+- **Tuyến chính thức mới (đã có kết quả Kaggle):** `5` họ không `MLP` (`LGBM_Tweedie`, `OLS`, `XGB`, `Poly`, `Simple`), đóng gói tại [../kaggle_final/delivery/](../kaggle_final/delivery/) với bộ API [engine.py](../kaggle_final/delivery/engine.py) và [predictor.py](../kaggle_final/delivery/predictor.py).
+- **`[Lịch sử]` V2/V3/Ablation trước đây:** Các kết quả cũ (`v2_24q_iterative`, `v3_mlp_regression` với `MLP Huber/MSE`, `XGB_Tweedie15_FS4_Pruned` đạt `5.71 tỷ` vòng ablation) đã được chuyển vào [../archive/](../archive/) để tham khảo lịch sử thực nghiệm; xem thêm [tong_hop_thu_nghiem_va_chon_mo_hinh.md](../../docs/tong_hop_thu_nghiem_va_chon_mo_hinh.md).
 
 ## 1. Cấu trúc lưu trữ & Input động ([model_registry.py](../model_registry.py))
 
-- **Tuân thủ slide `Bai05` (tr. 28–29):** Sau khi đã hoàn tất đánh giá ngoài mẫu `80/20` và `5-fold CV`, toàn bộ `7` mô hình đại diện được tái huấn luyện trên **`100%` dữ liệu sạch (`1.818` mẫu)** trong môi trường local hiện tại (`models/deploy/*.joblib`), tránh hoàn toàn lỗi lệch phiên bản `sklearn` khi trình chiếu Demo.
+- **Tuân thủ slide `Bai05` (tr. 28–29):** Sau khi đánh giá ngoài mẫu `80/20` và `5-fold CV`, các mô hình đại diện được tái huấn luyện trên **`100%` dữ liệu sạch (`1.818` mẫu)** trong môi trường local (`models/deploy/*.joblib`).
 - **Tệp quản lý:** [deploy_registry.json](./deploy_registry.json) và `models/deploy/reference_stats.joblib` (chứa bảng trung vị theo `loai_bds` / `quan_huyen`, `BallTree` tra cứu GIS lân cận, và `SpatialWardEncoder` fit trên `1.818` mẫu).
 
-### Danh sách `7` mô hình trong `Tiered Registry`
+### Danh sách `7` mô hình trong `Tiered Registry` cục bộ hiện hữu
 
 | Key trong Registry | Nhóm | Tập biến | Số biến | Thang mục tiêu | Vai trò khi định tuyến tự động |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -23,9 +24,9 @@ Danh sách 7 mô hình bên dưới vẫn giữ nguyên. Dashboard hiện dùng 
 | `OLS_FS1_32` | `Traditional` | `FS1_32_CleanVIF` | `32` | `log1p` | Có biến cấu trúc, không chọn `quan_huyen`/GPS. |
 | `Poly2_FS2_53` | `Traditional` | `FS2_53_WithQH` | `53` | `log1p` | Có `quan_huyen`, chưa có GPS/mô tả (`Polynomial deg=2, include_bias=False`). |
 | `Poly2_FS4_Pruned` | `Traditional` | `FS4_Pruned_87` | `87` | `log1p` | Có GPS/mô tả khi user chọn nhánh Truyền thống (`prefer_family="traditional"`). |
-| `LightGBM_FS3_65` | `BlackBox` | `FS3_65_SpatialExt` | `65` | `log1p` | Baseline Hộp đen khi có `quan_huyen` (`prefer_family="blackbox"`). |
-| `LightGBM_FS4_Pruned` | `BlackBox` | `FS4_Pruned_87` | `87` | `log1p` | Hộp đen `log1p` nâng cấp `87` biến (`22/23` biến sau ablation). |
-| `XGB_Tweedie15_FS4_Pruned` | `BlackBox` | `FS4_Pruned_87` | `87` | `raw (tỷ)` | **Mặc định tầng cao nhất** khi có GPS hoặc mô tả/địa chỉ (`Test R²(log)=0.9207`, `MAE=5.71` tỷ). |
+| `LightGBM_FS3_65` | `BlackBox` | `FS3_65_SpatialExt` | `65` | `log1p` | Baseline ML phi tuyến khi có `quan_huyen` (`prefer_family="blackbox"`). |
+| `LightGBM_FS4_Pruned` | `BlackBox` | `FS4_Pruned_87` | `87` | `log1p` | ML phi tuyến `log1p` nâng cấp `87` biến (`22/23` biến sau ablation). |
+| `XGB_Tweedie15_FS4_Pruned` | `BlackBox` | `FS4_Pruned_87` | `87` | `raw (tỷ)` | **Mặc định tầng cao nhất** trên bộ deploy cục bộ hiện có (mốc `[Lịch sử ablation]`: `Test R²(log)=0.9207`, `MAE=5.71` tỷ). |
 
 ---
 

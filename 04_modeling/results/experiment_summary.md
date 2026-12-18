@@ -1,7 +1,7 @@
 # Tổng Kết Thực Nghiệm Mô Hình Hồi Quy Trên Kaggle (`04_modeling`)
 
 - **Kaggle Kernel:** `kienvo134/ptdl-11-2026-modeling-benchmark` (Private, CPU, Dataset `kienvo134/ptdl-11-2026-splits`)
-- **Notebook thực thi:** [modeling_benchmark.ipynb](../modeling_benchmark.ipynb)
+- **Notebook thực thi `[Lịch sử v1]`:** [modeling_benchmark.ipynb](../archive/v1_and_ablation/modeling_benchmark.ipynb)
 - **Dữ liệu chi tiết & Registry:** [benchmark_metrics.csv](./benchmark_metrics.csv), [model_registry.json](./model_registry.json)
 - **Tập dữ liệu:** `1.454` mẫu Train (`5-fold CV` xáo trộn `random_state=42`) và `364` mẫu Hold-out Test; mọi mô hình đều huấn luyện trên `log1p(gia_ty)` và đánh giá trên cả thang `log1p` lẫn quy đổi `expm1` (tỷ VNĐ).
 

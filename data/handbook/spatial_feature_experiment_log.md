@@ -1,6 +1,6 @@
 # Nhật Ký Thực Nghiệm Đặc Trưng Không Gian & Đa Cộng Tuyến (PTDL_11-2026)
 
-Tài liệu này ghi nhận đầy đủ dữ liệu thực nghiệm, kiểm toán đa cộng tuyến (VIF) và kết quả đối chứng 5-fold Cross-Validation cho phần mở rộng đặc trưng không gian trong [spatial_features.py](../../02_preprocessing/spatial_features.py) và [feature_selector.py](../../04_modeling/feature_selector.py), phục vụ báo cáo và huấn luyện mô hình (`04_modeling/`).
+Tài liệu này ghi nhận đầy đủ dữ liệu thực nghiệm, kiểm toán đa cộng tuyến (VIF) và kết quả đối chứng 5-fold Cross-Validation cho phần mở rộng đặc trưng không gian trong [spatial_features.py](../../02_preprocessing/model_data_prepare/spatial_features.py) và [feature_selector.py](../../04_modeling/feature_selector.py), phục vụ báo cáo và huấn luyện mô hình (`04_modeling/`).
 
 ---
 

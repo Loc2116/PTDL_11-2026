@@ -27,7 +27,7 @@ Tài liệu này hệ thống hóa các phương pháp tạo, biến đổi và 
 
 ## Tầng 3: Biến đổi phi tuyến, Chọn lọc đa cộng tuyến & Tương tác đa thức
 
-*(Thực thi trong [correlation_4_regimes.md](./correlation_4_regimes.md), [feature_selector.py](../../04_modeling/feature_selector.py) và [modeling_benchmark.ipynb](../../04_modeling/modeling_benchmark.ipynb))*
+*(Thực thi trong [correlation_4_regimes.md](./correlation_4_regimes.md), [feature_selector.py](../../04_modeling/feature_selector.py) và [modeling_benchmark.ipynb](../../04_modeling/archive/v1_and_ablation/modeling_benchmark.ipynb))*
 
 10. **Biến đổi `np.log1p` cho cụm `Struct_4` & nhãn mục tiêu:**
     - Áp `np.log1p` lên `dien_tich_m2`, `mat_tien_m`, `duong_vao_m`, `so_phong_ngu` và `gia_ty`.
@@ -42,7 +42,7 @@ Tài liệu này hệ thống hóa các phương pháp tạo, biến đổi và 
 
 ## Tầng 4: Đặc trưng siêu sang & Cụm không gian OOF xử lý đuôi `> 100` tỷ
 
-*(Thực thi trong [tail_features.py](../../04_modeling/tail_features.py) và sàng lọc qua [feature_ablation_23.ipynb](../../04_modeling/feature_ablation_23.ipynb))*
+*(Thực thi trong [tail_features.py](../../04_modeling/tail_features.py) và sàng lọc qua [feature_ablation_23.ipynb](../../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb))*
 
 13. **`13` đặc trưng văn bản cấu trúc & dòng tiền (`extract_luxury_text_features`, đã che cụm giá bán):**
     - `7` biến cấu trúc/loại hình: `has_basement`, `so_ham`, `has_elevator`, `is_corner_2mt`, `has_compound_luxury`, `has_building_kw`, `has_partial_thocu`.
