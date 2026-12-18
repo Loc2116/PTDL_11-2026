@@ -1,0 +1,22 @@
+{
+  "id": "kienvo134/ds317-e25-dl4-ord-f1-s100",
+  "id_no": 152805546,
+  "title": "DS317 E25 DL4 ord f1 s100",
+  "code_file": "ds317-e25-dl4-ord-f1-s100.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "kienvo134/dataset-noaa-rtma-2025",
+    "kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

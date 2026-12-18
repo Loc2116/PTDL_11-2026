@@ -1,0 +1,15 @@
+{
+  "id": "kienvo134/ptdl-11-2026-ablation-distributions",
+  "title": "PTDL 11-2026 Ablation Distributions",
+  "code_file": "ptdl-11-2026-ablation-distributions.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "kienvo134/ptdl-11-2026-splits"
+  ],
+  "kernel_sources": [],
+  "competition_sources": []
+}
