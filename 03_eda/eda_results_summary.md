@@ -1,5 +1,7 @@
 # Báo Cáo Kết Quả EDA Sau Tiền Xử Lý (`03_eda`)
 
+> **Lưu ý lịch sử:** Báo cáo tóm tắt dưới đây chạy trên bản cũ `clean_listings.csv` (`22` quận, đã điền median) và `eda_feature_selection.ipynb` (**đã xóa**). Bản EDA chính thức hiện hành là [EDA_beforeImpute.ipynb](./EDA_beforeImpute.ipynb) (tách module [eda_stats.py](./eda_stats.py), [eda_plots.py](./eda_plots.py)) trên `data_clean_notImpute.csv` (`24` quận, chưa điền ML).
+
 - **Người thực hiện notebook:** Đoàn Hải Long (`DoanLong <doanhailong8197@gmail.com>`)
 - **Mã nguồn đối chiếu:** [eda_feature_selection.ipynb](./eda_feature_selection.ipynb) (commit `6d03fcd`, `eefa858`)
 - **Dữ liệu đầu vào:** [clean_listings.csv](../data/processed/clean_listings.csv) (`1.839` dòng x `54` cột)

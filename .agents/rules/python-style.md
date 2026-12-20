@@ -14,4 +14,9 @@ description: Quy chuẩn viết, chỉnh sửa và review mã nguồn Python (.p
 - **Phân biệt `.py` và `.ipynb`:**
   - Với script/module `.py`: viết docstring chuẩn **PEP 257** đầy đủ cho module, class và hàm khi cần thiết.
   - Với notebook phân tích (`.ipynb`): giữ cấu trúc tuyến tính theo từng bước (`# Bước 1:`, ...) kèm comment tiếng Việt ngắn gọn; tránh OOP/class phức tạp hoặc docstring dài dòng kiểu thư viện.
+- **Giới hạn độ dài tệp (<= 500 dòng/file):**
+  - Mỗi tệp mã nguồn (`.py`) **không vượt quá 500 dòng** (tính cả dòng trống, comment và docstring).
+  - Khi tệp vượt hoặc sắp chạm ngưỡng 500 dòng, phải **tách module theo đúng trách nhiệm** (*Modular Architecture / Separation of Concerns* — ví dụ tách tầng dữ liệu, xử lý/tính toán, cấu hình/hằng số, trực quan hóa và giao diện), tái sử dụng qua `import` rõ ràng và **giữ nguyên API công khai** để không làm gãy các file gọi đến.
+  - Không "lách" giới hạn 500 dòng bằng cách nén code thành dòng quá dài (> 79 ký tự), xóa dòng trống tách khối hay bỏ comment/docstring cần thiết.
+  - Mọi tệp sau khi tách vẫn phải tuân thủ đầy đủ coding pattern của đồ án (Modular Architecture, `Pipeline` + `ColumnTransformer`, Custom Transformer `fit`/`transform`, Model Registry), PEP 8/PEP 257 và quy chuẩn trình bày tại [code_style.md](./code_style.md) cùng [data-visualization.md](./data-visualization.md).
 - **Quy chuẩn đồ án PTDL:** Tuân thủ quy ước đặt tên, đầu vào 2D (`df[['col']]`) cho scaler/transformer, `include_bias=False` cho `PolynomialFeatures` và hệ sinh thái thư viện chuẩn tại [code_style.md](./code_style.md).

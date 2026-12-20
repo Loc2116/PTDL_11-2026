@@ -1,4 +1,4 @@
-﻿10/10
+10/10
 
 
 triết lí dung dashboard 
@@ -137,3 +137,9 @@ có mô hình truyền thống
 Metric: Thang đo đó lấy điểm gì làm chuẩn. Ví dụ R2 lấy chuẩn là đng trung bình. MSE lấy chuẩn là đường hồi quy 
 Xây dựng được một cấu trúc lưu trữ các mô hình đã xây dựng được
 Mô hình có thể đáp ứng được số lượng biến do người dùng input
+
+--- Ghi chú nội bộ nhóm (20/12/2026) ---
+- Giới hạn mỗi tệp mã nguồn (.py): tối đa 500 dòng (tính cả dòng trống, comment và docstring).
+- Khi vượt hoặc sắp chạm ngưỡng 500 dòng, phải tách thành các module rõ trách nhiệm (Modular Architecture / Separation of Concerns), tái sử dụng qua import và giữ nguyên API công khai.
+- Không nén code vượt quá 79 ký tự/dòng, không xóa dòng trống tách khối hay bỏ comment/docstring để lách giới hạn; tuân thủ đầy đủ PEP 8, PEP 257, coding pattern và quy chuẩn trình bày tại .agents/rules/python-style.md, code_style.md, data-visualization.md.
+- Notebook phân tích (EDA, tiền xử lý, mô hình) chỉ giữ luồng chính ngắn gọn theo từng bước và gọi lại module helper thay vì dồn toàn bộ logic vẽ hình/tính toán vào một file.

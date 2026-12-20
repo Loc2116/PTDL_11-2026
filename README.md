@@ -29,11 +29,14 @@ PTDL_11-2026/
 │       ├── spatial_features.py
 │       └── split_and_preprocess.py
 ├── 03_eda/                                # Bước 3: Thăm dò dữ liệu & ANOVA
-│   ├── EDA_beforeImpute.ipynb
+│   ├── __init__.py
+│   ├── EDA_beforeImpute.ipynb             # Notebook EDA chính (24 quận, chưa điền ML)
 │   ├── EDA_imputeQuality.ipynb
-│   ├── eda_feature_selection.ipynb
-│   ├── eda_results_summary.md
-│   └── figures/
+│   ├── eda_stats.py                       # Module thống kê & kiểm định giả thuyết
+│   ├── eda_plots.py                       # Module trực quan hóa EDA
+│   ├── eda_results_summary.md             # [Lịch sử] Tóm tắt EDA v1 cũ (22 quận)
+│   ├── figures/                           # Biểu đồ gốc (impute_quality & EDA v1)
+│   └── figures_24q/                       # Ảnh trích từ EDA_beforeImpute (24 quận)
 ├── 04_modeling/                           # Bước 4: Huấn luyện & đánh giá mô hình
 │   ├── __init__.py
 │   ├── kaggle_final/                      # Pipeline 6 pha chính thức (5 họ chốt, delivery/ từ Kaggle)

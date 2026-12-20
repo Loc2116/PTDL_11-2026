@@ -182,6 +182,7 @@ plt.show()
 ## 6. Ràng buộc chuyên biệt cho đồ án PTDL (Constraints)
 
 ### NÊN LÀM (DO)
+- **Giới hạn độ dài tệp (<= 500 dòng/file):** Mọi tệp mã nguồn (`.py`) không vượt quá 500 dòng; khi sắp chạm ngưỡng phải tách module theo đúng trách nhiệm (Modular Architecture / Separation of Concerns), tuân thủ đầy đủ coding pattern và quy chuẩn trình bày tại [python-style.md](./python-style.md) cùng [data-visualization.md](./data-visualization.md).
 - **Comment bằng tiếng Việt**, ngắn gọn, giải thích ý nghĩa bước xử lý hoặc tham số quan trọng.
 - **Tách khối logic** bằng 1 dòng trống (Import -> Đọc/tạo dữ liệu -> Tiền xử lý -> Huấn luyện -> Đánh giá/Vẽ biểu đồ).
 - **Truyền tham số tường minh** (`kind='bar'`, `axis='index'`, `inplace=True`, `include_bias=False`, `sparse_output=False`, `handle_unknown="ignore"`).

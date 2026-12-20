@@ -1,15 +1,9 @@
-"""Module định giá nhà từ gói bàn giao kaggle_final và phát hiện Overprice.
-
-Nạp 5 họ mô hình chính thức (LGBM_Tweedie, XGB, OLS, Poly, Simple) đã refit
-trên 1.818 mẫu tại 04_modeling/kaggle_final/delivery/, tự động suy luận hợp
-lý cho các trường bỏ trống và đối chiếu giá rao bán với giá thị trường.
-"""
-
-import json
-import sys
-from pathlib import Path
+"""Module định giá nhà từ gói bàn giao kaggle_final và kiểm tra giá."""
 
 from collections import UserList
+import json
+from pathlib import Path
+import sys
 
 import joblib
 import numpy as np
@@ -18,13 +12,15 @@ import sklearn.compose._column_transformer as _sklearn_ct
 
 if not hasattr(_sklearn_ct, "_RemainderColsList"):
     class _RemainderColsList(UserList):
-        """Tương thích ngược khi nạp ColumnTransformer lưu từ sklearn 1.6."""
+        """Tương thích ngược khi nạp ColumnTransformer sklearn 1.6."""
 
     _sklearn_ct._RemainderColsList = _RemainderColsList
 
-from Nangcao_dashboard.smart_narrative import (
-    format_vn_number,
+from Nangcao_dashboard.overprice_narrative import (
+    build_overprice_decisions as _build_overprice_decisions,
+    classify_verdict as _classify_verdict,
 )
+from Nangcao_dashboard.smart_narrative import format_vn_number
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DELIVERY_DIR = REPO_ROOT / "04_modeling" / "kaggle_final" / "delivery"
@@ -87,7 +83,7 @@ _OPTIONAL_LABEL_MAP = (
 
 
 def _build_wide_test_preds(registry):
-    """Chuyển predictions_test.csv (dạng dài) sang dạng rộng cho 5 mô hình."""
+    """Chuyển predictions_test.csv sang dạng rộng cho 5 mô hình."""
     if not PRED_TEST_PATH.exists():
         return None
     raw = pd.read_csv(PRED_TEST_PATH, encoding="utf-8-sig")
@@ -102,19 +98,17 @@ def _build_wide_test_preds(registry):
         sub[f"pred_log_{m_name}"] = np.log1p(
             np.clip(sub["pred"].to_numpy(dtype=float), 0.0, None)
         )
-        sub = sub.drop(columns=["pred"])
-        pieces.append(sub)
+        pieces.append(sub.drop(columns=["pred"]))
     if not pieces:
         return None
     wide = pieces[0]
     for nxt in pieces[1:]:
         wide = wide.merge(nxt, on=["Mã tin", "price"], how="inner")
-    wide = wide.rename(columns={"price": "gia_ty"})
-    return wide
+    return wide.rename(columns={"price": "gia_ty"})
 
 
 def load_valuation_artifacts():
-    """Nạp model registry, preprocessor, 5 mô hình joblib và bảng metric."""
+    """Nạp model registry, preprocessor, 5 mô hình joblib và metric."""
     with open(REGISTRY_PATH, "r", encoding="utf-8") as f:
         registry = json.load(f)
 
@@ -153,8 +147,6 @@ def load_valuation_artifacts():
         if CLEAN_DATA_PATH.exists()
         else None
     )
-    test_preds = _build_wide_test_preds(registry)
-
     return {
         "registry": registry,
         "prep": prep,
@@ -162,12 +154,12 @@ def load_valuation_artifacts():
         "models": models,
         "metrics": metrics_df,
         "train_ref": train_ref,
-        "test_preds": test_preds,
+        "test_preds": _build_wide_test_preds(registry),
     }
 
 
 def _detect_input_level(u_clean):
-    """Xác định mức độ đầy đủ thông tin khớp selection.json/predictor.py."""
+    """Xác định mức độ đầy đủ thông tin khớp predictor.py."""
     level = "area"
     if set(kf_engine.BASE) <= set(u_clean):
         level = "basic"
@@ -186,24 +178,19 @@ def _detect_input_level(u_clean):
 
 
 def _apply_optional_overrides(expanded_df, user_input, filled_notes):
-    """Áp dụng các tùy chọn phụ từ form (pháp lý, nội thất, đường, hẻm)."""
-    pl = user_input.get("phap_ly_nhom")
-    if pl and pl != "Chưa rõ":
-        for col in expanded_df.columns:
-            if col.startswith("phap_ly_nhom_"):
-                expanded_df[col] = 0.0
-        target_col = f"phap_ly_nhom_{pl}"
-        if target_col in expanded_df.columns:
-            expanded_df[target_col] = 1.0
-
-    nt = user_input.get("noi_that_nhom")
-    if nt and nt != "Chưa rõ":
-        for col in expanded_df.columns:
-            if col.startswith("noi_that_nhom_"):
-                expanded_df[col] = 0.0
-        target_col = f"noi_that_nhom_{nt}"
-        if target_col in expanded_df.columns:
-            expanded_df[target_col] = 1.0
+    """Áp dụng các tùy chọn phụ từ form (pháp lý, nội thất, đường)."""
+    for key, prefix in (
+        ("phap_ly_nhom", "phap_ly_nhom_"),
+        ("noi_that_nhom", "noi_that_nhom_"),
+    ):
+        val = user_input.get(key)
+        if val and val != "Chưa rõ":
+            for col in expanded_df.columns:
+                if col.startswith(prefix):
+                    expanded_df[col] = 0.0
+            target_col = f"{prefix}{val}"
+            if target_col in expanded_df.columns:
+                expanded_df[target_col] = 1.0
 
     road_tier = user_input.get("osm_road_tier")
     if road_tier and not str(road_tier).startswith("Không rõ"):
@@ -218,12 +205,11 @@ def _apply_optional_overrides(expanded_df, user_input, filled_notes):
             expanded_df[flag_col] = 1.0
         elif opt == "Không":
             expanded_df[flag_col] = 0.0
-
     return expanded_df
 
 
 def build_feature_sets(user_input, artifacts):
-    """Chuẩn hóa form nhập thành các ma trận FS1–FS4 của gói kaggle_final."""
+    """Chuẩn hóa form nhập thành các ma trận FS1–FS4 kaggle_final."""
     registry = artifacts["registry"]
     prep = artifacts["prep"]
     ref = artifacts["ref"]
@@ -313,11 +299,10 @@ def build_feature_sets(user_input, artifacts):
     expanded = _apply_optional_overrides(expanded, user_input, filled_notes)
     feature_sets = kf_engine.features(expanded, prep)
 
-    bds_eff = str(expanded[kf_engine.B].iloc[0])
     meta = {
         "area_m2": area_val,
         "quan_huyen": quan_huyen,
-        "loai_bds": bds_eff,
+        "loai_bds": str(expanded[kf_engine.B].iloc[0]),
         "filled_notes": filled_notes,
         "pair_count": pair_count,
         "pair_warning": pair_warning,
@@ -327,37 +312,6 @@ def build_feature_sets(user_input, artifacts):
     return feature_sets, meta
 
 
-def _classify_verdict(diff_pct):
-    """Phân loại trạng thái định giá theo ngưỡng +/- 15%."""
-    if diff_pct > 30.0:
-        return (
-            "OVERPRICED MẠNH",
-            "red",
-            "Giá rao cao hơn định giá thị trường trên 30% — rủi ro "
-            "mua hớ cao.",
-        )
-    if diff_pct > 15.0:
-        return (
-            "OVERPRICED",
-            "orange",
-            "Giá rao đang cao hơn định giá thị trường từ 15%–30% — "
-            "cần thương lượng giảm.",
-        )
-    if diff_pct < -15.0:
-        return (
-            "UNDERPRICED / GIÁ HỜI",
-            "blue",
-            "Giá rao thấp hơn định giá thị trường > 15% — hấp dẫn, "
-            "nên kiểm tra thêm pháp lý & hiện trạng.",
-        )
-    return (
-        "HỢP LÝ (KHỚP THỊ TRƯỜNG)",
-        "green",
-        "Giá rao nằm trong vùng ±15% quanh mức ước lượng hợp lý của "
-        "mô hình.",
-    )
-
-
 def evaluate_overprice(
     artifacts,
     user_input,
@@ -365,7 +319,7 @@ def evaluate_overprice(
     df_market,
     selected_model=PRIMARY_MODEL_NAME,
 ):
-    """Dự đoán giá hợp lý bằng 5 mô hình kaggle_final và xuất Decision."""
+    """Dự đoán giá bằng 5 mô hình kaggle_final và xuất Decision."""
     feature_sets, meta = build_feature_sets(user_input, artifacts)
     registry = artifacts["registry"]
     models = artifacts["models"]
@@ -379,7 +333,9 @@ def evaluate_overprice(
         x_df = feature_sets[fs_name]
         pred_ty = float(kf_engine.infer(models[m_name], x_df)[0])
         pred_log = float(np.log1p(max(pred_ty, 0.0)))
-        q = float(limits.get(f"{m_name}_{level_key}", limits[f"{m_name}_full"]))
+        q = float(
+            limits.get(f"{m_name}_{level_key}", limits[f"{m_name}_full"])
+        )
         m_row = metrics_df[metrics_df["model"] == m_name].iloc[0]
         preds[m_name] = {
             "pred_log": pred_log,
@@ -449,91 +405,3 @@ def evaluate_overprice(
         "meta": meta,
         "decisions": decisions,
     }
-
-
-def _build_overprice_decisions(
-    asking_ty,
-    fair_ty,
-    diff_ty,
-    diff_pct,
-    ask_unit,
-    fair_unit,
-    peer_unit_med,
-    peer_pct_rank,
-    meta,
-    preds,
-    selected_model,
-):
-    """Sinh các khuyến nghị hành động cụ thể sau khi định giá."""
-    sign_str = "+" if diff_ty >= 0 else ""
-    items = [
-        (
-            f"<b>So với định giá {selected_model}:</b> Giá rao "
-            f"<span class='num-orange'>{format_vn_number(asking_ty, 2)} "
-            f"tỷ</span> chênh <span class='num-blue'>{sign_str}"
-            f"{format_vn_number(diff_ty, 2)} tỷ ({sign_str}"
-            f"{format_vn_number(diff_pct, 1)}%)</span> so với giá ước "
-            f"tính mô hình <b>{format_vn_number(fair_ty, 2)} tỷ</b>."
-        ),
-        (
-            f"<b>Quy đổi đơn giá:</b> Căn nhà đang rao "
-            f"<b>{format_vn_number(ask_unit, 1)} tr/m&sup2;</b> vs "
-            f"mô hình ước tính <b>{format_vn_number(fair_unit, 1)} "
-            f"tr/m&sup2;</b> (trung vị phân khúc tham chiếu: "
-            f"<b>{format_vn_number(peer_unit_med, 1)} tr/m&sup2;</b>; "
-            f"cao hơn {format_vn_number(peer_pct_rank, 0)}% số căn "
-            "tương đồng)."
-        ),
-    ]
-
-    trad = preds.get("OLS")
-    if trad is not None:
-        cv_r2_str = format_vn_number(trad["cv_r2_log"], 3)
-        items.append(
-            f"<b>Kiểm chứng chéo Truyền thống (OLS FS4):</b> "
-            f"Ước tính <b>{format_vn_number(trad['pred_ty'], 2)} tỷ</b> "
-            f"(CV5 R&sup2; log = {cv_r2_str}) giúp đối chiếu độ ổn định "
-            "với nhóm mô hình cây tăng cường."
-        )
-
-    items.append(
-        f"<b>Định tuyến theo mức thông tin nhập ({meta['input_level']}):</b> "
-        f"Gói mô hình đề xuất tự động là <b>{meta['routed_model']}</b>."
-    )
-
-    neg_lo = fair_ty * 0.95
-    neg_hi = fair_ty * 1.05
-    if diff_pct > 15.0:
-        items.append(
-            f"<b>Khuyến nghị tư vấn thương lượng:</b> Đề xuất khách "
-            f"trả giá mục tiêu quanh vùng <span class='num-teal'>"
-            f"{format_vn_number(neg_lo, 2)} &ndash; "
-            f"{format_vn_number(neg_hi, 2)} tỷ</span> hoặc trao đổi "
-            f"chủ nhà điều chỉnh; nếu vượt ngưỡng +15%, nên xoay "
-            f"sang căn thay thế."
-        )
-    elif diff_pct < -15.0:
-        items.append(
-            "<b>Khuyến nghị tư vấn kiểm tra thực địa:</b> Giá rao "
-            "thấp hơn mặt bằng dự báo &mdash; chuyên viên nên ưu "
-            "tiên rà soát sổ đỏ, lộ giới, hẻm/ngập trước khi tư vấn "
-            "khách đặt cọc."
-        )
-    else:
-        items.append(
-            f"<b>Khuyến nghị tư vấn chốt giao dịch:</b> Giá rao sát "
-            f"mặt bằng thị trường; có thể tư vấn khách chốt quanh "
-            f"<span class='num-teal'>{format_vn_number(neg_lo, 2)} "
-            f"&ndash; {format_vn_number(neg_hi, 2)} tỷ</span>."
-        )
-
-    if len(meta["filled_notes"]) >= 3:
-        items.append(
-            f"<b>Lưu ý thu thập thông số:</b> Đang thiếu "
-            f"<b>{len(meta['filled_notes'])} thông số</b> nên hệ "
-            f"thống tự suy theo phân khúc &mdash; chuyên viên nên "
-            f"hỏi thêm chủ nhà về mặt tiền, đường vào, số phòng ngủ, "
-            f"số WC và số tầng để thẩm định sát hơn."
-        )
-
-    return items
