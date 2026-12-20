@@ -2,7 +2,8 @@
 
 - **Module đặc trưng mới:** [tail_features.py](../tail_features.py) (bổ sung `13` biến cấu trúc trích từ text sạch rò rỉ giá và `10` biến cụm không gian theo quận / `Ward TE` / `Haversine KNN` tính chặt trong từng fold OOF).
 - **Notebook thực nghiệm `[Lịch sử]`:** [tail_improvement.ipynb](../archive/v1_and_ablation/tail_improvement.ipynb) (`21` lượt đối chứng trên cùng bộ chia cố định [train_processed.csv](../../data/splits/train_processed.csv) `1.454` mẫu và [test_processed.csv](../../data/splits/test_processed.csv) `364` mẫu, `KFold(n_splits=5, shuffle=True, random_state=42)`).
-- **Dữ liệu kết quả:** [tail_improvement_metrics.csv](./tail_improvement_metrics.csv), [tail_improvement_test_predictions.csv](./tail_improvement_test_predictions.csv), và biểu đồ [06_tail_improvement_comparison.png](../figures/06_tail_improvement_comparison.png).
+- **Dữ liệu kết quả `[Lịch sử vòng tail]`:** [tail_improvement_metrics.csv](../archive/legacy_local/results/tail_improvement_metrics.csv), [tail_improvement_test_predictions.csv](../archive/legacy_local/results/tail_improvement_test_predictions.csv).
+- **Dữ liệu & Biểu đồ chính thức hiện hành (`5` họ chốt `kaggle_final`):** [tail_test.csv](../kaggle_final/delivery/results/tail_test.csv), [errors_segment.csv](../kaggle_final/delivery/results/errors_segment.csv), và biểu đồ [05_tail_and_segment_mae_5_models.png](../figures/05_tail_and_segment_mae_5_models.png).
 
 ---
 
@@ -42,7 +43,7 @@
 
 *(Ghi chú: 5 mô hình còn lại trong `tail_improvement_metrics.csv` gồm `LightGBM_FS4_Reg`, `HistGB_FS4`, `LGBM_FS4_Tweedie12`, `LGBM_FS4_Tweedie18`, `Stack_LogRidge_IsoTail` đạt kết quả trung gian nằm trong cùng xu hướng.)*
 
-![Biểu đồ đối chứng MAE phân khúc và đuôi trên 100 tỷ](../figures/06_tail_improvement_comparison.png)
+![Biểu đồ đối chứng MAE phân khúc và đuôi trên 100 tỷ cho 5 mô hình chốt (kaggle_final)](../figures/05_tail_and_segment_mae_5_models.png)
 
 ---
 

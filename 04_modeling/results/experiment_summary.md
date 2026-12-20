@@ -1,8 +1,9 @@
 # Tổng Kết Thực Nghiệm Mô Hình Hồi Quy Trên Kaggle (`04_modeling`)
 
-- **Kaggle Kernel:** `kienvo134/ptdl-11-2026-modeling-benchmark` (Private, CPU, Dataset `kienvo134/ptdl-11-2026-splits`)
+- **Tuyến chính thức hiện hành (`kaggle_final`, `5` họ chốt không `MLP`):** [DS111_6_phases.ipynb](../kaggle_final/DS111_6_phases.ipynb), [final_metrics.csv](../kaggle_final/delivery/results/final_metrics.csv), [comparison_20.csv](../kaggle_final/delivery/results/comparison_20.csv).
+- **Kaggle Kernel `[Lịch sử v1]`:** `kienvo134/ptdl-11-2026-modeling-benchmark` (Private, CPU, Dataset `kienvo134/ptdl-11-2026-splits`)
 - **Notebook thực thi `[Lịch sử v1]`:** [modeling_benchmark.ipynb](../archive/v1_and_ablation/modeling_benchmark.ipynb)
-- **Dữ liệu chi tiết & Registry:** [benchmark_metrics.csv](./benchmark_metrics.csv), [model_registry.json](./model_registry.json)
+- **Dữ liệu chi tiết & Registry `[Lịch sử v1]`:** [benchmark_metrics.csv](../archive/legacy_local/results/benchmark_metrics.csv), [model_registry.json](../archive/legacy_local/results/model_registry.json)
 - **Tập dữ liệu:** `1.454` mẫu Train (`5-fold CV` xáo trộn `random_state=42`) và `364` mẫu Hold-out Test; mọi mô hình đều huấn luyện trên `log1p(gia_ty)` và đánh giá trên cả thang `log1p` lẫn quy đổi `expm1` (tỷ VNĐ).
 
 ---
@@ -51,21 +52,23 @@
 
 ---
 
-## 3. Biểu đồ Distribution Plots & So sánh hiệu năng
+## 3. Biểu đồ Distribution Plots & So sánh hiệu năng (`5` mô hình chốt `kaggle_final`)
 
-![Distribution Plot nhóm Truyền thống trên thang log1p](../figures/01_dist_plot_traditional_log.png)
+> Toàn bộ bộ biểu đồ dưới đây đã được đồng bộ trực tiếp theo **`5` mô hình đại diện chốt** của `kaggle_final` (`LGBM_Tweedie FS4`, `XGB FS4`, `OLS FS4`, `Poly FS3`, `Simple FS1`) trên `364` mẫu Hold-out Test và `20` cấu hình thi đấu (`comparison_20.csv`).
 
-![Distribution Plot nhóm Hộp đen trên thang log1p](../figures/02_dist_plot_blackbox_log.png)
+![Distribution Plot tổng hợp 5 mô hình chốt (Tỷ đồng toàn miền, 0-80 tỷ và log1p)](../figures/01_distribution_summary_5_models.png)
 
-![Distribution Plot thang tỷ VNĐ (Actual vs Best Traditional vs Best BlackBox)](../figures/03_dist_plot_best_ty_vnd.png)
+![Distribution Plot tách riêng từng mô hình trong 5 mô hình chốt vs Giá thực](../figures/02_distribution_5_models_grid.png)
 
-![So sánh Test R2 thang log1p giữa các mô hình và bộ đặc trưng](../figures/04_model_comparison_bar.png)
+![So sánh Test R2(log1p) và Test MAE giữa 20 cấu hình 5 họ x 4 tập biến](../figures/03_model_comparison_20_configs.png)
+
+![Validation Curve bậc đa thức Polynomial Ridge trên FS2](../figures/07_poly_validation_curve.png)
 
 ---
 
 ## 4. Ghi nhận kỹ thuật về `MAE` ở đuôi `> 100` tỷ VNĐ
 
-- **Chi tiết phân tích tập trung sai số:** Xem [error_analysis.md](./error_analysis.md) và [05_mae_error_concentration.png](../figures/05_mae_error_concentration.png).
+- **Chi tiết phân tích tập trung sai số:** Xem [error_analysis.md](./error_analysis.md), [04_error_concentration_5_models.png](../figures/04_error_concentration_5_models.png) và [05_tail_and_segment_mae_5_models.png](../figures/05_tail_and_segment_mae_5_models.png).
 - **Nguyên nhân kỹ thuật ở đuôi `> 100` tỷ:** Trong `Top 10` mẫu sai lớn nhất của `LightGBM (FS3_65)` trên Hold-out Test, `9 / 10` căn thuộc nhóm `130 – 300` tỷ và đều bị dự đoán thấp hơn thực tế (ví dụ cùng `321.6 m²` tại Thủ Đức, `46123895` giá `220.0` tỷ chỉ được dự đoán `94.12` tỷ; `42249789` Quận 1 giá `300.0` tỷ dự đoán `194.49` tỷ). Có 2 nguyên nhân:
   1. Biến cấu trúc chưa tách hết giá trị thương hiệu tuyến đường / khu compound cao cấp / hợp đồng thuê ở phân khúc siêu sang.
   2. Tối ưu `squared_error` trên `log1p(gia_ty)` tương ứng với trung bình nhân khi `expm1`, làm co dự đoán ở phần đuôi phải nặng.

@@ -1,7 +1,8 @@
 # Phân Tích Nguyên Nhân MAE & Mức Độ Tập Trung Sai Số (`04_modeling`)
 
-- **Dữ liệu dự đoán từng mẫu:** [train_oof_predictions.csv](./train_oof_predictions.csv) (`1.454` dòng x `52` cột, `5-fold OOF`) và [test_predictions.csv](./test_predictions.csv) (`364` dòng x `52` cột, Hold-out Test).
-- **Lưu ý tái lập phiên bản:** Kết quả dự đoán xuất từ `best_params` trong [benchmark_metrics.csv](./benchmark_metrics.csv) trên môi trường local (`sklearn 1.9.1`, `xgboost 3.4.1`, `lightgbm 4.7.0`). Toàn bộ nhóm Truyền thống, `RandomForest` và `LightGBM` khớp `0.0000` (hoặc `< 0.05` tỷ) với Kaggle (`sklearn 1.6.1`); riêng `HistGradientBoosting` và `XGBoost` có chênh lệch nhỏ `0.01 – 0.37` tỷ `MAE` do khác phiên bản thư viện.
+- **Dữ liệu dự đoán chính thức (`5` mô hình chốt `kaggle_final`):** [predictions_oof.csv](../kaggle_final/delivery/results/predictions_oof.csv) và [sample_errors.csv](../kaggle_final/delivery/results/sample_errors.csv).
+- **Dữ liệu dự đoán `[Lịch sử v1]` (đối chiếu phần bên dưới):** [train_oof_predictions.csv](../archive/legacy_local/results/train_oof_predictions.csv) (`1.454` dòng x `52` cột, `5-fold OOF`) và [test_predictions.csv](../archive/legacy_local/results/test_predictions.csv) (`364` dòng x `52` cột, Hold-out Test).
+- **Lưu ý tái lập phiên bản `[Lịch sử v1]`:** Kết quả dự đoán vòng benchmark v1 xuất từ `best_params` trong [benchmark_metrics.csv](../archive/legacy_local/results/benchmark_metrics.csv) trên môi trường local (`sklearn 1.9.1`, `xgboost 3.4.1`, `lightgbm 4.7.0`). Toàn bộ nhóm Truyền thống, `RandomForest` và `LightGBM` khớp `0.0000` (hoặc `< 0.05` tỷ) với Kaggle (`sklearn 1.6.1`); riêng `HistGradientBoosting` và `XGBoost` có chênh lệch nhỏ `0.01 – 0.37` tỷ `MAE` do khác phiên bản thư viện.
 
 ---
 
@@ -46,7 +47,9 @@
 | `(50, 100]` tỷ | `31` | `8.52%` | `14.99` | `12.20` | `18.01%` | `18.52%` | `19.31` | `20.52%` |
 | **`> 100` tỷ** | `15` | **`4.12%`** | **`62.95`** | `48.58` | `37.37%` | **`37.63%`** | **`68.78`** | **`35.36%`** |
 
-![Phân tích tập trung sai số MAE và phân khúc giá](../figures/05_mae_error_concentration.png)
+![Tập trung sai số (ECDF & Top mẫu sai nhất) trên 5 mô hình chốt (kaggle_final)](../figures/04_error_concentration_5_models.png)
+
+![MAE theo phân khúc giá và đuôi >100 tỷ cho 5 mô hình chốt (kaggle_final)](../figures/05_tail_and_segment_mae_5_models.png)
 
 ---
 

@@ -36,14 +36,12 @@ PTDL_11-2026/
 │   └── figures/
 ├── 04_modeling/                           # Bước 4: Huấn luyện & đánh giá mô hình
 │   ├── __init__.py
-│   ├── kaggle_final/                      # Pipeline 6 pha chính thức (5 họ mới, delivery/ từ Kaggle)
+│   ├── kaggle_final/                      # Pipeline 6 pha chính thức (5 họ chốt, delivery/ từ Kaggle)
 │   ├── feature_selector.py                # Bộ chọn tập biến FS1..FS3
 │   ├── tail_features.py                   # Đặc trưng văn bản siêu sang & cụm không gian OOF
-│   ├── model_registry.py                  # Lưu trữ & định tuyến input động
-│   ├── models/deploy/                     # Bộ deploy tham chiếu (7 mô hình refit 100%)
-│   ├── results/                           # Bảng chỉ số, phân tích lỗi, ablation & deploy_handoff
-│   ├── figures/                           # Biểu đồ đánh giá & distribution plots
-│   └── archive/                           # Lưu trữ thử nghiệm cũ (v1, v2, v3 MLP, v4 cũ, kaggle scripts)
+│   ├── results/                           # Bảng chỉ số tóm tắt, phân tích lỗi, ablation & deploy_handoff
+│   ├── figures/                           # Biểu đồ đánh giá & distribution plots (5 mô hình chốt)
+│   └── archive/                           # Lưu trữ thử nghiệm cũ (v1, v2, v3 MLP, v4 cũ, legacy_local)
 ├── 05_dashboard/                          # Bước 5: Dashboard tương tác (3 tầng)
 │   ├── __init__.py
 │   ├── app.py                             # Presentation Layer (Streamlit + Plotly)

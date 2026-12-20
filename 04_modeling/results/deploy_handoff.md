@@ -2,7 +2,7 @@
 
 Tài liệu này ghi nhận kiến trúc `ModelRegistry` cục bộ của **Võ Đình Kiên (TV3)** đối chiếu với [Bai05_Predictive_Analysis.pdf](../../slides/Bai05_Predictive_Analysis.pdf), [Note_PTDL.docx](../../docs/Note_PTDL.docx) và [PhanCong_DS111.xlsx](../../docs/templates/PhanCong_DS111.xlsx).
 
-> **Lưu ý cập nhật cấu hình mô hình:** Tuyến thực nghiệm chính thức tại [kaggle_final/DS111_6_phases.ipynb](../kaggle_final/DS111_6_phases.ipynb) đã **loại bỏ `MLP`**, chuẩn hóa thành **5 họ mô hình (`Simple`, `OLS`, `Poly`, `XGBoost`, `LightGBM` — kèm biến thể `Tweedie p=1.5`)** và **đã chạy hoàn tất trên Kaggle** tại [../kaggle_final/README.md](../kaggle_final/README.md) (quán quân toàn cục là **`LGBM_Tweedie` trên `FS4`**: `OOF MAE = 7.8756` tỷ, `Test MAE = 5.9448` tỷ, `Test R² = 0.8857`, `Test R² log = 0.9189`; gói deploy mới nằm tại [../kaggle_final/delivery/](../kaggle_final/delivery/)). Các phần dưới đây ghi nhận **bộ `7` tệp `models/deploy/` cục bộ** (tương thích `model_registry.py`) từ chặng trước để giữ tương thích ngược.
+> **Lưu ý cập nhật cấu hình mô hình:** Tuyến thực nghiệm chính thức tại [kaggle_final/DS111_6_phases.ipynb](../kaggle_final/DS111_6_phases.ipynb) đã **loại bỏ `MLP`**, chuẩn hóa thành **5 họ mô hình (`Simple`, `OLS`, `Poly`, `XGBoost`, `LightGBM` — kèm biến thể `Tweedie p=1.5`)** và **đã chạy hoàn tất trên Kaggle** tại [../kaggle_final/README.md](../kaggle_final/README.md) (quán quân toàn cục là **`LGBM_Tweedie` trên `FS4`**: `OOF MAE = 7.8756` tỷ, `Test MAE = 5.9448` tỷ, `Test R² = 0.8857`, `Test R² log = 0.9189`; gói deploy mới nằm tại [../kaggle_final/delivery/](../kaggle_final/delivery/)). Các file `model_registry.py` và `deploy_registry.json` cũ đã được chuyển vào `../archive/legacy_local/` (chỉ giữ để đối chiếu lịch sử; bộ `models/deploy/*.joblib` cũ đã được dọn bỏ để tránh nhầm với gói `delivery/` chốt 5 mô hình).
 
 ---
 
@@ -11,10 +11,10 @@ Tài liệu này ghi nhận kiến trúc `ModelRegistry` cục bộ của **Võ 
 - **Tuyến chính thức mới (đã có kết quả Kaggle):** `5` họ không `MLP` (`LGBM_Tweedie`, `OLS`, `XGB`, `Poly`, `Simple`), đóng gói tại [../kaggle_final/delivery/](../kaggle_final/delivery/) với bộ API [engine.py](../kaggle_final/delivery/engine.py) và [predictor.py](../kaggle_final/delivery/predictor.py).
 - **`[Lịch sử]` V2/V3/Ablation trước đây:** Các kết quả cũ (`v2_24q_iterative`, `v3_mlp_regression` với `MLP Huber/MSE`, `XGB_Tweedie15_FS4_Pruned` đạt `5.71 tỷ` vòng ablation) đã được chuyển vào [../archive/](../archive/) để tham khảo lịch sử thực nghiệm; xem thêm [tong_hop_thu_nghiem_va_chon_mo_hinh.md](../../docs/tong_hop_thu_nghiem_va_chon_mo_hinh.md).
 
-## 1. Cấu trúc lưu trữ & Input động ([model_registry.py](../model_registry.py))
+## 1. Cấu trúc lưu trữ & Input động `[Lịch sử legacy_local]` ([model_registry.py](../archive/legacy_local/model_registry.py))
 
-- **Tuân thủ slide `Bai05` (tr. 28–29):** Sau khi đánh giá ngoài mẫu `80/20` và `5-fold CV`, các mô hình đại diện được tái huấn luyện trên **`100%` dữ liệu sạch (`1.818` mẫu)** trong môi trường local (`models/deploy/*.joblib`).
-- **Tệp quản lý:** [deploy_registry.json](./deploy_registry.json) và `models/deploy/reference_stats.joblib` (chứa bảng trung vị theo `loai_bds` / `quan_huyen`, `BallTree` tra cứu GIS lân cận, và `SpatialWardEncoder` fit trên `1.818` mẫu).
+- **Tuân thủ slide `Bai05` (tr. 28–29):** Sau khi đánh giá ngoài mẫu `80/20` và `5-fold CV`, các mô hình đại diện được tái huấn luyện trên **`100%` dữ liệu sạch (`1.818` mẫu)**. Ở bản chính thức hiện hành (`kaggle_final`), `5` tệp `.joblib` chốt nằm trong [../kaggle_final/delivery/](../kaggle_final/delivery/).
+- **Tệp tham chiếu cũ:** [deploy_registry.json](../archive/legacy_local/results/deploy_registry.json) (đã chuyển vào lưu trữ).
 
 ### Danh sách `7` mô hình trong `Tiered Registry` cục bộ hiện hữu
 

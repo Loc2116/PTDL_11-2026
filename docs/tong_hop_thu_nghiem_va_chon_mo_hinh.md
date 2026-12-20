@@ -240,11 +240,11 @@ if reference_columns is not None:
 
 | Bộ biến                     | Thành phần và mục đích                                                                                                   | Nguồn                                                                                                                                                                              |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `1_var_LogArea`             | Diện tích log làm mốc hồi quy đơn.                                                                                       | [Mã chọn biến](../04_modeling/feature_selector.py), [registry benchmark](../04_modeling/results/model_registry.json)                                                               |
+| `1_var_LogArea`             | Diện tích log làm mốc hồi quy đơn.                                                                                       | [Mã chọn biến](../04_modeling/feature_selector.py), [registry benchmark cũ](../04_modeling/archive/legacy_local/results/model_registry.json)                                    |
 | `FS1_32_CleanVIF`           | **32** biến cấu trúc, loại hình, pháp lý, nội thất, ngập/đường; bỏ WC và các cột gây đa cộng tuyến.                      | [Mã chọn biến](../04_modeling/feature_selector.py), [mô tả bộ biến](../data/handbook/feature_engineering_summary.md)                                                               |
-| `FS2_53_WithQH`             | `FS1` cộng **21** cột One-Hot quận/huyện, bỏ một nhóm tham chiếu.                                                        | [Mã chọn biến](../04_modeling/feature_selector.py), [bảng benchmark](../04_modeling/results/benchmark_metrics.csv)                                                                 |
+| `FS2_53_WithQH`             | `FS1` cộng **21** cột One-Hot quận/huyện, bỏ một nhóm tham chiếu.                                                        | [Mã chọn biến](../04_modeling/feature_selector.py), [bảng benchmark cũ](../04_modeling/archive/legacy_local/results/benchmark_metrics.csv)                                         |
 | `FS3_65_SpatialExt`         | **65** biến cho mô hình cây, thêm tọa độ và đặc trưng Metro, OSRM, bus, di tích; cho phép giữ một số biến tương quan.    | [Mã chọn biến](../04_modeling/feature_selector.py), [tổng hợp đặc trưng](../data/handbook/feature_engineering_summary.md)                                                          |
-| `FS4_88` và `FS4_Pruned_87` | `FS3` cộng **13** biến văn bản và **10** biến cụm/láng giềng không gian. Bản rút gọn bỏ `oof_dcl_tier`, còn **87** biến. | [Mã tạo biến OOF](../04_modeling/tail_features.py), [notebook ablation](../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb), [bảng ablation](../04_modeling/results/ablation_23_metrics.csv) |
+| `FS4_88` và `FS4_Pruned_87` | `FS3` cộng **13** biến văn bản và **10** biến cụm/láng giềng không gian. Bản rút gọn bỏ `oof_dcl_tier`, còn **87** biến. | [Mã tạo biến OOF](../04_modeling/tail_features.py), [notebook ablation](../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb), [bảng ablation cũ](../04_modeling/archive/legacy_local/results/ablation_23_metrics.csv) |
 
 Các biến giá khu vực và láng giềng có sử dụng nhãn (`target encoding`, KNN giá/m²) được tạo theo **out-of-fold**: mỗi fold chỉ dùng phần train tương ứng để tính đặc trưng cho phần validation; tập test dùng bộ mã hóa fit trên train. `SpatialWardEncoder` dùng cụm KMeans trong quận, mã hóa phân cấp tiểu vùng/phường và Haversine `BallTree` KNN; `build_fs4_cv_bundle` tạo bundle cho đánh giá. [Mã encoder và quy trình OOF](../04_modeling/tail_features.py#L193), [notebook thực nghiệm](../04_modeling/archive/v1_and_ablation/tail_improvement.ipynb). Pipeline chia **1.454 train / 364 test**, CV 5 fold với `random_state=42`. [Mã chia dữ liệu](../02_preprocessing/model_data_prepare/split_and_preprocess.py), [tệp split](../data/splits/train_processed.csv), [tệp test](../data/splits/test_processed.csv).
 
@@ -329,9 +329,9 @@ for fold_id, (tr_idx, val_idx) in enumerate(cv.split(tr_df)):
 
 ## 4. Benchmark mô hình cơ sở
 
-Benchmark gồm **23 cấu hình** hồi quy truyền thống và mô hình cây/boosting. Mọi cấu hình trong vòng này huấn luyện trên `log1p(gia_ty)`, dùng CV 5 fold trên train rồi đánh giá hold-out trên cả thang log và giá gốc. Mã đầy đủ, tham số và mọi dòng kết quả: [notebook benchmark](../04_modeling/archive/v1_and_ablation/modeling_benchmark.ipynb), [benchmark_metrics.csv](../04_modeling/results/benchmark_metrics.csv), [registry mô hình](../04_modeling/results/model_registry.json), [báo cáo benchmark](../04_modeling/results/experiment_summary.md).
+Benchmark gồm **23 cấu hình** hồi quy truyền thống và mô hình cây/boosting. Mọi cấu hình trong vòng này huấn luyện trên `log1p(gia_ty)`, dùng CV 5 fold trên train rồi đánh giá hold-out trên cả thang log và giá gốc. Mã đầy đủ, tham số và mọi dòng kết quả: [notebook benchmark](../04_modeling/archive/v1_and_ablation/modeling_benchmark.ipynb), [benchmark_metrics.csv](../04_modeling/archive/legacy_local/results/benchmark_metrics.csv), [registry mô hình cũ](../04_modeling/archive/legacy_local/results/model_registry.json), [báo cáo benchmark](../04_modeling/results/experiment_summary.md).
 
-Nhóm truyền thống gồm hồi quy đơn, OLS đa biến, Ridge, ElasticNet, HuberRegressor và `Poly2_Core_Ridge`; nhóm hộp đen gồm RandomForest, HistGradientBoosting, XGBoost, LightGBM. Với từng bộ biến phù hợp, tôi lưu tham số tốt nhất, dự đoán OOF/Test và biểu đồ phân phối `y` so với `ŷ`. Điểm so sánh chính là CV R² log, Test R² log, Test MSE/RMSE/MAE log và các chỉ số sau `expm1` về tỷ VNĐ. [CSV đủ 23 cấu hình và tham số](../04_modeling/results/benchmark_metrics.csv), [dự đoán OOF](../04_modeling/results/train_oof_predictions.csv), [dự đoán Test](../04_modeling/results/test_predictions.csv), [distribution plot truyền thống](../04_modeling/figures/01_dist_plot_traditional_log.png), [distribution plot hộp đen](../04_modeling/figures/02_dist_plot_blackbox_log.png).
+Nhóm truyền thống gồm hồi quy đơn, OLS đa biến, Ridge, ElasticNet, HuberRegressor và `Poly2_Core_Ridge`; nhóm hộp đen gồm RandomForest, HistGradientBoosting, XGBoost, LightGBM. Với từng bộ biến phù hợp, tôi lưu tham số tốt nhất, dự đoán OOF/Test và biểu đồ phân phối `y` so với `ŷ`. Điểm so sánh chính là CV R² log, Test R² log, Test MSE/RMSE/MAE log và các chỉ số sau `expm1` về tỷ VNĐ. [CSV đủ 23 cấu hình cũ](../04_modeling/archive/legacy_local/results/benchmark_metrics.csv), [dự đoán OOF cũ](../04_modeling/archive/legacy_local/results/train_oof_predictions.csv), [dự đoán Test cũ](../04_modeling/archive/legacy_local/results/test_predictions.csv), [distribution plot tổng hợp mới (5 họ chốt)](../04_modeling/figures/01_distribution_summary_5_models.png), [distribution plot tách 5 mô hình mới](../04_modeling/figures/02_distribution_5_models_grid.png).
 
 
 | Cấu hình đại diện                 | CV5 R² log | Test R² log | Test R² giá gốc | Test MAE giá gốc | Vai trò                                         |
@@ -344,7 +344,7 @@ Nhóm truyền thống gồm hồi quy đơn, OLS đa biến, Ridge, ElasticNet,
 
 `Poly2_Core_Ridge` chỉ tạo tương tác bậc 2 trên **9** biến cốt lõi, dùng `include_bias=False` và Ridge; cải thiện Test R² giá gốc so với OLS `FS2_53` từ **0,6660** lên **0,7651**. Việc thêm quận/huyện từ `FS1` sang `FS2` cải thiện đa số mô hình; `FS3` tiếp tục có lợi cho nhóm boosting. Tuy vậy, CV trên thang giá gốc chịu ảnh hưởng mạnh từ bất động sản ngoại lệ đến **1.200** tỷ, nhất là khi mô hình cây không ngoại suy vượt giá trong lá. [Mã pipeline](../04_modeling/archive/v1_and_ablation/modeling_benchmark.ipynb), [bảng đầy đủ và diễn giải](../04_modeling/results/experiment_summary.md).
 
-Đoạn tạo tương tác đa thức từ 9 biến cốt lõi, giữ các biến còn lại ở nhánh tuyến tính (trích logic từ [notebook benchmark](../04_modeling/archive/v1_and_ablation/modeling_benchmark.ipynb) và [mã deploy](../04_modeling/model_registry.py#L111)):
+Đoạn tạo tương tác đa thức từ 9 biến cốt lõi, giữ các biến còn lại ở nhánh tuyến tính (trích logic từ [notebook benchmark](../04_modeling/archive/v1_and_ablation/modeling_benchmark.ipynb) và [mã deploy cũ](../04_modeling/archive/legacy_local/model_registry.py#L111)):
 
 ```python
 core = [c for c in POLY_CORE_COLS if c in all_cols]
@@ -362,11 +362,11 @@ model = Pipeline([("prep", prep), ("reg", Ridge(alpha=alpha))])
 
 ## 5. Phân tích lỗi và thử nghiệm giá trị cao
 
-Ở `LightGBM FS3_65` trong benchmark, **9/10** tin sai số lớn nhất thuộc nhóm **130–300** tỷ và thường bị dự đoán thấp; phân khúc **>100 tỷ** có MAE **62,95** tỷ. Đây là cơ sở mở rộng đặc trưng văn bản/cụm vị trí và thử các hàm mục tiêu khác. [Phân tích lỗi](../04_modeling/results/error_analysis.md), [dự đoán test từng tin](../04_modeling/results/test_predictions.csv), [biểu đồ tập trung sai số](../04_modeling/figures/05_mae_error_concentration.png).
+Ở `LightGBM FS3_65` trong benchmark, **9/10** tin sai số lớn nhất thuộc nhóm **130–300** tỷ và thường bị dự đoán thấp; phân khúc **>100 tỷ** có MAE **62,95** tỷ. Đây là cơ sở mở rộng đặc trưng văn bản/cụm vị trí và thử các hàm mục tiêu khác. [Phân tích lỗi](../04_modeling/results/error_analysis.md), [dự đoán test từng tin cũ](../04_modeling/archive/legacy_local/results/test_predictions.csv), [biểu đồ tập trung sai số mới](../04_modeling/figures/04_error_concentration_5_models.png).
 
-Sai số tập trung rõ ở phân khúc hiếm: **15/364** tin trên 100 tỷ (**4,12%** số mẫu) chiếm **37,63%** tổng sai số tuyệt đối của LightGBM. Test MAE chung **6,89** tỷ nhưng Median AE chỉ **2,20** tỷ; **18** mẫu sai nhất đã chiếm **44,3%** tổng AE. Tôi tính thêm MAE theo dải giá, MedAE, MedAPE và tỷ trọng Top-K để tránh kết luận chỉ từ một trung bình. [Bảng phân rã đầy đủ](../04_modeling/results/error_analysis.md), [biểu đồ](../04_modeling/figures/05_mae_error_concentration.png).
+Sai số tập trung rõ ở phân khúc hiếm: **15/364** tin trên 100 tỷ (**4,12%** số mẫu) chiếm **37,63%** tổng sai số tuyệt đối của LightGBM. Test MAE chung **6,89** tỷ nhưng Median AE chỉ **2,20** tỷ; **18** mẫu sai nhất đã chiếm **44,3%** tổng AE. Tôi tính thêm MAE theo dải giá, MedAE, MedAPE và tỷ trọng Top-K để tránh kết luận chỉ từ một trung bình. [Bảng phân rã đầy đủ](../04_modeling/results/error_analysis.md), [biểu đồ phân khúc mới](../04_modeling/figures/05_tail_and_segment_mae_5_models.png).
 
-Vòng [tail_improvement.ipynb](../04_modeling/archive/v1_and_ablation/tail_improvement.ipynb) đánh giá **21 cấu hình** trên cùng train/test và CV 5 fold: bổ sung riêng text, bổ sung riêng đặc trưng không gian OOF, ghép toàn bộ `FS4_88`; sau đó thử hiệu chỉnh đuôi (`smearing`), mục tiêu Tweedie/Gamma, stacking và regime blend. [Bảng 21 dòng](../04_modeling/results/tail_improvement_metrics.csv), [dự đoán từng tin](../04_modeling/results/tail_improvement_test_predictions.csv), [tóm tắt](../04_modeling/results/tail_improvement_summary.md).
+Vòng [tail_improvement.ipynb](../04_modeling/archive/v1_and_ablation/tail_improvement.ipynb) đánh giá **21 cấu hình** trên cùng train/test và CV 5 fold: bổ sung riêng text, bổ sung riêng đặc trưng không gian OOF, ghép toàn bộ `FS4_88`; sau đó thử hiệu chỉnh đuôi (`smearing`), mục tiêu Tweedie/Gamma, stacking và regime blend. [Bảng 21 dòng cũ](../04_modeling/archive/legacy_local/results/tail_improvement_metrics.csv), [dự đoán từng tin cũ](../04_modeling/archive/legacy_local/results/tail_improvement_test_predictions.csv), [tóm tắt](../04_modeling/results/tail_improvement_summary.md).
 
 
 | Thử nghiệm trong vòng này            | CV5 R² log | Test R² log | Test MAE | Test MAE >100 tỷ | Kết luận                                          |
@@ -379,20 +379,20 @@ Vòng [tail_improvement.ipynb](../04_modeling/archive/v1_and_ablation/tail_impro
 | `Stack_LogRidge_FS4`                 | **0,9140** |  **0,9257** |     6,01 |            46,65 | Cao nhất theo CV/Test R² log                      |
 | `RegimeBlend_Log_GammaPoly2`         |     0,9090 |      0,9191 |     6,01 |            45,45 | MedAPE nhóm ≤20 tỷ thấp nhất: 14,69%              |
 
-Hiệu chỉnh `TailBinSmear` và `IsoTailSmear` làm Test MAE tăng từ **6,10** lên **6,48–6,57** tỷ so với `LightGBM_FS4`, nên không được chọn. Một số mẫu giá cao cải thiện mạnh sau đặc trưng không gian: tin `46123895` giá **220** tỷ tăng dự đoán từ **109,44** lên **212,56** tỷ; các tài sản biệt lập không có láng giềng tương đồng vẫn là giới hạn. [Bảng từng phương án và từng tin](../04_modeling/results/tail_improvement_summary.md), [CSV dự đoán](../04_modeling/results/tail_improvement_test_predictions.csv).
+Hiệu chỉnh `TailBinSmear` và `IsoTailSmear` làm Test MAE tăng từ **6,10** lên **6,48–6,57** tỷ so với `LightGBM_FS4`, nên không được chọn. Một số mẫu giá cao cải thiện mạnh sau đặc trưng không gian: tin `46123895` giá **220** tỷ tăng dự đoán từ **109,44** lên **212,56** tỷ; các tài sản biệt lập không có láng giềng tương đồng vẫn là giới hạn. [Bảng từng phương án và từng tin](../04_modeling/results/tail_improvement_summary.md), [CSV dự đoán cũ](../04_modeling/archive/legacy_local/results/tail_improvement_test_predictions.csv).
 
 ## 6. Ablation 23 đặc trưng mới và quyết định rút gọn
 
-Thử **6 nhóm** đặc trưng bằng thêm riêng/bỏ riêng, sau đó dùng leave-one-out và permutation importance cho từng biến, kiểm chứng trên `LightGBM`, `XGB_Tweedie15` và `Poly2_Ridge`. [Notebook ablation](../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb), [bảng theo cấu hình](../04_modeling/results/ablation_23_metrics.csv), [bảng LOO/permutation](../04_modeling/results/ablation_23_loo_perm.csv), [báo cáo chi tiết](../04_modeling/results/ablation_23_summary.md).
+Thử **6 nhóm** đặc trưng bằng thêm riêng/bỏ riêng, sau đó dùng leave-one-out và permutation importance cho từng biến, kiểm chứng trên `LightGBM`, `XGB_Tweedie15` và `Poly2_Ridge`. [Notebook ablation](../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb), [bảng theo cấu hình cũ](../04_modeling/archive/legacy_local/results/ablation_23_metrics.csv), [bảng LOO/permutation cũ](../04_modeling/archive/legacy_local/results/ablation_23_loo_perm.csv), [báo cáo chi tiết](../04_modeling/results/ablation_23_summary.md).
 
 
 | Kết quả nổi bật                 | Số liệu và cách hiểu                                                                                                                                                                                         | Nguồn                                                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| KNN không gian giúp đuôi giá    | Trên `LightGBM`, thêm riêng `G3_KNN` làm Test MAE >100 tỷ giảm **62,11 → 45,88**; bỏ nhóm này khỏi bộ đầy đủ làm chỉ số tăng lên **59,79**.                                                                  | [Bảng ablation](../04_modeling/results/ablation_23_metrics.csv)                                                                      |
-| Ward TE hữu ích trên CV         | `G2_WardTE` có cải thiện tương đối đồng đều giữa các họ mô hình; riêng `oof_ward_te_log_pm2` khi bị bỏ làm CV R² log giảm **0,00237**.                                                                       | [Bảng LOO/permutation](../04_modeling/results/ablation_23_loo_perm.csv), [diễn giải](../04_modeling/results/ablation_23_summary.md)  |
-| Biến cá thể nổi bật             | Xáo `oof_knn5_same_type_log_pm2` làm OOF MAE tăng **1,480** tỷ, Test MAE tăng **2,286** tỷ. Đây là thứ hạng theo thử nghiệm permutation, không phải hệ số nhân quả.                                          | [Bảng LOO/permutation](../04_modeling/results/ablation_23_loo_perm.csv)                                                              |
-| Rút gọn theo CV                 | `oof_dcl_tier` là biến duy nhất trong 23 biến mới làm xấu CV theo tiêu chí sàng lọc (`LOO ΔCV R² log = -0,00156`); loại biến này tạo `FS4_Pruned_87` gồm **22/23** biến mới.                                 | [Bảng LOO/permutation](../04_modeling/results/ablation_23_loo_perm.csv), [mã dựng bộ biến](../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb) |
-| Mô hình đơn được chọn để deploy | `XGB_Tweedie15` + `FS4_Pruned_87`: **Test R² log = 0,9207**, **R² giá gốc = 0,8764**, **MAE = 5,71** tỷ, **MAE >100 tỷ = 45,55** tỷ. `LightGBM` bản rút gọn có CV R² log **0,9035** và Test MAE **6,15** tỷ. | [Bảng ablation](../04_modeling/results/ablation_23_metrics.csv), [báo cáo ablation](../04_modeling/results/ablation_23_summary.md)   |
+| KNN không gian giúp đuôi giá    | Trên `LightGBM`, thêm riêng `G3_KNN` làm Test MAE >100 tỷ giảm **62,11 → 45,88**; bỏ nhóm này khỏi bộ đầy đủ làm chỉ số tăng lên **59,79**.                                                                  | [Bảng ablation cũ](../04_modeling/archive/legacy_local/results/ablation_23_metrics.csv)                                              |
+| Ward TE hữu ích trên CV         | `G2_WardTE` có cải thiện tương đối đồng đều giữa các họ mô hình; riêng `oof_ward_te_log_pm2` khi bị bỏ làm CV R² log giảm **0,00237**.                                                                       | [Bảng LOO/permutation cũ](../04_modeling/archive/legacy_local/results/ablation_23_loo_perm.csv), [diễn giải](../04_modeling/results/ablation_23_summary.md)  |
+| Biến cá thể nổi bật             | Xáo `oof_knn5_same_type_log_pm2` làm OOF MAE tăng **1,480** tỷ, Test MAE tăng **2,286** tỷ. Đây là thứ hạng theo thử nghiệm permutation, không phải hệ số nhân quả.                                          | [Bảng LOO/permutation cũ](../04_modeling/archive/legacy_local/results/ablation_23_loo_perm.csv)                                      |
+| Rút gọn theo CV                 | `oof_dcl_tier` là biến duy nhất trong 23 biến mới làm xấu CV theo tiêu chí sàng lọc (`LOO ΔCV R² log = -0,00156`); loại biến này tạo `FS4_Pruned_87` gồm **22/23** biến mới.                                 | [Bảng LOO/permutation cũ](../04_modeling/archive/legacy_local/results/ablation_23_loo_perm.csv), [mã dựng bộ biến](../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb) |
+| Mô hình đơn được chọn để deploy | `XGB_Tweedie15` + `FS4_Pruned_87`: **Test R² log = 0,9207**, **R² giá gốc = 0,8764**, **MAE = 5,71** tỷ, **MAE >100 tỷ = 45,55** tỷ. `LightGBM` bản rút gọn có CV R² log **0,9035** và Test MAE **6,15** tỷ. | [Bảng ablation cũ](../04_modeling/archive/legacy_local/results/ablation_23_metrics.csv), [báo cáo ablation](../04_modeling/results/ablation_23_summary.md)   |
 
 **Giới hạn diễn giải:** Một số cấu hình bỏ nhóm text đạt Test tốt hơn bộ đầy đủ ở một vài chỉ số, trong khi CV và các phân khúc khác đi hướng khác. Nhóm Test >100 tỷ chỉ có **15** mẫu, nên quyết định giữ/bỏ cuối cùng dựa vào CV và nhiều chỉ số, tránh chọn cấu hình chỉ vì thắng một nhóm Test nhỏ. [Bảng ablation và ghi chú CV/Test](../04_modeling/results/ablation_23_summary.md).
 
@@ -420,81 +420,23 @@ Nguồn số liệu lịch sử gồm [benchmark v2](../04_modeling/archive/v2_2
 
 Trong chặng v2/ablation, ứng viên [benchmark v2 FS3](../04_modeling/archive/v2_24q_iterative/results/benchmark_metrics.csv) dùng 67 biến, còn bộ deploy cục bộ hiện hữu dùng `FS4_Pruned` (87 biến).
 
-Không có một mô hình thắng mọi mục tiêu: `Stack_LogRidge_FS4` dẫn đầu **R² log** trong vòng tail (**0,9257** trên Test; CV **0,9140**); `XGB_Tweedie15 FS4_Pruned` là **mô hình đơn** tốt nhất theo MAE giá gốc trong vòng ablation cũ (**5,71** tỷ). Bộ deploy cục bộ cũ từng giữ 7 mô hình tham chiếu (lịch sử) (`SimpleLinear_LogArea`, `OLS_FS1_32`, `Poly2_FS2_53`, `Poly2_FS4_Pruned`, `LightGBM_FS3_65`, `LightGBM_FS4_Pruned`, `XGB_Tweedie15_FS4_Pruned`) fit trên 1.818 mẫu ([model_registry.py](../04_modeling/model_registry.py), [manifest deploy](../04_modeling/results/deploy_registry.json), [hướng dẫn deploy](../04_modeling/results/deploy_handoff.md), [thư mục tệp model](../04_modeling/models/deploy/)). Chỉ số Test trong tài liệu này thuộc các mô hình **trước khi fit lại trên toàn bộ dữ liệu**, và sẽ được đối chiếu lại sau khi chạy bản 5 họ mới trên Kaggle.
+Không có một mô hình thắng mọi mục tiêu: `Stack_LogRidge_FS4` dẫn đầu **R² log** trong vòng tail (**0,9257** trên Test; CV **0,9140**); `XGB_Tweedie15 FS4_Pruned` là **mô hình đơn** tốt nhất theo MAE giá gốc trong vòng ablation cũ (**5,71** tỷ). Bộ deploy cục bộ cũ từng giữ 7 mô hình tham chiếu (lịch sử) (`SimpleLinear_LogArea`, `OLS_FS1_32`, `Poly2_FS2_53`, `Poly2_FS4_Pruned`, `LightGBM_FS3_65`, `LightGBM_FS4_Pruned`, `XGB_Tweedie15_FS4_Pruned`) fit trên 1.818 mẫu ([model_registry.py cũ](../04_modeling/archive/legacy_local/model_registry.py), [manifest deploy cũ](../04_modeling/archive/legacy_local/results/deploy_registry.json), [hướng dẫn deploy](../04_modeling/results/deploy_handoff.md) — các tệp `.joblib` cũ đã được dọn bỏ để chỉ giữ bộ `5` mô hình chính thức trong `kaggle_final/delivery/`).
 
-## 8. Distribution plot cho từng cấu hình đã lưu dự đoán
+## 8. Distribution plot chính thức cho 5 mô hình chốt (`kaggle_final`)
 
-Tôi kiểm tra lại các hình đã có: [01 - truyền thống](../04_modeling/figures/01_dist_plot_traditional_log.png), [02 - hộp đen](../04_modeling/figures/02_dist_plot_blackbox_log.png), [03 - giá gốc](../04_modeling/figures/03_dist_plot_best_ty_vnd.png) chỉ là hình chồng nhiều mô hình đại diện từ benchmark, chưa phải hình riêng cho từng cấu hình. [Biểu đồ tail 06](../04_modeling/figures/06_tail_improvement_comparison.png) và [biểu đồ ablation 07](../04_modeling/figures/07_ablation_23_features.png) là hình so sánh chỉ số/độ quan trọng, không phải distribution plot.
+Sau khi dọn dẹp các thử nghiệm ngoài 5 họ (`Ridge`, `ElasticNet`, `Huber`, `RandomForest`, `HistGB`, `MLP`) và bộ `43` ảnh SVG lịch sử, toàn bộ hình phân phối được đồng bộ từ [sample_errors.csv](../04_modeling/kaggle_final/delivery/results/sample_errors.csv) và [final_metrics.csv](../04_modeling/kaggle_final/delivery/results/final_metrics.csv) trên **364 mẫu Test** ở cả thang giữ nguyên (**[1,35 – 300,0] tỷ**, kèm khung phóng to **0 – 80 tỷ**) và thang **log1p(giá)**:
 
-Từ [CSV dự đoán benchmark](../04_modeling/results/test_predictions.csv) và [CSV dự đoán tail](../04_modeling/results/tail_improvement_test_predictions.csv), tôi tạo lại **43 hình riêng** bằng [mã vẽ](../04_modeling/archive/v1_and_ablation/plot_saved_distributions.js). Mỗi hình chồng phân phối giá thực và giá dự đoán của **364** mẫu Test ở thang log1p; panel thứ hai phóng to vùng **0-80 tỷ** ở thang giá gốc. Đường KDE dùng cùng bandwidth cho thực và dự đoán trong mỗi panel. Panel 0-80 tỷ lọc từng dãy theo khoảng giá này, nhằm so sánh hình dạng trong vùng thường gặp; các chỉ số chính vẫn lấy từ toàn bộ Test.
+![Distribution plot tổng hợp 5 mô hình chốt vs Giá thực](../04_modeling/figures/01_distribution_summary_5_models.png)
 
-![Distribution plot LightGBM FS3 65](../04_modeling/figures/distributions/benchmark_lightgbm_fs3_65_spatialext.svg)
+![Distribution plot tách riêng từng mô hình trong 5 mô hình chốt](../04_modeling/figures/02_distribution_5_models_grid.png)
 
-![Distribution plot LightGBM thêm đặc trưng không gian OOF](../04_modeling/figures/distributions/tail_lightgbm_spatial.svg)
-
-![Distribution plot XGB Tweedie FS4](../04_modeling/figures/distributions/tail_xgb_fs4_tweedie15.svg)
-
-### Benchmark: 23/23 cấu hình
-
-
-| Cấu hình                                 | Distribution plot                                                                                     |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `lightgbm_fs3_65_spatialext`             | [Xem hình](../04_modeling/figures/distributions/benchmark_lightgbm_fs3_65_spatialext.svg)             |
-| `histgradientboosting_fs3_65_spatialext` | [Xem hình](../04_modeling/figures/distributions/benchmark_histgradientboosting_fs3_65_spatialext.svg) |
-| `xgboost_fs3_65_spatialext`              | [Xem hình](../04_modeling/figures/distributions/benchmark_xgboost_fs3_65_spatialext.svg)              |
-| `xgboost_fs2_53_withqh`                  | [Xem hình](../04_modeling/figures/distributions/benchmark_xgboost_fs2_53_withqh.svg)                  |
-| `lightgbm_fs2_53_withqh`                 | [Xem hình](../04_modeling/figures/distributions/benchmark_lightgbm_fs2_53_withqh.svg)                 |
-| `xgboost_fs1_32_cleanvif`                | [Xem hình](../04_modeling/figures/distributions/benchmark_xgboost_fs1_32_cleanvif.svg)                |
-| `histgradientboosting_fs2_53_withqh`     | [Xem hình](../04_modeling/figures/distributions/benchmark_histgradientboosting_fs2_53_withqh.svg)     |
-| `poly2_core_ridge_fs2_53_withqh`         | [Xem hình](../04_modeling/figures/distributions/benchmark_poly2_core_ridge_fs2_53_withqh.svg)         |
-| `lightgbm_fs1_32_cleanvif`               | [Xem hình](../04_modeling/figures/distributions/benchmark_lightgbm_fs1_32_cleanvif.svg)               |
-| `randomforest_fs3_65_spatialext`         | [Xem hình](../04_modeling/figures/distributions/benchmark_randomforest_fs3_65_spatialext.svg)         |
-| `randomforest_fs2_53_withqh`             | [Xem hình](../04_modeling/figures/distributions/benchmark_randomforest_fs2_53_withqh.svg)             |
-| `histgradientboosting_fs1_32_cleanvif`   | [Xem hình](../04_modeling/figures/distributions/benchmark_histgradientboosting_fs1_32_cleanvif.svg)   |
-| `ols_linearregression_fs2_53_withqh`     | [Xem hình](../04_modeling/figures/distributions/benchmark_ols_linearregression_fs2_53_withqh.svg)     |
-| `ridge_fs2_53_withqh`                    | [Xem hình](../04_modeling/figures/distributions/benchmark_ridge_fs2_53_withqh.svg)                    |
-| `elasticnet_fs2_53_withqh`               | [Xem hình](../04_modeling/figures/distributions/benchmark_elasticnet_fs2_53_withqh.svg)               |
-| `huberregressor_fs2_53_withqh`           | [Xem hình](../04_modeling/figures/distributions/benchmark_huberregressor_fs2_53_withqh.svg)           |
-| `randomforest_fs1_32_cleanvif`           | [Xem hình](../04_modeling/figures/distributions/benchmark_randomforest_fs1_32_cleanvif.svg)           |
-| `poly2_core_ridge_fs1_32_cleanvif`       | [Xem hình](../04_modeling/figures/distributions/benchmark_poly2_core_ridge_fs1_32_cleanvif.svg)       |
-| `ols_linearregression_fs1_32_cleanvif`   | [Xem hình](../04_modeling/figures/distributions/benchmark_ols_linearregression_fs1_32_cleanvif.svg)   |
-| `ridge_fs1_32_cleanvif`                  | [Xem hình](../04_modeling/figures/distributions/benchmark_ridge_fs1_32_cleanvif.svg)                  |
-| `elasticnet_fs1_32_cleanvif`             | [Xem hình](../04_modeling/figures/distributions/benchmark_elasticnet_fs1_32_cleanvif.svg)             |
-| `huberregressor_fs1_32_cleanvif`         | [Xem hình](../04_modeling/figures/distributions/benchmark_huberregressor_fs1_32_cleanvif.svg)         |
-| `simplelinear_logarea_1_var_logarea`     | [Xem hình](../04_modeling/figures/distributions/benchmark_simplelinear_logarea_1_var_logarea.svg)     |
-
-### Tail improvement: 20/21 cấu hình
-
-
-| Cấu hình                     | Distribution plot                                                                    |
-| ---------------------------- | ------------------------------------------------------------------------------------ |
-| `Poly2_Ridge_Base`           | [Xem hình](../04_modeling/figures/distributions/tail_poly2_ridge_base.svg)           |
-| `LightGBM_Base`              | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_base.svg)              |
-| `LightGBM_Text`              | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_text.svg)              |
-| `LightGBM_Spatial`           | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_spatial.svg)           |
-| `LightGBM_FS4`               | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_fs4.svg)               |
-| `LightGBM_FS4_Reg`           | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_fs4_reg.svg)           |
-| `XGBoost_FS4`                | [Xem hình](../04_modeling/figures/distributions/tail_xgboost_fs4.svg)                |
-| `HistGB_FS4`                 | [Xem hình](../04_modeling/figures/distributions/tail_histgb_fs4.svg)                 |
-| `Poly2_Ridge_FS4`            | [Xem hình](../04_modeling/figures/distributions/tail_poly2_ridge_fs4.svg)            |
-| `LightGBM_FS4_GlobalDuan`    | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_fs4_globalduan.svg)    |
-| `LightGBM_FS4_TailBinSmear`  | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_fs4_tailbinsmear.svg)  |
-| `LightGBM_FS4_IsoTailSmear`  | [Xem hình](../04_modeling/figures/distributions/tail_lightgbm_fs4_isotailsmear.svg)  |
-| `LGBM_FS4_Tweedie12`         | [Xem hình](../04_modeling/figures/distributions/tail_lgbm_fs4_tweedie12.svg)         |
-| `LGBM_FS4_Tweedie15`         | [Xem hình](../04_modeling/figures/distributions/tail_lgbm_fs4_tweedie15.svg)         |
-| `LGBM_FS4_Tweedie18`         | [Xem hình](../04_modeling/figures/distributions/tail_lgbm_fs4_tweedie18.svg)         |
-| `LGBM_FS4_Gamma`             | [Xem hình](../04_modeling/figures/distributions/tail_lgbm_fs4_gamma.svg)             |
-| `XGB_FS4_Tweedie15`          | [Xem hình](../04_modeling/figures/distributions/tail_xgb_fs4_tweedie15.svg)          |
-| `Stack_NNLS_FS4`             | [Xem hình](../04_modeling/figures/distributions/tail_stack_nnls_fs4.svg)             |
-| `Stack_LogRidge_IsoTail`     | [Xem hình](../04_modeling/figures/distributions/tail_stack_logridge_isotail.svg)     |
-| `RegimeBlend_Log_GammaPoly2` | [Xem hình](../04_modeling/figures/distributions/tail_regimeblend_log_gammapoly2.svg) |
-
-**Chưa có hình cho `Stack_LogRidge_FS4`:** [bảng metric](../04_modeling/results/tail_improvement_metrics.csv) có cấu hình này nhưng [CSV dự đoán Test](../04_modeling/results/tail_improvement_test_predictions.csv) không có cột `pred_Stack_LogRidge_FS4`. Không thể suy ra phân phối dự đoán từ R²/MAE. Cần chạy lại [notebook tail](../04_modeling/archive/v1_and_ablation/tail_improvement.ipynb) và lưu dự đoán 364 dòng để vẽ đúng.
-
-**Vòng ablation chưa có distribution plot theo cấu hình:** [ablation_23_metrics.csv](../04_modeling/results/ablation_23_metrics.csv) chỉ lưu chỉ số tổng hợp, còn [ablation_23_loo_perm.csv](../04_modeling/results/ablation_23_loo_perm.csv) chỉ lưu mức thay đổi chỉ số; không có tệp dự đoán từng tin. Vì vậy không thể vẽ phân phối đáng tin cậy cho từng cấu hình ablation từ các kết quả hiện có. Cần chạy lại [notebook ablation](../04_modeling/archive/v1_and_ablation/feature_ablation_23.ipynb) và xuất dự đoán Test của từng cấu hình. Môi trường hiện tại không có Python; quyền đọc output Kaggle trả về `Permission kernels.get was denied`, nên chưa thực hiện được bước này.
+- **Ảnh tổng hợp 5 mô hình chốt:** [01_distribution_summary_5_models.png](../04_modeling/figures/01_distribution_summary_5_models.png) (nguồn: [distribution.png](../04_modeling/kaggle_final/delivery/results/distribution.png)).
+- **Ảnh lưới 5 subplot tách từng mô hình (`LGBM_Tweedie FS4`, `XGB FS4`, `OLS FS4`, `Poly FS3`, `Simple FS1`):** [02_distribution_5_models_grid.png](../04_modeling/figures/02_distribution_5_models_grid.png) (nguồn: [distribution_by_model.png](../04_modeling/kaggle_final/delivery/results/distribution_by_model.png)).
+- **Các biểu đồ đánh giá đồng bộ khác:** [so sánh 20 cấu hình](../04_modeling/figures/03_model_comparison_20_configs.png), [ECDF & tập trung sai số](../04_modeling/figures/04_error_concentration_5_models.png), [MAE phân khúc & đuôi >100 tỷ](../04_modeling/figures/05_tail_and_segment_mae_5_models.png), [ablation & influencers](../04_modeling/figures/06_ablation_and_influencers.png), [validation curve Poly](../04_modeling/figures/07_poly_validation_curve.png).
 
 ## 9. Lưu ý về phạm vi bằng chứng
 
-- Số liệu `LightGBM FS3_65` của benchmark (**Test MAE 6,89**) và baseline trong vòng tail/ablation (**6,94**) đến từ các lần chạy/cấu hình được lưu riêng; chỉ so sánh chênh lệch **trong cùng một bảng thí nghiệm**. [Benchmark](../04_modeling/results/benchmark_metrics.csv), [tail](../04_modeling/results/tail_improvement_metrics.csv), [ablation](../04_modeling/results/ablation_23_metrics.csv).
+- Số liệu `LightGBM FS3_65` của benchmark cũ (**Test MAE 6,89**) và baseline trong vòng tail/ablation cũ (**6,94**) đến từ các lần chạy riêng; chỉ so sánh chênh lệch **trong cùng một bảng thí nghiệm**. [Benchmark cũ](../04_modeling/archive/legacy_local/results/benchmark_metrics.csv), [tail cũ](../04_modeling/archive/legacy_local/results/tail_improvement_metrics.csv), [ablation cũ](../04_modeling/archive/legacy_local/results/ablation_23_metrics.csv).
+- Số liệu **chính thức hiện hành** của `5` họ mô hình chốt lấy duy nhất từ [final_metrics.csv](../04_modeling/kaggle_final/delivery/results/final_metrics.csv) và [comparison_20.csv](../04_modeling/kaggle_final/delivery/results/comparison_20.csv).
 - Các số về nguồn ngoài là số đã được pipeline ghi lại, không phải chứng nhận dữ liệu nguồn hiện còn cập nhật tại thời điểm đọc tài liệu. [Mã và URL nguồn](../02_preprocessing/model_data_prepare/spatial_features.py), [nhật ký nguồn](../data/handbook/spatial_feature_experiment_log.md).
 - Notebook EDA trung gian có **1.839** dòng, còn pipeline mô hình cuối dùng **1.818** dòng sau khi loại tọa độ lỗi; không dùng lẫn hai mẫu số. [Tóm tắt EDA](../03_eda/eda_results_summary.md), [nhật ký không gian](../data/handbook/spatial_feature_experiment_log.md).

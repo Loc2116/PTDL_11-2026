@@ -21,7 +21,7 @@ Tài liệu bàn giao nhanh để **Codex** tiếp nhận ngữ cảnh, quy chu�
 | **01_crawling** | [scrapling_crawler.py](../01_crawling/scrapling_crawler.py) | `2.000` tin cào gốc x `21` cột ([raw_listings.csv](../data/raw/raw_listings.csv)). |
 | **02_preprocessing** | [preprocessing.py](../02_preprocessing/preprocessing.py), [spatial_features.py](../02_preprocessing/model_data_prepare/spatial_features.py), [split_and_preprocess.py](../02_preprocessing/model_data_prepare/split_and_preprocess.py) | `1.818` dòng sạch x `75` cột ([clean_listings_spatial.csv](../data/processed/clean_listings_spatial.csv)), chia `80/20` (`1.454` Train / `364` Test) trong `data/splits/`. |
 | **03_eda** | [eda_feature_selection.ipynb](../03_eda/eda_feature_selection.ipynb), [eda_results_summary.md](../03_eda/eda_results_summary.md) | Phân loại biến, `Series.corr`, `ANOVA`, chốt biến đổi `log1p(Struct_4)` & `log1p(gia_ty)`. |
-| **04_modeling (TV3 - Kiên)** | [DS111_6_phases.ipynb](../04_modeling/kaggle_final/DS111_6_phases.ipynb), [delivery/report.md](../04_modeling/kaggle_final/delivery/results/report.md), [feature_selector.py](../04_modeling/feature_selector.py), [tail_features.py](../04_modeling/tail_features.py), [model_registry.py](../04_modeling/model_registry.py) | Đã chạy hoàn tất trên Kaggle bản **5 họ mới (`Simple`, `OLS`, `Poly`, `XGB`, `LGBM_Tweedie` — đã bỏ hoàn toàn `MLP`)**, refit `5` mô hình trên `1.818` mẫu tại [kaggle_final/delivery/](../04_modeling/kaggle_final/delivery/). Các thực nghiệm cũ hơn (`v1`, `v2`, `v3 MLP`, `v4 có MLP`) nằm trong [04_modeling/archive/](../04_modeling/archive). |
+| **04_modeling (TV3 - Kiên)** | [DS111_6_phases.ipynb](../04_modeling/kaggle_final/DS111_6_phases.ipynb), [delivery/report.md](../04_modeling/kaggle_final/delivery/results/report.md), [predictor.py](../04_modeling/kaggle_final/delivery/predictor.py), [feature_selector.py](../04_modeling/feature_selector.py), [tail_features.py](../04_modeling/tail_features.py) | Đã chạy hoàn tất trên Kaggle bản **5 họ mới (`Simple`, `OLS`, `Poly`, `XGB`, `LGBM_Tweedie` — đã bỏ hoàn toàn `MLP`)**, refit `5` mô hình trên `1.818` mẫu tại [kaggle_final/delivery/](../04_modeling/kaggle_final/delivery/) và đồng bộ bộ biểu đồ [04_modeling/figures/](../04_modeling/figures/). Các thực nghiệm cũ (`v1`, `v2`, `v3 MLP`, `v4 có MLP`, `legacy_local`) nằm trong [04_modeling/archive/](../04_modeling/archive). |
 | **05_dashboard** | [app.py](../05_dashboard/app.py), [delivery/app.py](../04_modeling/kaggle_final/delivery/app.py), [smart_narrative.py](../05_dashboard/Nangcao_dashboard/smart_narrative.py) | Đã có Dashboard Streamlit phân tầng địa lý đọc `data_clean_notImpute.csv` (`05_dashboard/app.py`), và app dự đoán động `delivery/app.py` (đã test `PASS` trên Kaggle) gắn `5` họ mới. |
 
 ### Số liệu chính thức mới nhất từ Kaggle (`5` họ mới, không `MLP`)
@@ -47,9 +47,10 @@ Nguồn: [delivery/results/final_metrics.csv](../04_modeling/kaggle_final/delive
 ## 4. Lệnh kiểm tra nhanh cho Codex
 
 ```powershell
-# Kiểm tra bộ nạp & định tuyến ModelRegistry hiện có (bộ deploy tham chiếu)
-Set-Location "d:\Workspace\DS111 Phân tích dữ liệu\PTDL_11-2026\04_modeling"
-python model_registry.py
+# Kiểm tra bộ API suy luận & định tuyến 5 mô hình chốt (cần môi trường khớp delivery/requirements.txt)
+Set-Location "d:\Workspace\DS111 Phân tích dữ liệu\PTDL_11-2026\04_modeling\kaggle_final\delivery"
+python -c "from predictor import Registry; print(Registry().load().info['models'])"
+```
 ```
 
 Tài liệu đối chiếu quy trình môn học đầy đủ: [bai05_and_project_requirements.md](./bai05_and_project_requirements.md) và [project_requirements.md](./project_requirements.md).

@@ -1,7 +1,8 @@
 # Báo Cáo Thực Nghiệm Ablation `23` Đặc Trưng Mới (`04_modeling`)
 
 - **Môi trường thực thi:** Chạy trọn vẹn trên Kaggle Kernel `kienvo134/ptdl-11-2026-ablation-23-features` (`CPU`, Dataset `kienvo134/ptdl-11-2026-splits`), tránh tải nặng trên máy cục bộ.
-- **Mã nguồn & dữ liệu `[Lịch sử]`:** [feature_ablation_23.ipynb](../archive/v1_and_ablation/feature_ablation_23.ipynb), [tail_features.py](../tail_features.py), bảng tiểu nhóm & đa mô hình [ablation_23_metrics.csv](./ablation_23_metrics.csv), bảng `LOO + Permutation` `23` biến [ablation_23_loo_perm.csv](./ablation_23_loo_perm.csv), và biểu đồ [07_ablation_23_features.png](../figures/07_ablation_23_features.png).
+- **Mã nguồn & dữ liệu `[Lịch sử v1]`:** [feature_ablation_23.ipynb](../archive/v1_and_ablation/feature_ablation_23.ipynb), [tail_features.py](../tail_features.py), bảng tiểu nhóm & đa mô hình [ablation_23_metrics.csv](../archive/legacy_local/results/ablation_23_metrics.csv), bảng `LOO + Permutation` cũ [ablation_23_loo_perm.csv](../archive/legacy_local/results/ablation_23_loo_perm.csv).
+- **Dữ liệu & Biểu đồ chính thức hiện hành (`kaggle_final` — `5` họ chốt):** [ablation_23_loo_perm.csv](../kaggle_final/delivery/results/ablation_23_loo_perm.csv), [influencers.csv](../kaggle_final/delivery/results/influencers.csv), và biểu đồ [06_ablation_and_influencers.png](../figures/06_ablation_and_influencers.png).
 
 ---
 
@@ -40,7 +41,7 @@
 
 - **Lưu ý phân biệt `CV5` và `Test` ở nhóm `Text`:** Trên `CV5` (`1.454` mẫu), cả `G4_TextStruct`, `G5_TextDTSD`, `G6_TextHDT` đều đóng góp dương (`Add_G4_TextStruct` giảm `CV MAE(>100)` mạnh nhất `96.97 -> 88.87`), và hợp nhất giúp `MedAPE(<=20)` hạ xuống `15.44%`. Tuy nhiên khi rút `G4_TextStruct` hoặc `G6_TextHDT` trên tập Test (`15` mẫu `> 100` tỷ), `LightGBM` đạt `Test MAE` thấp hơn (`5.72 – 5.76` tỷ) do giảm nhiễu phân nhánh của các cờ nhị phân thưa.
 
-![Biểu đồ Ablation 2 tầng cho 23 đặc trưng mới](../figures/07_ablation_23_features.png)
+![Đóng góp đặc trưng FS4 và Permutation Importance của LGBM_Tweedie FS4 (kaggle_final)](../figures/06_ablation_and_influencers.png)
 
 ---
 
