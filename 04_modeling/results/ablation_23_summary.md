@@ -1,7 +1,7 @@
 # Báo Cáo Thực Nghiệm Ablation `23` Đặc Trưng Mới (`04_modeling`)
 
 - **Môi trường thực thi:** Chạy trọn vẹn trên Kaggle Kernel `kienvo134/ptdl-11-2026-ablation-23-features` (`CPU`, Dataset `kienvo134/ptdl-11-2026-splits`), tránh tải nặng trên máy cục bộ.
-- **Mã nguồn & dữ liệu:** [feature_ablation_23.ipynb](../feature_ablation_23.ipynb), [tail_features.py](../tail_features.py), bảng tiểu nhóm & đa mô hình [ablation_23_metrics.csv](./ablation_23_metrics.csv), bảng `LOO + Permutation` `23` biến [ablation_23_loo_perm.csv](./ablation_23_loo_perm.csv), và biểu đồ [07_ablation_23_features.png](../figures/07_ablation_23_features.png).
+- **Mã nguồn & dữ liệu `[Lịch sử]`:** [feature_ablation_23.ipynb](../archive/v1_and_ablation/feature_ablation_23.ipynb), [tail_features.py](../tail_features.py), bảng tiểu nhóm & đa mô hình [ablation_23_metrics.csv](./ablation_23_metrics.csv), bảng `LOO + Permutation` `23` biến [ablation_23_loo_perm.csv](./ablation_23_loo_perm.csv), và biểu đồ [07_ablation_23_features.png](../figures/07_ablation_23_features.png).
 
 ---
 

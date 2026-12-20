@@ -1,7 +1,7 @@
 # Tổng Kết Thực Nghiệm Khắc Phục Sai Số Đuôi `> 100` Tỷ VNĐ (`04_modeling`)
 
 - **Module đặc trưng mới:** [tail_features.py](../tail_features.py) (bổ sung `13` biến cấu trúc trích từ text sạch rò rỉ giá và `10` biến cụm không gian theo quận / `Ward TE` / `Haversine KNN` tính chặt trong từng fold OOF).
-- **Notebook thực nghiệm:** [tail_improvement.ipynb](../tail_improvement.ipynb) (`21` lượt đối chứng trên cùng bộ chia cố định [train_processed.csv](../../data/splits/train_processed.csv) `1.454` mẫu và [test_processed.csv](../../data/splits/test_processed.csv) `364` mẫu, `KFold(n_splits=5, shuffle=True, random_state=42)`).
+- **Notebook thực nghiệm `[Lịch sử]`:** [tail_improvement.ipynb](../archive/v1_and_ablation/tail_improvement.ipynb) (`21` lượt đối chứng trên cùng bộ chia cố định [train_processed.csv](../../data/splits/train_processed.csv) `1.454` mẫu và [test_processed.csv](../../data/splits/test_processed.csv) `364` mẫu, `KFold(n_splits=5, shuffle=True, random_state=42)`).
 - **Dữ liệu kết quả:** [tail_improvement_metrics.csv](./tail_improvement_metrics.csv), [tail_improvement_test_predictions.csv](./tail_improvement_test_predictions.csv), và biểu đồ [06_tail_improvement_comparison.png](../figures/06_tail_improvement_comparison.png).
 
 ---

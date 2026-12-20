@@ -1,2 +1,22 @@
+# Python & Jupyter
 __pycache__/
 *.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Training logs & temporary artifacts
+catboost_info/
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Archives & large build bundles (giữ dữ liệu chuẩn & mã nguồn; chỉ ignore gói đóng gói tạm)
+*.zip
+04_modeling/kaggle_final/*.zip

@@ -117,7 +117,7 @@ X_tr_qh, y_tr_l2, _, X_te_qh, y_te_l2, y_te_r2 = (
 
 ## 5. Thực nghiệm trên tập Train/Test `80/20` (chống rò rỉ) & Biến đổi `log1p`
 
-Các thực nghiệm dưới đây chạy trên bộ chia cố định [train_processed.csv](../splits/train_processed.csv) (`1.454` mẫu) và [test_processed.csv](../splits/test_processed.csv) (`364` mẫu) được tạo bởi [split_and_preprocess.py](../../02_preprocessing/split_and_preprocess.py). Khi bật `include_quan_huyen=True`, tập Test được căn chỉnh theo đúng tập cột của Train với `fill_value=0.0` (do `qh_Huyện Củ Chi` chỉ có `5` mẫu nằm toàn bộ trong Train).
+Các thực nghiệm dưới đây chạy trên bộ chia cố định [train_processed.csv](../splits/train_processed.csv) (`1.454` mẫu) và [test_processed.csv](../splits/test_processed.csv) (`364` mẫu) được tạo bởi [split_and_preprocess.py](../../02_preprocessing/model_data_prepare/split_and_preprocess.py). Khi bật `include_quan_huyen=True`, tập Test được căn chỉnh theo đúng tập cột của Train với `fill_value=0.0` (do `qh_Huyện Củ Chi` chỉ có `5` mẫu nằm toàn bộ trong Train).
 
 ### 5.1. Baseline (giữ nguyên `dien_tich_m2` ở thang gốc) — Bổ sung `MAE`
 
