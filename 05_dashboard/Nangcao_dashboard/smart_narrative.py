@@ -1,112 +1,8 @@
-"""Module sinh Smart Narrative động và khuyến nghị hành động.
+"""Module sinh Smart Narrative động theo bộ lọc dữ liệu.
 
-Cài đặt cơ chế Rule-based NLG dựa trên bộ lọc dữ liệu BĐS TP.HCM,
-tách biệt khỏi giao diện Streamlit để dễ mở rộng và kiểm thử.
+Cài đặt cơ chế Rule-based NLG dựa trên lát cắt dữ liệu BĐS TP.HCM,
+tách biệt hoàn toàn khỏi giao diện Streamlit và tầng dữ liệu.
 """
-
-import pandas as pd
-
-ACTIONS_BY_TYPE = {
-    "Tất cả": [
-        (
-            "<b>Người mua ở thực (&le; 10 tỷ):</b> Ưu tiên Bình Tân, "
-            "Quận 12, Nhà Bè, Quận 9 và Quận Thủ Đức (đơn giá "
-            "~102&ndash;123 tr/m&sup2;) hoặc Quận 4/11 nếu chấp nhận "
-            "diện tích gọn 45&ndash;60 m&sup2; để ở sát lõi trung tâm."
-        ),
-        (
-            "<b>Hiệu quả tách TP. Thủ Đức (&eta;&sup2; tăng 18.81% "
-            "&rarr; 21.99%):</b> Quận 2 đạt <b>219.3 tr/m&sup2;</b> "
-            "(trung vị 30.0 tỷ &mdash; thuộc nhóm cao cấp), cao gần "
-            "gấp đôi Quận 9 (<b>119.3 tr/m&sup2;</b>) và Quận Thủ Đức "
-            "(<b>123.1 tr/m&sup2;</b>)."
-        ),
-        (
-            "<b>Nhà đầu tư / Môi giới:</b> Luôn đối chiếu đồng thời "
-            "<i>Tổng giá</i> và <i>Đơn giá (tr/m&sup2;)</i> để tránh "
-            "hiểu nhầm khu vực diện tích nhỏ (Quận 4, Phú Nhuận) "
-            "là 'giá rẻ'."
-        ),
-    ],
-    "Nhà riêng": [
-        (
-            "<b>Phân khúc phổ thông chủ lực:</b> 91.6% nhà riêng nằm "
-            "dưới 20 tỷ (trung vị 7.6 tỷ, 64 m&sup2;) &mdash; phù hợp "
-            "làm nhóm mục tiêu chính cho người mua ở thực."
-        ),
-        (
-            "<b>Tối ưu ngân sách 6&ndash;8 tỷ:</b> Quận Thủ Đức "
-            "(77 tin, 96.6 tr/m&sup2;), Quận 9 (35 tin, 97.0 "
-            "tr/m&sup2;), Quận 12, Bình Tân và Nhà Bè có nguồn cung "
-            "dồi dào và mặt bằng đơn giá ổn định quanh "
-            "97&ndash;101 tr/m&sup2;."
-        ),
-        (
-            "<b>So sánh lõi vs cận lõi:</b> Quận Phú Nhuận &amp; "
-            "Quận 4 có tổng giá khá dễ tiếp cận (5.5&ndash;8.5 tỷ) "
-            "nhờ diện tích nhỏ (45&ndash;51 m&sup2;) dù đơn giá ở "
-            "mức cao (140&ndash;184 tr/m&sup2;)."
-        ),
-    ],
-    "Nhà mặt phố": [
-        (
-            "<b>Phân khúc vốn lớn &amp; biên độ rộng:</b> Trung vị "
-            "23.9 tỷ nhưng 9.6% căn vượt 100 tỷ (lõi Q.1, Q.3, Q.10 "
-            "đạt 403&ndash;446 tr/m&sup2;) &rarr; khi định giá cần "
-            "kiểm soát mạnh sai số đuôi phải."
-        ),
-        (
-            "<b>Phân tầng rõ tại khu Đông:</b> Nhà mặt phố Quận 2 "
-            "đạt <b>219.7 tr/m&sup2;</b> (40.0 tỷ), cao hơn rõ rệt "
-            "Quận Thủ Đức (<b>150.7 tr/m&sup2;</b>, 54 tin) và hơn "
-            "gấp đôi Quận 9 (<b>101.6 tr/m&sup2;</b>, 24 tin)."
-        ),
-        (
-            "<b>Kiểm tra kỹ thông số thương mại:</b> Với nhà mặt "
-            "phố, cần bổ sung mặt tiền, đường vào và hợp đồng thuê "
-            "(HĐT) vào form định giá động."
-        ),
-    ],
-    "Biệt thự liền kề": [
-        (
-            "<b>Tập trung nguồn cung cực mạnh:</b> Riêng Quận 9 "
-            "(100 tin), Quận 2 (88 tin), Quận 7 (41 tin) và Quận "
-            "Thủ Đức (28 tin) chiếm 71.8% toàn bộ phân khúc biệt "
-            "thự &mdash; trọng tâm là các khu compound lớn."
-        ),
-        (
-            "<b>Chênh lệch gấp đôi giữa Q.2 và Q.9:</b> Biệt thự "
-            "Quận 2 đạt <b>258.4 tr/m&sup2;</b> (trung vị 35.7 tỷ), "
-            "gấp gần 2&times; Quận 9 (<b>131.9 tr/m&sup2;</b>, "
-            "trung vị 18.0 tỷ) và cao hơn hẳn Quận Thủ Đức "
-            "(<b>143.8 tr/m&sup2;</b>)."
-        ),
-        (
-            "<b>Giải thích nghịch lý EDA:</b> Đa số tin 'Hợp đồng "
-            "mua bán' và 'Nhà thô' nằm ở phân khúc này nên không "
-            "được diễn giải thô rằng chưa có sổ thì đắt hơn có sổ."
-        ),
-    ],
-    "Shophouse": [
-        (
-            "<b>Thị trường ngách tập trung tại khu Đông:</b> Quận 2 "
-            "(14 tin, <b>305.3 tr/m&sup2;</b>, 29.0 tỷ), Quận 9 "
-            "(13 tin, <b>171.4 tr/m&sup2;</b>, 11.2 tỷ) và Quận "
-            "Thủ Đức (5 tin, <b>260.0 tr/m&sup2;</b>) chiếm 74.4% "
-            "toàn bộ tin đăng Shophouse."
-        ),
-        (
-            "<b>Cảnh báo độ tin cậy mẫu:</b> Nhiều quận chỉ có 1 "
-            "tin đăng nên cần bật lọc <code>Quận &ge; 3 tin</code> "
-            "khi so sánh mặt bằng giá liên quận."
-        ),
-        (
-            "<b>Khuyến nghị định giá:</b> Nên đối chiếu Shophouse "
-            "cùng dự án/tuyến phố (KNN bán kính gần) thay vì dùng "
-            "trung bình toàn quận."
-        ),
-    ],
-}
 
 
 def format_vn_number(value, decimals=1):
@@ -287,9 +183,3 @@ def build_sample_warning(bds_type, min3, hidden_count, df_districts):
         )
 
     return None
-
-
-def get_actions_by_type(bds_type):
-    """Trả về danh sách khuyến nghị hành động theo loại BĐS."""
-    return ACTIONS_BY_TYPE.get(bds_type, ACTIONS_BY_TYPE["Tất cả"])
-
