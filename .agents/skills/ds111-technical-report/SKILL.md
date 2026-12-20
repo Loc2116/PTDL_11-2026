@@ -19,7 +19,7 @@ Mục tiêu là viết để **người đọc hiểu ngay cơ chế và nhớ �
 1. **Cấu trúc lập luận "Vấn đề → Cơ chế → Kết luận/Đánh đổi":**
    - Mở đầu mỗi đoạn hoặc ý bằng **câu nhận định mang kết luận** (*Assertion-First*), không kể lể việc làm theo thứ tự máy móc (*"Loại bỏ... Chuyển đổi... Áp dụng..."*).
    - Mỗi đoạn ngắn (2–4 câu) chỉ giải quyết **1 luận điểm kỹ thuật rõ ràng**: *Dữ liệu gặp vấn đề gì → Dùng cơ chế nào để xử lý → Kết quả thực tế hoặc sự đánh đổi là gì*.
-   - **Tạo điểm neo bằng cặp số tương phản:** Thay vì rải đều 8–10 con số, chọn cặp số đối lập mạnh nhất làm câu chốt để đọng lại trong đầu (ví dụ: *66,5% nhà phổ thông ≤ 20 tỷ dự đoán lệch rất thấp `MAE = 1,51–3,29 tỷ`*, đối lập *12,6% nhà siêu sang > 50 tỷ lại gánh tới 57,3% tổng sai số*).
+   - **Tạo điểm neo bằng cặp số tương phản:** Thay vì rải đều 8–10 con số, chọn cặp số đối lập mạnh nhất làm câu chốt để đọng lại trong đầu (ví dụ: *66,5% nhà phổ thông ≤ 20 tỷ dự đoán lệch rất thấp `MAE = 1,97 tỷ`*, đối lập *12,6% nhà siêu sang > 50 tỷ lại gánh tới 51,0% tổng sai số*).
 2. **Diễn giải trực quan, dễ tưởng tượng (thay thế chữ hàn lâm):**
    - Dùng đúng tên kỹ thuật cốt lõi khi cần (`log1p`, `IterativeImputer`, `MNAR/MAR`, `VIF`, `Overfit/Underfit`, `Welch ANOVA`, `R²/MAE/RMSE`), nhưng **luôn giải thích cơ chế bằng hình ảnh trực quan, đời thường** thay vì thuật ngữ trừu tượng:
      - *Tránh:* "làm phẳng phương sai" → *Dùng:* **"dồn nhiều giá trị về một đỉnh nhọn, làm méo/lệch phân phối tự nhiên của dữ liệu"**.
@@ -30,7 +30,7 @@ Mục tiêu là viết để **người đọc hiểu ngay cơ chế và nhớ �
    - **Không dùng từ ngữ bình dân hay ẩn dụ đặt trong ngoặc kép** (như *"nhìn trộm" đáp án*, *"ăn gian"*, *"dữ liệu thiếu"*). Thay bằng thuật ngữ kỹ thuật chuẩn: **`tránh rò rỉ dữ liệu (data leakage)`**, **`tín hiệu khuyết thông tin`**.
 3. **Ngôn ngữ, đối tượng & quy ước số:**
    - Giữ giọng văn kỹ thuật khách quan, súc tích; quy chiếu nhất quán về đối tượng sử dụng của đồ án: **Chuyên viên tư vấn bất động sản tại khu vực TP. Hồ Chí Minh** (trừ khi người dùng đổi định hướng).
-   - Thống nhất quy chuẩn số tiếng Việt trong văn xuôi và bảng: dấu phẩy cho phần thập phân (`0,9042`, `13,5 tỷ`), dấu chấm phân tách hàng nghìn (`1.839 mẫu`, `2.000 dòng`).
+   - Thống nhất quy chuẩn số tiếng Việt trong văn xuôi và bảng: dấu phẩy cho phần thập phân (`0,9189`, `13,5 tỷ`), dấu chấm phân tách hàng nghìn (`1.839 mẫu`, `2.000 dòng`).
 4. **Những điều cấm của Template (vi phạm bị trừ điểm):**
    - **Không chèn mã nguồn (code)** vào nội dung chính của báo cáo; chỉ diễn giải thuật toán, quy trình và kết quả (nếu cần đưa code thì chuyển vào Phụ lục cuối bài).
    - **Không** thêm Lời cảm ơn, Tóm tắt (Abstract), Mục lục tự tạo; **không** ghi tên GVHD trên trang bìa.

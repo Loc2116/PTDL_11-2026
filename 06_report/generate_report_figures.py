@@ -226,8 +226,8 @@ def plot_fig1_pipeline():
         "• 5-fold masked CV vs BDS_Median (1.839 mẫu)\n"
         "• Lọc 21 lệch tọa độ → 1.818 (1.454 / 364)\n"
         "• IterativeImputer (BayesianRidge) fit trên Train\n"
-        "• 23 cấu hình (11 TT + 12 BB) | FS1 / FS2 / FS3\n"
-        "• Đánh giá kép log1p & tỷ VNĐ + KDE Plot",
+        "• 20 cấu hình (5 họ) | FS1–FS4 (86 biến)\n"
+        "• LGBM_Tweedie dẫn đầu | Refit 1.818 mẫu",
         fc=C_LIGHT_AMBER, ec=C_AMBER, title_fc=C_AMBER,
         fs_title=9.6, fs_body=8.65, header_h=0.49,
     )
@@ -239,7 +239,7 @@ def plot_fig1_pipeline():
         "Ứng dụng Streamlit\n3 phân hệ nghiệp vụ:\n\n"
         "• Tab 1: Định vị giá\n  24 quận (1.839 mẫu)\n"
         "• Tab 2: Gợi ý quận\n  MCDM (1.839 mẫu)\n"
-        "• Tab 3: Thẩm định giá\n  FS2_55 (4 mô hình)\n\n"
+        "• Tab 3: Thẩm định giá\n  5 mô hình (định tuyến)\n\n"
         "Chuyên viên tư vấn BĐS",
         fc=C_LIGHT_BLUE, ec=C_PRIMARY, title_fc=C_PRIMARY,
         fs_title=9.8, fs_body=8.75, header_h=0.52,

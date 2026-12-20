@@ -923,7 +923,7 @@ def _render_geo_tab(df, type_counts):
             <b>Metric:</b> Median (tr/m&sup2; &amp; tỷ VNĐ)
           </span>
           <span class="badge badge-kr">
-            <b>KR:</b> ANOVA &eta;&sup2; = 21,99% (p &lt; 0,0001)
+            <b>KR:</b> ANOVA &eta;&sup2;: đơn giá 39,67% | giá log 21,99% (p &lt; 0,0001)
           </span>
         </div>
         """,
@@ -1451,10 +1451,11 @@ def _make_overprice_figure(res):
     ]
 
     order_models = [
-        ("LightGBM", "LightGBM (FS2)"),
-        ("HistGradientBoosting", "HistGB (FS2)"),
-        ("XGBoost", "XGBoost (FS2)"),
-        ("Poly2_Core_Ridge", "Poly2 Ridge (TT)"),
+        ("LGBM_Tweedie", "LGBM Tweedie (FS4)"),
+        ("XGB", "XGBoost (FS4)"),
+        ("OLS", "OLS (FS4)"),
+        ("Poly", "Poly3 Ridge (FS3)"),
+        ("Simple", "Simple Linear (FS1)"),
     ]
     for m_key, m_label in order_models:
         if m_key not in res["preds"]:
@@ -1475,7 +1476,7 @@ def _make_overprice_figure(res):
             f"<b>{m_key}</b> ({info['group']})<br>"
             f"• Giá ước lượng: <b>{format_vn_number(info['pred_ty'], 2)} "
             f"tỷ</b><br>"
-            f"• Dải sai số ±1 RMSE(log): <b>"
+            f"• Khoảng tham chiếu 90% (OOF log): <b>"
             f"{format_vn_number(info['band_lo'], 2)} – "
             f"{format_vn_number(info['band_hi'], 2)} tỷ</b><br>"
             f"• Chênh giá rao: <b>{sign_m}{format_vn_number(diff_m, 1)}%</b>"
@@ -1571,10 +1572,11 @@ def _make_overprice_figure(res):
 def _make_distribution_figure(test_preds_df, selected_model):
     """Vẽ Distribution Plot (y thực vs y_hat) trên tập Hold-out Test."""
     col_map = {
-        "LightGBM": "pred_log_lightgbm_fs2_55_withqh",
-        "HistGradientBoosting": "pred_log_histgradientboosting_fs2_55_withqh",
-        "XGBoost": "pred_log_xgboost_fs2_55_withqh",
-        "Poly2_Core_Ridge": "pred_log_poly2_core_ridge_fs2_55_withqh",
+        "LGBM_Tweedie": "pred_log_LGBM_Tweedie",
+        "XGB": "pred_log_XGB",
+        "OLS": "pred_log_OLS",
+        "Poly": "pred_log_Poly",
+        "Simple": "pred_log_Simple",
     }
     y_true = np.log1p(test_preds_df["gia_ty"].to_numpy(dtype=float))
     x_grid = np.linspace(
@@ -1583,7 +1585,7 @@ def _make_distribution_figure(test_preds_df, selected_model):
 
     fig = go.Figure()
     series_list = [("Actual y (Test 364 mẫu)", y_true, "#0F172A", "solid")]
-    p_col = col_map.get(selected_model, col_map["LightGBM"])
+    p_col = col_map.get(selected_model, col_map["LGBM_Tweedie"])
     if p_col in test_preds_df.columns:
         series_list.append(
             (
@@ -1593,12 +1595,12 @@ def _make_distribution_figure(test_preds_df, selected_model):
                 "solid",
             )
         )
-    if selected_model != "Poly2_Core_Ridge":
-        trad_col = col_map["Poly2_Core_Ridge"]
+    if selected_model != "OLS":
+        trad_col = col_map["OLS"]
         if trad_col in test_preds_df.columns:
             series_list.append(
                 (
-                    "Predicted Poly2_Core_Ridge (TT)",
+                    "Predicted OLS FS4 (TT)",
                     test_preds_df[trad_col].to_numpy(dtype=float),
                     "#EA580C",
                     "dash",
@@ -1797,7 +1799,9 @@ def _render_overprice_tab(df):
         with c_note:
             st.caption(
                 "Mọi thông số trừ Giá rao bán đều có thể để trống; "
-                "hệ thống tự điền trung vị phân tầng và bật cờ _missing."
+                "5 thông số kiến trúc bỏ trống được suy qua IterativeImputer "
+                "(các biến phụ/GIS lấy theo phân khúc hoặc GPS gần nhất) "
+                "và bật cờ _missing."
             )
 
     if asking_price is None or asking_price <= 0:
@@ -1833,7 +1837,7 @@ def _render_overprice_tab(df):
         st.warning(res["meta"]["pair_warning"])
     if res["meta"]["filled_notes"]:
         st.caption(
-            "Thông số tự điền trung vị/mặc định: "
+            "Thông số tự điền/mặc định: "
             + " • ".join(res["meta"]["filled_notes"])
         )
 
@@ -1902,12 +1906,12 @@ def _render_overprice_tab(df):
         with st.container(border=True):
             st.markdown(
                 "<div style='font-size:15.5px;font-weight:700;"
-                "color:#0F172A;'>Đối chiếu Giá Rao Bán vs Dự Báo Đa Mô "
-                "Hình (tập FS2_55_WithQH)</div>"
+                "color:#0F172A;'>Đối chiếu Giá Rao Bán vs Dự Báo 5 Họ Mô "
+                "Hình (kaggle_final)</div>"
                 "<div style='font-size:12px;color:#64748B;"
                 "margin-top:2px;margin-bottom:4px;'>Vùng xanh lá là "
-                "biên độ hợp lý ±15% • Di chuột xem khoảng tin cậy "
-                "[band_lo – band_hi]</div>",
+                "biên độ hợp lý ±15% • Di chuột xem khoảng tham chiếu "
+                "90% ngoài fold</div>",
                 unsafe_allow_html=True,
             )
             st.plotly_chart(
@@ -1918,24 +1922,27 @@ def _render_overprice_tab(df):
             )
             st.markdown(
                 "<div class='chart-footnote'>"
-                "<span><b>Lựa chọn tập biến:</b> Dùng <code>FS2_55_WithQH"
-                "</code> (24 quận) để tránh bắt buộc nhập 12 biến GPS/"
-                "OSM/OSRM như <code>FS3_67</code> nhưng vẫn giữ R²(log) "
-                "≈ 0,90.</span></div>",
+                "<span><b>Nguồn mô hình chính thức:</b> Nạp 5 mô hình "
+                "<code>kaggle_final/delivery/</code> (refit 1.818 mẫu), "
+                "định tuyến tự động theo mức thông tin nhập (đầy đủ → "
+                "<code>LGBM_Tweedie FS4</code>, Test MAE = 5,94 tỷ, "
+                "R² log = 0,9189).</span></div>",
                 unsafe_allow_html=True,
             )
 
-        with st.expander("Bảng đối chiếu 4 mô hình & khoảng sai số"):
+        with st.expander("Bảng đối chiếu 5 mô hình & khoảng sai số 90%"):
             comp_rows = [
                 {
                     "Mô hình": m_name,
+                    "Bộ biến": info["feature_set"],
                     "Nhóm": info["group"],
                     "Dự đoán (tỷ)": round(info["pred_ty"], 2),
-                    "Khoảng ±1 RMSE (tỷ)": (
+                    "Khoảng 90% OOF (tỷ)": (
                         f"{format_vn_number(info['band_lo'], 1)} – "
                         f"{format_vn_number(info['band_hi'], 1)}"
                     ),
                     "Test R² (log)": round(info["test_r2_log"], 4),
+                    "Test R² (tỷ)": round(info["test_r2_raw"], 4),
                     "CV5 R² (log)": round(info["cv_r2_log"], 4),
                     "Test MAE (tỷ)": round(info["test_mae_raw"], 2),
                 }
