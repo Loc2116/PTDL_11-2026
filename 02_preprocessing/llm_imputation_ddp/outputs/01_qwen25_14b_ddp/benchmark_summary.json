@@ -1,0 +1,112 @@
+{
+  "run_tag": "qwen25_14b_4bit_ddp",
+  "requested_model": "Qwen/Qwen2.5-14B-Instruct",
+  "active_model": "Qwen/Qwen2.5-14B-Instruct",
+  "engine": "transformers_4bit_nf4_ddp2",
+  "world_size": 2,
+  "total_wall_sec": 3356.96,
+  "train": {
+    "total_rows": 1454,
+    "rows_processed_new": 512,
+    "json_valid_count": 511,
+    "json_valid_rate": 0.998,
+    "wall_sec": 1448.88,
+    "rows_per_sec": 0.35,
+    "columns": {
+      "Mặt tiền": {
+        "filled": 194,
+        "before_na": 517,
+        "after_na": 323,
+        "fill_rate_pct": 37.52
+      },
+      "Đường vào": {
+        "filled": 87,
+        "before_na": 628,
+        "after_na": 541,
+        "fill_rate_pct": 13.85
+      },
+      "Số phòng ngủ": {
+        "filled": 14,
+        "before_na": 401,
+        "after_na": 387,
+        "fill_rate_pct": 3.49
+      },
+      "Số phòng tắm, vệ sinh": {
+        "filled": 6,
+        "before_na": 455,
+        "after_na": 449,
+        "fill_rate_pct": 1.32
+      },
+      "Số tầng": {
+        "filled": 43,
+        "before_na": 220,
+        "after_na": 177,
+        "fill_rate_pct": 19.55
+      },
+      "Pháp lý": {
+        "filled": 8,
+        "before_na": 164,
+        "after_na": 156,
+        "fill_rate_pct": 4.88
+      },
+      "Nội thất": {
+        "filled": 40,
+        "before_na": 679,
+        "after_na": 639,
+        "fill_rate_pct": 5.89
+      }
+    }
+  },
+  "test": {
+    "total_rows": 364,
+    "rows_processed_new": 258,
+    "json_valid_count": 211,
+    "json_valid_rate": 0.8178,
+    "wall_sec": 1646.51,
+    "rows_per_sec": 0.16,
+    "columns": {
+      "Mặt tiền": {
+        "filled": 83,
+        "before_na": 124,
+        "after_na": 41,
+        "fill_rate_pct": 66.94
+      },
+      "Đường vào": {
+        "filled": 42,
+        "before_na": 157,
+        "after_na": 115,
+        "fill_rate_pct": 26.75
+      },
+      "Số phòng ngủ": {
+        "filled": 5,
+        "before_na": 102,
+        "after_na": 97,
+        "fill_rate_pct": 4.9
+      },
+      "Số phòng tắm, vệ sinh": {
+        "filled": 6,
+        "before_na": 116,
+        "after_na": 110,
+        "fill_rate_pct": 5.17
+      },
+      "Số tầng": {
+        "filled": 18,
+        "before_na": 60,
+        "after_na": 42,
+        "fill_rate_pct": 30.0
+      },
+      "Pháp lý": {
+        "filled": 8,
+        "before_na": 50,
+        "after_na": 42,
+        "fill_rate_pct": 16.0
+      },
+      "Nội thất": {
+        "filled": 29,
+        "before_na": 186,
+        "after_na": 157,
+        "fill_rate_pct": 15.59
+      }
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{"row_idx": 1, "extracted": {"Mặt tiền": "12 m", "Đường vào": null, "Số phòng ngủ": "40 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 4, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 6, "extracted": {"Đường vào": "5,3 m", "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 9, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 11, "extracted": {"Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 13, "extracted": {"Mặt tiền": "4,1 m", "Đường vào": "9,4 m"}}
+{"row_idx": 18, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 20, "extracted": {"Đường vào": "5,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 24, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 28, "extracted": {"Mặt tiền": "20 m", "Đường vào": null}}
+{"row_idx": 30, "extracted": {"Mặt tiền": "5,3 m", "Đường vào": null, "Số phòng ngủ": "5 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng"}}
+{"row_idx": 35, "extracted": {"Mặt tiền": "9,25 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 37, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 40, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "12 m", "Số phòng tắm, vệ sinh": "4 phòng"}}
+{"row_idx": 44, "extracted": {"Đường vào": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 46, "extracted": {"Mặt tiền": "23 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 48, "extracted": {"Mặt tiền": "6,3 m"}}
+{"row_idx": 51, "extracted": {"Mặt tiền": "4 m", "Đường vào": "8 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "5 tầng", "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 53, "extracted": {"Nội thất": null}}
+{"row_idx": 55, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 57, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": null}}
+{"row_idx": 59, "extracted": {"Mặt tiền": "10 m", "Đường vào": "22 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "7 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 61, "extracted": {"Đường vào": "10 m", "Số tầng": "2 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 63, "extracted": {"Mặt tiền": "4 m"}}
+{"row_idx": 66, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 68, "extracted": {"Mặt tiền": "4 m"}}
+{"row_idx": 72, "extracted": {"Mặt tiền": "4,1 m", "Đường vào": "20 m"}}
+{"row_idx": 76, "extracted": {"Đường vào": "53 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 79, "extracted": {"Mặt tiền": null, "Đường vào": "26 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 82, "extracted": {"Đường vào": "53 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 84, "extracted": {"Mặt tiền": "4,6 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 87, "extracted": {"Mặt tiền": "4,2 m", "Đường vào": "2 m"}}
+{"row_idx": 92, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 94, "extracted": {"Đường vào": null, "Nội thất": null}}
+{"row_idx": 96, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 100, "extracted": {"Mặt tiền": "3,6 m"}}
+{"row_idx": 102, "extracted": {"Đường vào": "7,6 m"}}
+{"row_idx": 106, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 109, "extracted": {"Mặt tiền": "8 m", "Đường vào": "8,24 m"}}
+{"row_idx": 111, "extracted": {"Đường vào": "10 m"}}
+{"row_idx": 114, "extracted": {"Mặt tiền": "20 m", "Đường vào": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 116, "extracted": {"Đường vào": null}}
+{"row_idx": 118, "extracted": {"Mặt tiền": "8,59 m", "Đường vào": "8,59 m", "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 121, "extracted": {"Mặt tiền": "4 m", "Đường vào": "40 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 123, "extracted": {"Mặt tiền": "12,5 m", "Đường vào": "12,5 m", "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 125, "extracted": {"Mặt tiền": "4 m", "Đường vào": "6 m"}}
+{"row_idx": 129, "extracted": {"Đường vào": "20 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 133, "extracted": {"Mặt tiền": "24 m", "Đường vào": "53 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 136, "extracted": {"Đường vào": "4 m", "Số phòng ngủ": "3 phòng", "Số phòng tắm, vệ sinh": "2 phòng", "Pháp lý": "Sổ đỏ/ Sổ hồng"}}
+{"row_idx": 140, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 142, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 144, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 146, "extracted": {"Đường vào": "10 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 148, "extracted": {"Đường vào": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 150, "extracted": {"Mặt tiền": "17 m", "Đường vào": "33,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng"}}
+{"row_idx": 153, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 155, "extracted": {"Nội thất": null}}
+{"row_idx": 157, "extracted": {"Mặt tiền": "7 m", "Đường vào": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "1 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 160, "extracted": {"Mặt tiền": "8,4 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 169, "extracted": {"Mặt tiền": "19 m", "Đường vào": "60 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 171, "extracted": {"Mặt tiền": null, "Đường vào": null}}
+{"row_idx": 173, "extracted": {"Mặt tiền": "5,5 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 175, "extracted": {"Mặt tiền": "4 m", "Đường vào": "12 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 177, "extracted": {"Mặt tiền": "6 m", "Đường vào": null, "Số phòng ngủ": "7 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "1 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 179, "extracted": {"Mặt tiền": "12,32 m"}}
+{"row_idx": 181, "extracted": {"Mặt tiền": "7 m"}}
+{"row_idx": 185, "extracted": {"Mặt tiền": "6,5 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "5 tầng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 188, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 190, "extracted": {"Số phòng ngủ": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 193, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 195, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 199, "extracted": {"Đường vào": "10,75 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 201, "extracted": {"Mặt tiền": "4 m", "Đường vào": "6,5 m", "Số phòng ngủ": "4 phòng", "Số phòng tắm, vệ sinh": "3 phòng", "Nội thất": "Không nội thất"}}
+{"row_idx": 205, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "20 m"}}
+{"row_idx": 212, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 214, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 218, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 224, "extracted": {"Mặt tiền": "20 m", "Số phòng tắm, vệ sinh": "5 phòng", "Số tầng": "3 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 229, "extracted": {"Mặt tiền": "11 m", "Đường vào": "30 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 232, "extracted": {"Số tầng": "2 tầng"}}
+{"row_idx": 235, "extracted": {"Mặt tiền": "27 m", "Đường vào": "3 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 237, "extracted": {"Mặt tiền": "19 m", "Đường vào": "22,58 m", "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 239, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 241, "extracted": {"Mặt tiền": "5 m", "Đường vào": "6,7 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 244, "extracted": {"Mặt tiền": "15 m", "Đường vào": "24 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 247, "extracted": {"Mặt tiền": "6,8 m", "Đường vào": "16,5 m"}}
+{"row_idx": 250, "extracted": {"Đường vào": "7 m"}}
+{"row_idx": 255, "extracted": {"Mặt tiền": "5,5 m", "Đường vào": "6,11 m"}}
+{"row_idx": 259, "extracted": {"Đường vào": "18 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 263, "extracted": {"Pháp lý": null, "Nội thất": null}}
+{"row_idx": 268, "extracted": {"Mặt tiền": "13,5 m", "Đường vào": "13 m"}}
+{"row_idx": 270, "extracted": {"Đường vào": "6 m"}}
+{"row_idx": 273, "extracted": {"Mặt tiền": "6 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 275, "extracted": {"Mặt tiền": "5,5 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 278, "extracted": {"Đường vào": "7,4 m", "Nội thất": null}}
+{"row_idx": 280, "extracted": {"Đường vào": "6,7 m", "Số tầng": "7 tầng", "Pháp lý": null, "Nội thất": null}}
+{"row_idx": 282, "extracted": {"Đường vào": "5 m"}}
+{"row_idx": 285, "extracted": {"Mặt tiền": "3 m", "Đường vào": "4 m", "Số phòng ngủ": "3 phòng", "Số phòng tắm, vệ sinh": "3 phòng", "Số tầng": "3 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 287, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 290, "extracted": {"Mặt tiền": "7,2 m", "Đường vào": "7 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 294, "extracted": {"Mặt tiền": "21 m", "Đường vào": "32 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 298, "extracted": {"Nội thất": null}}
+{"row_idx": 301, "extracted": {"Đường vào": "16 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 304, "extracted": {"Mặt tiền": "5,2 m", "Đường vào": "12 m"}}
+{"row_idx": 307, "extracted": {"Mặt tiền": "4,4 m", "Số tầng": null}}
+{"row_idx": 312, "extracted": {"Mặt tiền": "4 m", "Đường vào": "12 m", "Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 314, "extracted": {"Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 317, "extracted": {"Mặt tiền": "11 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 320, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 323, "extracted": {"Mặt tiền": "4 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 329, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Cơ bản"}}
+{"row_idx": 334, "extracted": {"Mặt tiền": "10 m", "Đường vào": "24 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "6 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 337, "extracted": {"Mặt tiền": "7 m"}}
+{"row_idx": 339, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 343, "extracted": {"Mặt tiền": "4 m", "Đường vào": "2 m", "Số tầng": "2 tầng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 345, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 347, "extracted": {"Mặt tiền": "6 m", "Đường vào": "23 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 349, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 351, "extracted": {"Mặt tiền": null}}
+{"row_idx": 353, "extracted": {"Mặt tiền": "4,4 m", "Đường vào": "11,5 m", "Số tầng": "2 tầng", "Nội thất": "Cơ bản"}}
+{"row_idx": 355, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 357, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 359, "extracted": {"Mặt tiền": "7 m", "Đường vào": "35 m"}}
+{"row_idx": 361, "extracted": {"Mặt tiền": "5 m", "Đường vào": "6,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Nội thất": "Cơ bản"}}
+{"row_idx": 363, "extracted": {"Đường vào": "11,7 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 365, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 367, "extracted": {"Mặt tiền": "14 m", "Đường vào": "20 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 370, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 372, "extracted": {"Đường vào": "15 m"}}
+{"row_idx": 374, "extracted": {"Mặt tiền": "11 m", "Đường vào": "20 m", "Số phòng ngủ": null}}
+{"row_idx": 376, "extracted": {"Đường vào": "6,9 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 379, "extracted": {"Mặt tiền": "4 m", "Đường vào": "12 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 383, "extracted": {"Mặt tiền": "7,6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "5 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 385, "extracted": {"Đường vào": "16 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 388, "extracted": {"Mặt tiền": "8 m", "Đường vào": null, "Số phòng ngủ": "5 phòng", "Số phòng tắm, vệ sinh": "5 phòng", "Số tầng": "2 tầng"}}
+{"row_idx": 392, "extracted": {"Mặt tiền": "5 m", "Đường vào": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 394, "extracted": {"Mặt tiền": "64 m", "Đường vào": "57 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 396, "extracted": {"Mặt tiền": "3,9 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "5 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 400, "extracted": {"Mặt tiền": "4 m", "Đường vào": "4 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 402, "extracted": {"Mặt tiền": "10 m", "Đường vào": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "7 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 405, "extracted": {"Đường vào": "15 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 407, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 410, "extracted": {"Mặt tiền": "100 m", "Đường vào": "25 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 412, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 417, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 419, "extracted": {"Mặt tiền": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 421, "extracted": {"Đường vào": "8 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 423, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 425, "extracted": {"Mặt tiền": null, "Đường vào": null}}
+{"row_idx": 429, "extracted": {"Đường vào": "62 m"}}
+{"row_idx": 431, "extracted": {"Số tầng": null}}
+{"row_idx": 434, "extracted": {"Mặt tiền": "6 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 436, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 439, "extracted": {"Đường vào": "27 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 442, "extracted": {"Mặt tiền": "4 m", "Đường vào": "42 m", "Số phòng ngủ": "4 phòng", "Số phòng tắm, vệ sinh": "5 phòng", "Số tầng": "4 tầng"}}
+{"row_idx": 445, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 447, "extracted": {"Đường vào": "4,1 m", "Số phòng ngủ": "2 phòng", "Số phòng tắm, vệ sinh": "1 phòng", "Số tầng": "1 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 452, "extracted": {"Mặt tiền": "4 m", "Đường vào": "100 m"}}
+{"row_idx": 455, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 457, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 459, "extracted": {"Mặt tiền": "4 m", "Đường vào": "2,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 463, "extracted": {"Mặt tiền": "16 m", "Đường vào": "19 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 466, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 470, "extracted": {"Đường vào": "6,2 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 472, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 474, "extracted": {"Mặt tiền": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 480, "extracted": {"Mặt tiền": "24 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 482, "extracted": {"Mặt tiền": "7 m"}}
+{"row_idx": 484, "extracted": {"Mặt tiền": "8 m", "Đường vào": "22 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 487, "extracted": {"Đường vào": "5,3 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 490, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 492, "extracted": {"Số tầng": "4 tầng", "Nội thất": null}}
+{"row_idx": 495, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 497, "extracted": {"Đường vào": "20 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 502, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 507, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 510, "extracted": {"Mặt tiền": "5 m", "Đường vào": "8 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 512, "extracted": {"Đường vào": "17,6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Cơ bản"}}
+{"row_idx": 515, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 517, "extracted": {"Mặt tiền": "4,2 m", "Đường vào": "6,9 m"}}
+{"row_idx": 519, "extracted": {"Mặt tiền": "4 m", "Đường vào": "6,7 m", "Nội thất": "Cơ bản"}}
+{"row_idx": 521, "extracted": {"Mặt tiền": "4,6 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 523, "extracted": {"Mặt tiền": "5 m", "Đường vào": "6 m", "Số tầng": "3 tầng"}}
+{"row_idx": 525, "extracted": {"Đường vào": "20 m", "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 528, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 530, "extracted": {"Mặt tiền": "4,05 m", "Đường vào": null}}
+{"row_idx": 536, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 539, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 541, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 543, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 546, "extracted": {"Đường vào": "10 m", "Số tầng": "1 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 548, "extracted": {"Mặt tiền": "8,2 m", "Đường vào": "3 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 551, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 554, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 556, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Pháp lý": "Hợp đồng mua bán", "Nội thất": "Không nội thất"}}
+{"row_idx": 558, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "8 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 560, "extracted": {"Mặt tiền": "5 m", "Đường vào": "15 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng"}}
+{"row_idx": 562, "extracted": {"Đường vào": "20 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 564, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 567, "extracted": {"Số phòng tắm, vệ sinh": null}}
+{"row_idx": 570, "extracted": {"Đường vào": "21 m", "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 576, "extracted": {"Mặt tiền": "10,5 m", "Đường vào": "10,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 579, "extracted": {"Đường vào": "4 m", "Nội thất": null}}
+{"row_idx": 583, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 585, "extracted": {"Mặt tiền": "5 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "6 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 588, "extracted": {"Mặt tiền": "6 m", "Đường vào": "18 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 590, "extracted": {"Mặt tiền": "4,8 m", "Đường vào": "3,5 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 593, "extracted": {"Đường vào": "6,8 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 596, "extracted": {"Mặt tiền": "5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 598, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 600, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 603, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 609, "extracted": {"Mặt tiền": "16,5 m", "Đường vào": "2 m"}}
+{"row_idx": 611, "extracted": {"Mặt tiền": "3,6 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 613, "extracted": {"Đường vào": "6 m", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 616, "extracted": {"Số phòng ngủ": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 618, "extracted": {"Đường vào": "80 m"}}
+{"row_idx": 621, "extracted": {"Đường vào": "8,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 625, "extracted": {"Mặt tiền": "4 m", "Đường vào": "60 m", "Số phòng ngủ": "1 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 628, "extracted": {"Đường vào": "40 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 631, "extracted": {"Đường vào": "100 m", "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 633, "extracted": {"Đường vào": "11,5 m", "Số phòng tắm, vệ sinh": null, "Nội thất": "Cơ bản"}}
+{"row_idx": 635, "extracted": {"Số phòng ngủ": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 639, "extracted": {"Mặt tiền": "17 m", "Đường vào": "3,5 m", "Số phòng tắm, vệ sinh": "5 phòng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 641, "extracted": {"Mặt tiền": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 643, "extracted": {"Mặt tiền": "4 m", "Đường vào": "13,56 m"}}
+{"row_idx": 645, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "13 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 647, "extracted": {"Mặt tiền": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 649, "extracted": {"Mặt tiền": null}}
+{"row_idx": 651, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 653, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null}}
+{"row_idx": 655, "extracted": {"Mặt tiền": "17 m", "Đường vào": "30 m", "Số phòng ngủ": "6 phòng", "Số phòng tắm, vệ sinh": "2 phòng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 657, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 659, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 662, "extracted": {"Mặt tiền": "23,2 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 664, "extracted": {"Mặt tiền": "10 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 666, "extracted": {"Đường vào": "6,7 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 669, "extracted": {"Số tầng": "2 tầng"}}
+{"row_idx": 672, "extracted": {"Đường vào": "3,5 m", "Số phòng ngủ": "21 phòng", "Số phòng tắm, vệ sinh": "4 phòng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 674, "extracted": {"Đường vào": "10 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 681, "extracted": {"Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng"}}
+{"row_idx": 683, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 685, "extracted": {"Đường vào": "10 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 687, "extracted": {"Mặt tiền": "9 m", "Đường vào": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 691, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 693, "extracted": {"Mặt tiền": "4,3 m", "Đường vào": "8,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 696, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng"}}
+{"row_idx": 698, "extracted": {"Mặt tiền": "5 m", "Đường vào": null}}
+{"row_idx": 701, "extracted": {"Đường vào": "12 m", "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 703, "extracted": {"Mặt tiền": "3,1 m", "Đường vào": "3,1 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 706, "extracted": {"Mặt tiền": "4 m", "Đường vào": "68 m", "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 711, "extracted": {"Mặt tiền": "12,5 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 713, "extracted": {"Mặt tiền": "8,4 m", "Đường vào": "84 m", "Số phòng ngủ": "5 phòng", "Số phòng tắm, vệ sinh": "5 phòng", "Nội thất": "Không nội thất"}}
+{"row_idx": 715, "extracted": {"Đường vào": "12,4 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 717, "extracted": {"Mặt tiền": "5,65 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 719, "extracted": {"Mặt tiền": "7 m", "Đường vào": "63 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 722, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 725, "extracted": {"Mặt tiền": "30 m", "Đường vào": "10 m", "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 727, "extracted": {"Đường vào": "20 m", "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 731, "extracted": {"Mặt tiền": "7 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 733, "extracted": {"Đường vào": "19 m", "Nội thất": null}}
+{"row_idx": 735, "extracted": {"Mặt tiền": "4 m", "Đường vào": "3 m", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 737, "extracted": {"Mặt tiền": "13,3 m", "Đường vào": "7,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 740, "extracted": {"Mặt tiền": "16 m", "Đường vào": "33 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 743, "extracted": {"Mặt tiền": "5 m", "Đường vào": "20 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 746, "extracted": {"Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 750, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 753, "extracted": {"Mặt tiền": "7,25 m", "Đường vào": "23 m", "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 755, "extracted": {"Đường vào": "16,5 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 757, "extracted": {"Mặt tiền": "11,6 m", "Đường vào": "23,6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 759, "extracted": {"Mặt tiền": "18 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 761, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 765, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "10 m", "Số phòng ngủ": "4 phòng", "Số phòng tắm, vệ sinh": "5 phòng", "Số tầng": "5 tầng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 768, "extracted": {"Đường vào": null}}
+{"row_idx": 773, "extracted": {"Mặt tiền": "7,5 m", "Đường vào": "5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "1 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 777, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "6 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 779, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 783, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 785, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 791, "extracted": {"Mặt tiền": "4 m", "Đường vào": "6 m"}}
+{"row_idx": 793, "extracted": {"Mặt tiền": "6,3 m", "Đường vào": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng"}}
+{"row_idx": 795, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 798, "extracted": {"Mặt tiền": "4,2 m"}}
+{"row_idx": 800, "extracted": {"Mặt tiền": "17 m"}}
+{"row_idx": 805, "extracted": {"Đường vào": "6 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 807, "extracted": {"Mặt tiền": "7 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null}}
+{"row_idx": 811, "extracted": {"Mặt tiền": "4 m", "Đường vào": "16 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "5 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 815, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 817, "extracted": {"Mặt tiền": "4,6 m", "Đường vào": "3 m", "Số tầng": "2 tầng", "Nội thất": "Cơ bản"}}
+{"row_idx": 820, "extracted": {"Đường vào": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 824, "extracted": {"Đường vào": "5 m"}}
+{"row_idx": 826, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 831, "extracted": {"Đường vào": "5 m", "Số phòng ngủ": "3 phòng", "Số phòng tắm, vệ sinh": "2 phòng"}}
+{"row_idx": 833, "extracted": {"Mặt tiền": "4,55 m", "Đường vào": null}}
+{"row_idx": 835, "extracted": {"Số phòng ngủ": null}}
+{"row_idx": 838, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 840, "extracted": {"Mặt tiền": "5 m"}}
+{"row_idx": 842, "extracted": {"Pháp lý": null, "Nội thất": null}}
+{"row_idx": 844, "extracted": {"Mặt tiền": "6 m", "Đường vào": null, "Số phòng ngủ": "4 phòng", "Số phòng tắm, vệ sinh": "4 phòng", "Số tầng": "4 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 849, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 852, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 856, "extracted": {"Đường vào": "34 m", "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 859, "extracted": {"Mặt tiền": "7,4 m", "Đường vào": "6,2 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 861, "extracted": {"Mặt tiền": "4,1 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 865, "extracted": {"Đường vào": "18 m", "Số tầng": "1 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 869, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 871, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 874, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 876, "extracted": {"Mặt tiền": "4 m", "Đường vào": "2 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 878, "extracted": {"Mặt tiền": "15 m", "Đường vào": "19,4 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 880, "extracted": {"Mặt tiền": "14 m", "Đường vào": "8 m", "Số phòng ngủ": "5 phòng", "Số phòng tắm, vệ sinh": "6 phòng", "Số tầng": "6 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 885, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 888, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 893, "extracted": {"Mặt tiền": "5,15 m", "Đường vào": "21 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 896, "extracted": {"Đường vào": "40 m", "Số phòng ngủ": "75 phòng", "Số phòng tắm, vệ sinh": "4 phòng"}}
+{"row_idx": 898, "extracted": {"Mặt tiền": "10 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 901, "extracted": {"Mặt tiền": "5,5 m", "Đường vào": "5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 906, "extracted": {"Đường vào": null}}
+{"row_idx": 908, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 910, "extracted": {"Mặt tiền": "5,4 m", "Đường vào": "10 m", "Số phòng ngủ": "6 phòng", "Số phòng tắm, vệ sinh": "7 phòng", "Số tầng": "4 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 912, "extracted": {"Mặt tiền": "4 m", "Đường vào": "15 m"}}
+{"row_idx": 915, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 921, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 923, "extracted": {"Mặt tiền": "3,6 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 931, "extracted": {"Đường vào": "8 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 933, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 935, "extracted": {"Mặt tiền": "4 m", "Đường vào": "12 m"}}
+{"row_idx": 939, "extracted": {"Mặt tiền": "5 m", "Đường vào": "6,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": "4 phòng", "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 942, "extracted": {"Mặt tiền": "7,3 m", "Đường vào": "3,5 m", "Số phòng ngủ": "3 phòng", "Số phòng tắm, vệ sinh": "3 phòng", "Số tầng": "2 tầng", "Nội thất": "Cơ bản"}}
+{"row_idx": 945, "extracted": {"Mặt tiền": "14 m", "Đường vào": "6 m"}}
+{"row_idx": 948, "extracted": {"Đường vào": "6,6 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 951, "extracted": {"Đường vào": "52,5 m"}}
+{"row_idx": 955, "extracted": {"Mặt tiền": "4,8 m", "Đường vào": null, "Nội thất": "Cơ bản"}}
+{"row_idx": 957, "extracted": {"Mặt tiền": "7,5 m", "Đường vào": "6,7 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 962, "extracted": {"Đường vào": "19 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 964, "extracted": {"Mặt tiền": "4,2 m", "Đường vào": "10 m", "Nội thất": "Cơ bản"}}
+{"row_idx": 967, "extracted": {"Mặt tiền": "7,5 m", "Đường vào": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 970, "extracted": {"Đường vào": "20 m"}}
+{"row_idx": 973, "extracted": {"Mặt tiền": "2 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 975, "extracted": {"Mặt tiền": "4,2 m", "Đường vào": "70 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 979, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 982, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 984, "extracted": {"Mặt tiền": "4 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 987, "extracted": {"Mặt tiền": "3,1 m", "Đường vào": null, "Số phòng ngủ": "2 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 991, "extracted": {"Mặt tiền": "6,95 m", "Đường vào": "21,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 993, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 997, "extracted": {"Mặt tiền": "3,5 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 999, "extracted": {"Mặt tiền": "4,4 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1001, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1005, "extracted": {"Đường vào": null}}
+{"row_idx": 1007, "extracted": {"Đường vào": "6 m"}}
+{"row_idx": 1010, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1015, "extracted": {"Đường vào": "6,7 m", "Số phòng ngủ": "63 phòng", "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1022, "extracted": {"Đường vào": "5 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1024, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "6 m", "Số phòng tắm, vệ sinh": "4 phòng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1027, "extracted": {"Mặt tiền": "8,4 m", "Đường vào": "15,5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1030, "extracted": {"Mặt tiền": "6 m"}}
+{"row_idx": 1032, "extracted": {"Mặt tiền": null}}
+{"row_idx": 1035, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 1039, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1042, "extracted": {"Đường vào": "68 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1044, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1049, "extracted": {"Mặt tiền": "18,5 m", "Số phòng ngủ": null}}
+{"row_idx": 1052, "extracted": {"Đường vào": "13 m"}}
+{"row_idx": 1057, "extracted": {"Đường vào": "19 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1061, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1063, "extracted": {"Mặt tiền": "5 m", "Đường vào": "108 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1065, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "12 m", "Số phòng ngủ": "4 phòng", "Số phòng tắm, vệ sinh": "4 phòng", "Nội thất": "Cơ bản"}}
+{"row_idx": 1067, "extracted": {"Mặt tiền": "4,8 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1070, "extracted": {"Đường vào": "7 m"}}
+{"row_idx": 1073, "extracted": {"Mặt tiền": "8 m"}}
+{"row_idx": 1075, "extracted": {"Mặt tiền": "4,1 m", "Đường vào": "8 m", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1077, "extracted": {"Mặt tiền": "25 m", "Đường vào": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1080, "extracted": {"Mặt tiền": "7,1 m", "Đường vào": "7 m", "Số phòng ngủ": "4 phòng", "Số phòng tắm, vệ sinh": "5 phòng", "Số tầng": "4 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1082, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 1084, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "10 m", "Số tầng": "2 tầng"}}
+{"row_idx": 1088, "extracted": {"Mặt tiền": "11,3 m", "Đường vào": null}}
+{"row_idx": 1092, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1094, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1096, "extracted": {"Mặt tiền": "20 m", "Đường vào": "4,5 m"}}
+{"row_idx": 1099, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1101, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1104, "extracted": {"Số phòng ngủ": "7 phòng", "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1106, "extracted": {"Đường vào": "10,3 m", "Nội thất": null}}
+{"row_idx": 1108, "extracted": {"Đường vào": "6,2 m", "Nội thất": null}}
+{"row_idx": 1110, "extracted": {"Đường vào": "68 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1112, "extracted": {"Mặt tiền": "8 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1115, "extracted": {"Mặt tiền": "4 m"}}
+{"row_idx": 1118, "extracted": {"Mặt tiền": "4 m", "Đường vào": "30 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1120, "extracted": {"Mặt tiền": "4 m", "Đường vào": "4 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1122, "extracted": {"Đường vào": null}}
+{"row_idx": 1130, "extracted": {"Mặt tiền": "4 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1133, "extracted": {"Nội thất": null}}
+{"row_idx": 1136, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1139, "extracted": {"Mặt tiền": "20 m", "Đường vào": "27 m"}}
+{"row_idx": 1142, "extracted": {"Mặt tiền": "9 m", "Số tầng": "3 tầng"}}
+{"row_idx": 1146, "extracted": {"Mặt tiền": "5,2 m", "Đường vào": "11 m", "Số phòng ngủ": "4 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "2 tầng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1149, "extracted": {"Mặt tiền": "4,6 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1154, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng"}}
+{"row_idx": 1156, "extracted": {"Mặt tiền": "35 m", "Đường vào": "35 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1163, "extracted": {"Mặt tiền": "7 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1166, "extracted": {"Mặt tiền": "6,1 m", "Đường vào": null}}
+{"row_idx": 1169, "extracted": {"Mặt tiền": "2 m", "Đường vào": "65 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1172, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1175, "extracted": {"Mặt tiền": "5,4 m", "Đường vào": "6,5 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1177, "extracted": {"Mặt tiền": "12 m", "Đường vào": "4 m", "Số tầng": "4 tầng", "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1183, "extracted": {"Mặt tiền": "9,3 m", "Đường vào": null, "Số phòng ngủ": "5 phòng", "Số phòng tắm, vệ sinh": "4 phòng", "Số tầng": "4 tầng", "Nội thất": "Cơ bản"}}
+{"row_idx": 1185, "extracted": {"Mặt tiền": "4,17 m", "Đường vào": "7 m"}}
+{"row_idx": 1188, "extracted": {"Đường vào": "6,7 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1190, "extracted": {"Mặt tiền": "25 m"}}
+{"row_idx": 1194, "extracted": {"Mặt tiền": "5,8 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1197, "extracted": {"Mặt tiền": "5,65 m", "Đường vào": null, "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1199, "extracted": {"Mặt tiền": "4,25 m", "Đường vào": "5 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1203, "extracted": {"Mặt tiền": "20 m", "Đường vào": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1205, "extracted": {"Mặt tiền": "8 m"}}
+{"row_idx": 1207, "extracted": {"Mặt tiền": "4 m", "Đường vào": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1210, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 1212, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": "6 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1215, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1218, "extracted": {"Mặt tiền": null}}
+{"row_idx": 1220, "extracted": {"Mặt tiền": "15 m", "Đường vào": "7,5 m"}}
+{"row_idx": 1223, "extracted": {"Đường vào": "5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1225, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1227, "extracted": {"Mặt tiền": "8 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "7 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1229, "extracted": {"Mặt tiền": "6,9 m", "Đường vào": "12 m"}}
+{"row_idx": 1232, "extracted": {"Mặt tiền": "8,2 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1234, "extracted": {"Mặt tiền": "5,2 m", "Đường vào": "17,4 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1240, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1242, "extracted": {"Đường vào": "13,95 m"}}
+{"row_idx": 1245, "extracted": {"Mặt tiền": "4 m", "Đường vào": "5,6 m"}}
+{"row_idx": 1247, "extracted": {"Mặt tiền": "16 m", "Đường vào": null, "Số phòng ngủ": "6 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "5 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1250, "extracted": {"Mặt tiền": "8 m", "Đường vào": "25 m"}}
+{"row_idx": 1257, "extracted": {"Mặt tiền": "7,2 m"}}
+{"row_idx": 1260, "extracted": {"Mặt tiền": "10 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1265, "extracted": {"Đường vào": "6,2 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1267, "extracted": {"Số phòng ngủ": "7 phòng", "Số phòng tắm, vệ sinh": "7 phòng"}}
+{"row_idx": 1271, "extracted": {"Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1273, "extracted": {"Đường vào": "30 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "12 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1276, "extracted": {"Đường vào": "5 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1278, "extracted": {"Mặt tiền": "5,5 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1281, "extracted": {"Nội thất": null}}
+{"row_idx": 1284, "extracted": {"Mặt tiền": "32,2 m", "Đường vào": "50 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1287, "extracted": {"Mặt tiền": "5 m", "Đường vào": null}}
+{"row_idx": 1289, "extracted": {"Pháp lý": null, "Nội thất": null}}
+{"row_idx": 1291, "extracted": {"Nội thất": null}}
+{"row_idx": 1294, "extracted": {"Mặt tiền": "4,6 m"}}
+{"row_idx": 1298, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1301, "extracted": {"Mặt tiền": "27 m", "Đường vào": "67 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1303, "extracted": {"Đường vào": "6,4 m"}}
+{"row_idx": 1305, "extracted": {"Nội thất": "Cơ bản"}}
+{"row_idx": 1311, "extracted": {"Mặt tiền": "9 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "5 tầng"}}
+{"row_idx": 1317, "extracted": {"Mặt tiền": "5 m", "Đường vào": null, "Nội thất": "Cơ bản"}}
+{"row_idx": 1321, "extracted": {"Đường vào": "7 m", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1323, "extracted": {"Đường vào": "8 m"}}
+{"row_idx": 1325, "extracted": {"Đường vào": "5 m", "Pháp lý": "Sổ đỏ/ Sổ hồng"}}
+{"row_idx": 1328, "extracted": {"Mặt tiền": "8 m", "Đường vào": "10 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "4 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1331, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1337, "extracted": {"Đường vào": "25 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1339, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1343, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 1345, "extracted": {"Đường vào": "8 m", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1347, "extracted": {"Mặt tiền": "7 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1349, "extracted": {"Số tầng": null}}
+{"row_idx": 1351, "extracted": {"Đường vào": "20 m"}}
+{"row_idx": 1356, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1358, "extracted": {"Mặt tiền": "22 m", "Đường vào": "13 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1360, "extracted": {"Mặt tiền": "7 m", "Đường vào": "10 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1362, "extracted": {"Mặt tiền": "4,2 m", "Đường vào": "3 m", "Số phòng tắm, vệ sinh": "2 phòng"}}
+{"row_idx": 1364, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1366, "extracted": {"Mặt tiền": null, "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng"}}
+{"row_idx": 1368, "extracted": {"Đường vào": "3,5 m", "Số tầng": "1 tầng", "Pháp lý": null, "Nội thất": null}}
+{"row_idx": 1371, "extracted": {"Mặt tiền": "9 m", "Đường vào": null, "Số phòng ngủ": "3 phòng", "Số phòng tắm, vệ sinh": "2 phòng", "Số tầng": "2 tầng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1373, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1377, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1380, "extracted": {"Mặt tiền": "4,2 m"}}
+{"row_idx": 1382, "extracted": {"Mặt tiền": "5,1 m", "Đường vào": "13,7 m", "Số phòng ngủ": "2 phòng", "Số phòng tắm, vệ sinh": "2 phòng", "Số tầng": "2 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1385, "extracted": {"Mặt tiền": "12 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "6 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1387, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1389, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1394, "extracted": {"Mặt tiền": "4 m", "Đường vào": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1398, "extracted": {"Đường vào": "9 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1401, "extracted": {"Đường vào": "10 m", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1404, "extracted": {"Đường vào": "18,5 m"}}
+{"row_idx": 1406, "extracted": {"Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": null}}
+{"row_idx": 1409, "extracted": {"Mặt tiền": "4,8 m", "Đường vào": "4 m", "Nội thất": "Không nội thất"}}
+{"row_idx": 1411, "extracted": {"Nội thất": "Đầy đủ"}}
+{"row_idx": 1414, "extracted": {"Số phòng tắm, vệ sinh": "4 phòng"}}
+{"row_idx": 1417, "extracted": {"Mặt tiền": "4,8 m", "Đường vào": "5 m", "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Pháp lý": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1419, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1421, "extracted": {"Nội thất": "Không nội thất"}}
+{"row_idx": 1423, "extracted": {"Mặt tiền": "40 m", "Đường vào": null, "Nội thất": "Đầy đủ"}}
+{"row_idx": 1425, "extracted": {"Nội thất": null}}
+{"row_idx": 1428, "extracted": {"Mặt tiền": "10 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1434, "extracted": {"Số tầng": "2 tầng", "Nội thất": "Không nội thất"}}
+{"row_idx": 1437, "extracted": {"Mặt tiền": "8,5 m", "Đường vào": null, "Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1440, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": null, "Số phòng ngủ": "3 phòng", "Số phòng tắm, vệ sinh": "3 phòng", "Số tầng": "3 tầng", "Pháp lý": "Sổ đỏ/ Sổ hồng", "Nội thất": "Cơ bản"}}
+{"row_idx": 1442, "extracted": {"Mặt tiền": "5,1 m", "Số phòng ngủ": "6 phòng", "Số phòng tắm, vệ sinh": null, "Số tầng": "3 tầng", "Nội thất": "Đầy đủ"}}
+{"row_idx": 1444, "extracted": {"Số phòng ngủ": "3 phòng", "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1446, "extracted": {"Số phòng ngủ": null, "Số phòng tắm, vệ sinh": null, "Nội thất": "Không nội thất"}}
+{"row_idx": 1448, "extracted": {"Mặt tiền": "4,5 m", "Đường vào": null, "Số phòng tắm, vệ sinh": null}}
+{"row_idx": 1450, "extracted": {"Pháp lý": null, "Nội thất": null}}

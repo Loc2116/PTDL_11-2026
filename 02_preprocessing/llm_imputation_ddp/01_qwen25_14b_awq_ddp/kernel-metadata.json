@@ -1,0 +1,19 @@
+{
+  "id": "locdovan211/ptdl-11-2026-llm-impute-qwen25-14b-ddp-v2",
+  "title": "PTDL 11-2026 LLM Impute Qwen25 14B DDP v2",
+  "code_file": "ptdl-11-2026-llm-impute-qwen25-14b-awq-ddp.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "locdovan211/ptdl-11-2026-splits"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
