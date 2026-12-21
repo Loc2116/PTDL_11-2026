@@ -34,7 +34,6 @@ PTDL_11-2026/
 │   ├── EDA_imputeQuality.ipynb
 │   ├── eda_stats.py                       # Module thống kê & kiểm định giả thuyết
 │   ├── eda_plots.py                       # Module trực quan hóa EDA
-│   ├── eda_results_summary.md             # [Lịch sử] Tóm tắt EDA v1 cũ (22 quận)
 │   ├── figures/                           # Biểu đồ gốc (impute_quality & EDA v1)
 │   └── figures_24q/                       # Ảnh trích từ EDA_beforeImpute (24 quận)
 ├── 04_modeling/                           # Bước 4: Huấn luyện & đánh giá mô hình
@@ -60,7 +59,6 @@ PTDL_11-2026/
 │       └── overprice_engine.py            # Định giá mô hình & kiểm tra Overprice
 ├── 06_report/                             # Bản thảo các mục báo cáo & biểu đồ xuất A4
 │   ├── generate_report_figures.py
-│   ├── missing_sections_draft.md
 │   └── figures/
 ├── archive/                               # Bản nháp cũ ngoài luồng (LLM imputation, draft preprocessing)
 ├── data/                                  # Dữ liệu xuyên suốt các giai đoạn
