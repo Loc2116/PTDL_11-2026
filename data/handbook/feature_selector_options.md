@@ -151,7 +151,7 @@ Các thực nghiệm dưới đây chạy trên bộ chia cố định [train_pr
 
 ### 5.3. Thử nghiệm `log1p` trên các đặc trưng khác (`Train CV5` & `OOF` — `1.454` mẫu)
 
-Tham khảo gợi ý Log-Log từ [eda_results_summary.md](../../03_eda/eda_results_summary.md), kiểm tra sàng lọc trên Train (`1.454` mẫu) với các biến lệch phải có tương quan trung bình/yếu:
+Tham khảo gợi ý Log-Log từ `eda_results_summary.md` (bản cũ đã gỡ; bản hiện hành tại [EDA_beforeImpute.ipynb](../../03_eda/EDA_beforeImpute.ipynb)), kiểm tra sàng lọc trên Train (`1.454` mẫu) với các biến lệch phải có tương quan trung bình/yếu:
 
 | Đặc trưng ứng viên | `Skew` gốc | `r(raw, log_y)` | `Skew` sau `log1p` | `r(log1p, log_y)` | `Delta r` | Kết quả `CV5` khi cộng thêm trên nền `log1p(dien_tich_m2)` |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
