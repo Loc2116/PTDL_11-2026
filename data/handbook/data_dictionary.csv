@@ -1,0 +1,118 @@
+﻿Tầng dữ liệu,STT,Tên cột,Kiểu dữ liệu,Phạm vi,Số khuyết,Vai trò,Giải thích
+1_raw,1,Link,str,2000 giá trị phân biệt,0,Định danh,URL gốc tin rao trên batdongsan.com.vn
+1_raw,2,Mã tin,float64,2.235e+07 – 4.652e+07,128,Định danh (ID),Mã định danh duy nhất của tin đăng
+1_raw,3,Tiêu đề,str,1868 giá trị phân biệt,128,Văn bản,Tiêu đề tin rao bán bất động sản
+1_raw,4,Địa chỉ,str,1198 giá trị phân biệt,128,Văn bản,Địa chỉ gốc dùng trích quận/phường
+1_raw,5,Khoảng giá,str,517 giá trị phân biệt,128,Chuỗi gốc,Giá rao dạng chuỗi (tỷ/triệu/m²/Thỏa thuận)
+1_raw,6,Diện tích,str,619 giá trị phân biệt,128,Chuỗi gốc,Diện tích đất dạng chuỗi kèm 'm²'
+1_raw,7,Mặt tiền,str,124 giá trị phân biệt,802,Chuỗi gốc,Chiều rộng mặt tiền dạng chuỗi kèm 'm'
+1_raw,8,Đường vào,str,41 giá trị phân biệt,949,Chuỗi gốc,Độ rộng đường/hẻm vào dạng chuỗi kèm 'm'
+1_raw,9,Số phòng ngủ,str,33 giá trị phân biệt,656,Chuỗi gốc,Số phòng ngủ gốc dạng chuỗi
+1_raw,10,"Số phòng tắm, vệ sinh",str,32 giá trị phân biệt,730,Chuỗi gốc,Số phòng tắm/WC gốc dạng chuỗi
+1_raw,11,Số tầng,str,11 giá trị phân biệt,424,Chuỗi gốc,Số tầng công trình gốc dạng chuỗi
+1_raw,12,Hướng nhà,str,8 giá trị phân biệt,1582,Bỏ (>=79% trống),Hướng nhà gốc (bỏ do thiếu quá cao)
+1_raw,13,Hướng ban công,str,8 giá trị phân biệt,1763,Bỏ (>=88% trống),Hướng ban công gốc (bỏ do thiếu quá cao)
+1_raw,14,Pháp lý,str,44 giá trị phân biệt,359,Chuỗi gốc,Mô tả pháp lý gốc (chưa gom nhóm)
+1_raw,15,Nội thất,str,74 giá trị phân biệt,1023,Chuỗi gốc,Mô tả nội thất gốc (chưa gom nhóm)
+1_raw,16,Ngày đăng,str,33 giá trị phân biệt,128,Thời gian gốc,Ngày đăng dạng chuỗi dd/mm/YYYY
+1_raw,17,Ngày hết hạn,str,35 giá trị phân biệt,128,Thời gian gốc,Ngày hết hạn dạng chuỗi dd/mm/YYYY
+1_raw,18,Loại tin,str,"Tin VIP Bạc, Tin VIP Kim Cương, Tin VIP Vàng, Tin thường",128,Chuỗi gốc,Hạng tin (Thường / VIP Bạc / Vàng / KC)
+1_raw,19,Latitude,float64,10.39 – 21.03,128,Tọa độ GPS,Vĩ độ WGS84 của bất động sản
+1_raw,20,Longitude,float64,105.9 – 107.1,128,Tọa độ GPS,Kinh độ WGS84 của bất động sản
+1_raw,21,Mô tả,str,1869 giá trị phân biệt,128,Văn bản,Nội dung mô tả chi tiết tin đăng
+2_clean (notImpute & imputed),1,Link,str,1839 giá trị phân biệt,0,Định danh,URL gốc trên batdongsan.com.vn (trích loai_bds)
+2_clean (notImpute & imputed),2,Mã tin,int64,22349575 – 46520151,0,Định danh (ID),Mã tin duy nhất sau lọc lỗi & trùng
+2_clean (notImpute & imputed),3,Tiêu đề,str,1838 giá trị phân biệt,0,Văn bản,Tiêu đề tin rao (dùng regex khôi phục)
+2_clean (notImpute & imputed),4,Địa chỉ,str,1188 giá trị phân biệt,0,Văn bản,Địa chỉ gốc đối chiếu quận/phường
+2_clean (notImpute & imputed),5,Khoảng giá,str,516 giá trị phân biệt,0,Gốc (thay thế),Chuỗi giá gốc; đã đổi sang gia_ty
+2_clean (notImpute & imputed),6,Diện tích,str,610 giá trị phân biệt,0,Gốc (thay thế),Chuỗi DT gốc; tách sang dien_tich_m2
+2_clean (notImpute & imputed),7,Mặt tiền,str,123 giá trị phân biệt,653,Gốc (thay thế),Chuỗi mặt tiền gốc; tách sang mat_tien_m
+2_clean (notImpute & imputed),8,Đường vào,str,41 giá trị phân biệt,798,Gốc (thay thế),Chuỗi đường vào gốc; tách sang duong_vao_m
+2_clean (notImpute & imputed),9,Số phòng ngủ,str,33 giá trị phân biệt,513,Gốc (thay thế),Chuỗi PN gốc; tách sang so_phong_ngu
+2_clean (notImpute & imputed),10,"Số phòng tắm, vệ sinh",str,32 giá trị phân biệt,584,Gốc (thay thế),Chuỗi WC gốc; tách sang so_wc
+2_clean (notImpute & imputed),11,Số tầng,str,11 giá trị phân biệt,283,Gốc (thay thế),Chuỗi số tầng gốc; tách sang so_tang
+2_clean (notImpute & imputed),12,Pháp lý,str,43 giá trị phân biệt,218,Gốc (thay thế),Chuỗi pháp lý gốc; gom sang phap_ly_nhom
+2_clean (notImpute & imputed),13,Nội thất,str,74 giá trị phân biệt,875,Gốc (thay thế),Chuỗi nội thất gốc; gom sang noi_that_nhom
+2_clean (notImpute & imputed),14,Ngày đăng,str,31 giá trị phân biệt,0,Gốc (thay thế),Ngày đăng gốc; chuẩn sang ngay_dang
+2_clean (notImpute & imputed),15,Ngày hết hạn,str,35 giá trị phân biệt,0,Gốc (thay thế),Ngày hết hạn gốc; chuẩn sang ngay_het_han
+2_clean (notImpute & imputed),16,Loại tin,str,"Tin VIP Bạc, Tin VIP Kim Cương, Tin VIP Vàng, Tin thường",0,Gốc (thay thế),Cấp độ tin gốc (NFD); chuẩn NFC -> loai_tin_ord
+2_clean (notImpute & imputed),17,Latitude,float64,10.39 – 10.98,0,Tọa độ GPS,Vĩ độ tại TP.HCM (EDA: giữ nguyên; ML: loại 21 dòng lệch tọa độ)
+2_clean (notImpute & imputed),18,Longitude,float64,106.5 – 107.1,0,Tọa độ GPS,Kinh độ tại TP.HCM (EDA: giữ nguyên; ML: loại 21 dòng lệch tọa độ)
+2_clean (notImpute & imputed),19,Mô tả,str,1839 giá trị phân biệt,0,Văn bản,Nội dung mô tả (dùng regex & đặc trưng FS4)
+2_clean (notImpute & imputed),20,dien_tich_m2,float64,8 – 3000,0,EDA & Model,Diện tích đất số thực (m²)
+2_clean (notImpute & imputed),21,gia_ty,float64,0.95 – 1200,0,Mục tiêu (Target),Giá rao bán quy đổi tỷ VNĐ
+2_clean (notImpute & imputed),22,quan_huyen,str,24 giá trị phân biệt,0,EDA & Model,"24 quận/huyện TP.HCM (tách riêng Q.2, Q.9, Thủ Đức)"
+2_clean (notImpute & imputed),23,mat_tien_m,float64,2 – 62,175,EDA & Model,Mặt tiền (m): khôi phục regex; bản imputed điền IterativeImputer
+2_clean (notImpute & imputed),24,duong_vao_m,float64,1 – 62,716,EDA & Model,Đường vào (m): khôi phục regex; bản imputed điền IterativeImputer
+2_clean (notImpute & imputed),25,so_phong_ngu,float64,1 – 70,455,EDA & Model,Số phòng ngủ: khôi phục regex; bản imputed điền IterativeImputer
+2_clean (notImpute & imputed),26,so_wc,float64,1 – 70,549,EDA & Model,Số WC: khôi phục regex; bản imputed điền IterativeImputer
+2_clean (notImpute & imputed),27,so_tang,float64,1 – 14,89,EDA & Model,Số tầng: khôi phục regex; bản imputed điền IterativeImputer
+2_clean (notImpute & imputed),28,loai_bds,str,"Biệt thự liền kề, Nhà mặt phố, Nhà riêng, Shophouse",0,EDA & OHE,4 loại hình BĐS trích từ Link
+2_clean (notImpute & imputed),29,phap_ly_nhom,str,"Chưa rõ, Hợp đồng mua bán, Khác, Sổ đỏ/Sổ hồng, Đang chờ sổ",0,EDA & OHE,5 nhóm pháp lý (giữ 'Chưa rõ' theo MNAR)
+2_clean (notImpute & imputed),30,noi_that_nhom,str,"Chưa rõ, Cơ bản, Không nội thất/Thô, Đầy đủ",0,EDA & OHE,4 nhóm nội thất (giữ 'Chưa rõ' theo MNAR)
+2_clean (notImpute & imputed),31,ngay_dang,str,31 giá trị phân biệt,0,Thời gian,Ngày đăng chuẩn hóa YYYY-MM-DD
+2_clean (notImpute & imputed),32,ngay_het_han,str,35 giá trị phân biệt,0,Thời gian,Ngày hết hạn chuẩn hóa YYYY-MM-DD
+2_clean (notImpute & imputed),33,mat_tien_m_missing,int64,0 – 1,0,Cờ thiếu,1 nếu Mặt tiền gốc bị khuyết
+2_clean (notImpute & imputed),34,duong_vao_m_missing,int64,0 – 1,0,Cờ thiếu,1 nếu Đường vào gốc bị khuyết
+2_clean (notImpute & imputed),35,so_phong_ngu_missing,int64,0 – 1,0,Cờ thiếu,1 nếu Số PN gốc bị khuyết
+2_clean (notImpute & imputed),36,so_wc_missing,int64,0 – 1,0,Cờ thiếu,1 nếu Số WC gốc bị khuyết
+2_clean (notImpute & imputed),37,so_tang_missing,int64,0 – 1,0,Cờ thiếu,1 nếu Số tầng gốc bị khuyết
+2_clean (notImpute & imputed),38,phap_ly_missing,int64,0 – 1,0,Cờ thiếu,1 nếu Pháp lý gốc bị khuyết
+2_clean (notImpute & imputed),39,noi_that_missing,int64,0 – 1,0,Cờ thiếu,1 nếu Nội thất gốc bị khuyết
+2_clean (notImpute & imputed),40,loai_tin_chuan,str,"Tin VIP Bạc, Tin VIP Kim Cương, Tin VIP Vàng, Tin thường",0,Trung gian,Loại tin chuẩn hóa Unicode NFC
+2_clean (notImpute & imputed),41,loai_tin_ord,int64,0 – 3,0,Model (Ordinal),"0: Thường, 1: VIP Bạc, 2: VIP Vàng, 3: VIP Kim Cương"
+2_clean (notImpute & imputed),42,loai_bds_Biệt thự liền kề,float64,0 – 1,0,Model (One-Hot),"1 nếu loai_bds = 'Biệt thự liền kề', ngược lại 0"
+2_clean (notImpute & imputed),43,loai_bds_Nhà mặt phố,float64,0 – 1,0,Model (One-Hot),"1 nếu loai_bds = 'Nhà mặt phố', ngược lại 0"
+2_clean (notImpute & imputed),44,loai_bds_Nhà riêng,float64,0 – 1,0,Model (One-Hot),"1 nếu loai_bds = 'Nhà riêng', ngược lại 0"
+2_clean (notImpute & imputed),45,loai_bds_Shophouse,float64,0 – 1,0,Model (One-Hot),"1 nếu loai_bds = 'Shophouse', ngược lại 0"
+2_clean (notImpute & imputed),46,phap_ly_nhom_Chưa rõ,float64,0 – 1,0,Model (One-Hot),"1 nếu phap_ly_nhom = 'Chưa rõ', ngược lại 0"
+2_clean (notImpute & imputed),47,phap_ly_nhom_Hợp đồng mua bán,float64,0 – 1,0,Model (One-Hot),"1 nếu phap_ly_nhom = 'Hợp đồng mua bán', ngược lại 0"
+2_clean (notImpute & imputed),48,phap_ly_nhom_Khác,float64,0 – 1,0,Model (One-Hot),"1 nếu phap_ly_nhom = 'Khác', ngược lại 0"
+2_clean (notImpute & imputed),49,phap_ly_nhom_Sổ đỏ/Sổ hồng,float64,0 – 1,0,Model (One-Hot),"1 nếu phap_ly_nhom = 'Sổ đỏ/Sổ hồng', ngược lại 0"
+2_clean (notImpute & imputed),50,phap_ly_nhom_Đang chờ sổ,float64,0 – 1,0,Model (One-Hot),"1 nếu phap_ly_nhom = 'Đang chờ sổ', ngược lại 0"
+2_clean (notImpute & imputed),51,noi_that_nhom_Chưa rõ,float64,0 – 1,0,Model (One-Hot),"1 nếu noi_that_nhom = 'Chưa rõ', ngược lại 0"
+2_clean (notImpute & imputed),52,noi_that_nhom_Cơ bản,float64,0 – 1,0,Model (One-Hot),"1 nếu noi_that_nhom = 'Cơ bản', ngược lại 0"
+2_clean (notImpute & imputed),53,noi_that_nhom_Không nội thất/Thô,float64,0 – 1,0,Model (One-Hot),"1 nếu noi_that_nhom = 'Không nội thất/Thô', ngược lại 0"
+2_clean (notImpute & imputed),54,noi_that_nhom_Đầy đủ,float64,0 – 1,0,Model (One-Hot),"1 nếu noi_that_nhom = 'Đầy đủ', ngược lại 0"
+2_clean (Chỉ imputed),55,is_na_duong_vao,int64,0 – 1,0,Cờ thiếu sau regex,1 nếu Đường vào vẫn khuyết trước khi chạy IterativeImputer
+2_clean (Chỉ imputed),56,is_na_so_phong_ngu,int64,0 – 1,0,Cờ thiếu sau regex,1 nếu Số PN vẫn khuyết trước khi chạy IterativeImputer
+3_spatial_v1,1,co_via_he,int64,0 – 1,0,GIS nguồn ngoài,Cờ văn bản: 1 nếu Tiêu đề/Mô tả nhắc tới vỉa hè
+3_spatial_v1,2,hem_xe_hoi,int64,0 – 1,0,GIS nguồn ngoài,Cờ văn bản: 1 nếu nhắc hẻm xe hơi / HXH / ô tô / xe tải
+3_spatial_v1,3,mat_tien_source,str,"median, original, regex",0,GIS nguồn ngoài,Nguồn giá trị mặt tiền (original / regex / median)
+3_spatial_v1,4,duong_vao_source,str,"median, original, regex",0,GIS nguồn ngoài,Nguồn giá trị đường vào (original / regex / median)
+3_spatial_v1,5,dist_cbd_km,float64,0.1834 – 61.86,0,GIS nguồn ngoài,Khoảng cách Haversine tới Chợ Bến Thành (km)
+3_spatial_v1,6,log_dist_cbd,float64,0.1684 – 4.141,0,GIS nguồn ngoài,log1p(dist_cbd_km) giảm lệch và đa cộng tuyến
+3_spatial_v1,7,dist_cbd_road_km,float64,0.6594 – 92.11,0,GIS nguồn ngoài,Khoảng cách đường bộ OSRM tới Chợ Bến Thành (km)
+3_spatial_v1,8,duration_cbd_min,float64,1.02 – 86.22,0,GIS nguồn ngoài,Thời gian lái xe OSRM tới Chợ Bến Thành (phút)
+3_spatial_v1,9,dist_metro_km,float64,0.1235 – 60.47,0,GIS nguồn ngoài,Khoảng cách tới ga Metro số 1 gần nhất (km)
+3_spatial_v1,10,near_metro_2km,int64,0 – 1,0,GIS nguồn ngoài,Cờ 1 nếu nằm trong bán kính 2 km quanh ga Metro số 1
+3_spatial_v1,11,metro_proximity_2km,float64,0 – 1.877,0,GIS nguồn ngoài,"Độ gần ga Metro: max(0, 2.0 - dist_metro_km)"
+3_spatial_v1,12,dist_bus_m,float64,0.7 – 2443,0,GIS nguồn ngoài,Khoảng cách tới trạm xe buýt OSM gần nhất (m)
+3_spatial_v1,13,bus_stops_500m,int64,0 – 40,0,GIS nguồn ngoài,Số trạm xe buýt OSM trong bán kính 500 m
+3_spatial_v1,14,dist_heritage_km,float64,0.0061 – 7.117,0,GIS nguồn ngoài,Khoảng cách tới di tích/bảo tàng OSM gần nhất (km)
+3_spatial_v1,15,heritage_count_1km,int64,0 – 33,0,GIS nguồn ngoài,Số di tích/bảo tàng OSM trong bán kính 1 km
+3_spatial_v1,16,dist_chronic_flood_m,float64,24.3 – 4.607e+04,0,GIS nguồn ngoài,Khoảng cách tới điểm ngập lặp >= 2 lần (m)
+3_spatial_v1,17,flood_score_1km,float64,0 – 52.07,0,GIS nguồn ngoài,Điểm trọng số ngập trong bán kính 1 km
+3_spatial_v1,18,dist_water_m,float64,1.3 – 1.575e+04,0,GIS nguồn ngoài,Khoảng cách tới sông/kênh gần nhất DataSuds (m)
+3_spatial_v1,19,elevation_m,float64,-18 – 34,0,GIS nguồn ngoài,Cao độ DEM Open-Meteo (m so với mực nước biển)
+3_spatial_v1,20,dist_major_road_m,float64,1 – 1030,0,GIS nguồn ngoài,Khoảng cách tới trục đường lớn OSM gần nhất (m)
+3_spatial_v1,21,osm_road_tier,str,"Chưa xác định (>100m), Hẻm/Nội bộ (service/unclassified), Khu dân cư (residential), Liên khu (secondary/tertiary), Trục chính (trunk/primary)",0,GIS nguồn ngoài,Phân bậc đường OSM gần nhất (trong 100 m)
+4_kaggle_final_FS4,1,has_basement,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Cờ văn bản: nhà có tầng hầm
+4_kaggle_final_FS4,2,is_corner_2mt,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Cờ văn bản: lô góc / 2 mặt tiền
+4_kaggle_final_FS4,3,so_ham,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Số lượng tầng hầm trích xuất từ văn bản
+4_kaggle_final_FS4,4,has_elevator,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Cờ văn bản: có thang máy
+4_kaggle_final_FS4,5,has_compound_luxury,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Cờ văn bản: khu compound / biệt lập cao cấp
+4_kaggle_final_FS4,6,has_building_kw,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Cờ văn bản: tòa nhà / building / căn hộ dịch vụ
+4_kaggle_final_FS4,7,has_partial_thocu,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Cờ văn bản: đất thổ cư một phần
+4_kaggle_final_FS4,8,log_hdt_trieu_thang,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,log1p giá trị hợp đồng thuê (triệu VNĐ/tháng)
+4_kaggle_final_FS4,9,has_hdt,float/int (pipeline),Tính theo fold,,Văn bản siêu sang,Cờ văn bản: có sẵn hợp đồng thuê / dòng tiền
+4_kaggle_final_FS4,10,oof_dcl_te_log_pm2,float/int (pipeline),Tính theo fold,,OOF Spatial,Target encoding đơn giá log theo cụm KMeans quận
+4_kaggle_final_FS4,11,oof_dcl_tier,float/int (pipeline),Tính theo fold,,OOF Spatial,Hạng phân khúc của cụm KMeans nội quận
+4_kaggle_final_FS4,12,oof_dist_wealth_cluster_km,float/int (pipeline),Tính theo fold,,OOF Spatial,Khoảng cách tới cụm KMeans giá cao (km)
+4_kaggle_final_FS4,13,oof_subdist_te_log_pm2,float/int (pipeline),Tính theo fold,,OOF Spatial,Target encoding đơn giá log theo tiểu khu
+4_kaggle_final_FS4,14,oof_ward_te_log_pm2,float/int (pipeline),Tính theo fold,,OOF Spatial,Target encoding đơn giá log theo phường/xã
+4_kaggle_final_FS4,15,oof_knn5_log_pm2,float/int (pipeline),Tính theo fold,,OOF Spatial,Đơn giá log trung bình 5 láng giềng gần nhất
+4_kaggle_final_FS4,16,oof_knn15_log_pm2,float/int (pipeline),Tính theo fold,,OOF Spatial,Đơn giá log trung bình 15 láng giềng gần nhất
+4_kaggle_final_FS4,17,oof_knn5_log1p_price,float/int (pipeline),Tính theo fold,,OOF Spatial,Tổng giá log trung bình 5 láng giềng gần nhất
+4_kaggle_final_FS4,18,oof_knn5_same_type_log_pm2,float/int (pipeline),Tính theo fold,,OOF Spatial,Đơn giá log 5 láng giềng cùng loại BĐS
+4_kaggle_final_FS4,19,oof_knn1_dist_km,float/int (pipeline),Tính theo fold,,OOF Spatial,Khoảng cách tới láng giềng gần nhất (km)

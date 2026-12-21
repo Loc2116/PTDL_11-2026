@@ -23,6 +23,7 @@ REG_PATH = (
 )
 
 OUT_CSV = HANDBOOK_DIR / "clean_data_dictionary.csv"
+OUT_FULL_CSV = HANDBOOK_DIR / "data_dictionary.csv"
 OUT_MD = HANDBOOK_DIR / "data_dictionary.md"
 
 RAW_DESC = {
@@ -434,7 +435,49 @@ def build_all():
         "",
     ]
     OUT_MD.write_text("\n".join(parts), encoding="utf-8")
+
+    # 3. Xuất data_dictionary.csv tổng hợp mọi tầng dữ liệu
+    full_rows = []
+    for i, col in enumerate(df_raw.columns, 1):
+        role, desc = RAW_DESC.get(col, ("—", col))
+        full_rows.append({
+            "Tầng dữ liệu": "1_raw", "STT": i, "Tên cột": col,
+            "Kiểu dữ liệu": str(df_raw[col].dtype),
+            "Phạm vi": format_range(df_raw[col]),
+            "Số khuyết": int(df_raw[col].isna().sum()),
+            "Vai trò": role, "Giải thích": desc,
+        })
+    for r in csv_rows:
+        miss = r["Missing_notImpute"]
+        full_rows.append({
+            "Tầng dữ liệu": f"2_clean ({r['Tệp áp dụng']})",
+            "STT": r["STT"], "Tên cột": r["Tên cột"],
+            "Kiểu dữ liệu": r["Kiểu dữ liệu"], "Phạm vi": r["Phạm vi"],
+            "Số khuyết": miss if miss != "" else r["Missing_imputed"],
+            "Vai trò": r["Vai trò"], "Giải thích": r["Giải thích"],
+        })
+    for i, col in enumerate(sp_extra, 1):
+        full_rows.append({
+            "Tầng dữ liệu": "3_spatial_v1", "STT": i, "Tên cột": col,
+            "Kiểu dữ liệu": str(df_sp[col].dtype),
+            "Phạm vi": format_range(df_sp[col]),
+            "Số khuyết": int(df_sp[col].isna().sum()),
+            "Vai trò": "GIS nguồn ngoài",
+            "Giải thích": SPATIAL_DESC.get(col, col),
+        })
+    for i, col in enumerate(fs4_new, 1):
+        grp = "Văn bản siêu sang" if col in FS4_TEXT_DESC else "OOF Spatial"
+        full_rows.append({
+            "Tầng dữ liệu": "4_kaggle_final_FS4", "STT": i, "Tên cột": col,
+            "Kiểu dữ liệu": "float/int (pipeline)", "Phạm vi": "Tính theo fold",
+            "Số khuyết": "", "Vai trò": grp,
+            "Giải thích": FS4_TEXT_DESC.get(col) or FS4_OOF_DESC.get(col, col),
+        })
+    pd.DataFrame(full_rows).to_csv(
+        OUT_FULL_CSV, index=False, encoding="utf-8-sig"
+    )
     print(f"Generated {OUT_CSV} ({len(csv_rows)} rows)")
+    print(f"Generated {OUT_FULL_CSV} ({len(full_rows)} rows)")
     print(f"Generated {OUT_MD} ({len(parts)} lines)")
 
 
