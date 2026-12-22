@@ -1,0 +1,6 @@
+﻿column,total_rows,raw_missing,baseline_v4_still_na,regex_filled,llm_filled,llm_extra_over_regex,regex_overwrites_llm,combo_still_na_to_iter
+mat_tien_m,1818,641,169,472,432,14,418,155
+duong_vao_m,1818,785,701,82,141,60,81,643
+so_phong_ngu,1818,503,445,58,48,0,48,445
+so_wc,1818,571,536,35,39,4,35,532
+so_tang,1818,280,86,194,183,11,172,75
